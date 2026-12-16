@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-16T13:20:00+02:00",
-  "updated_by": "Claude (owner confirmed PR 587 merged)",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is 243,439 true bytes; our stop sign is 247,000; Firebase's limit is 256,000.",
+  "updated": "2026-12-16T14:55:00+02:00",
+  "updated_by": "Thread Keeper updater",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is about 243,791 true bytes (after PR 583); our stop sign is 247,000; Firebase's limit is 256,000.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -31,9 +31,18 @@
       "model": "Fable", "effort": "high",
       "parent": "d3-rules",
       "needs": ["d3-rules"],
+      "status": "done",
+      "note": "Architect's read done 16 Dec: sound, one small fix (PR 585, merged).",
+      "detail": "claude/rules-room-2-d3-read-fable.md"
+    },
+    {
+      "id": "d3-live-try", "theme": "care",
+      "title": "D3: one try on the live app, before the pilot",
+      "parent": "d3-rules",
+      "needs": ["d3-rules"],
       "status": "needs-me",
-      "needs_me": "Was the Architect's read of PR 577 done? If not, ask the Fable chat to read the merged PR (no read prompt is saved).",
-      "detail": "claude/rules-room-2-d3-status.md"
+      "needs_me": "With a made-up person: add at care level 2 with consent, see them on the secretary's list, close their care, see them go.",
+      "detail": "claude/rules-room-2-d3-read-fable.md"
     },
     {
       "id": "d3-screens", "theme": "care",
@@ -41,9 +50,11 @@
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/rules-room-2-d3-screens-sonnet-prompt.md",
       "parent": "d3-rules",
+      "pr": 584,
       "needs": ["d3-read"],
       "clashes_with": ["care-entry-screens"],
-      "status": "waiting"
+      "status": "done",
+      "note": "PR 584 merged 16 Dec (about 06:38 UTC). Small fix PR 585 also merged."
     },
     {
       "id": "teams-answers", "theme": "teams",
@@ -76,10 +87,21 @@
       "title": "Members see more: rules and data",
       "model": "Opus", "effort": "medium",
       "prompt": "claude/members-see-more-opus-prompt.md",
+      "branch": "members-see-more-opus",
+      "pr": 583,
       "needs": ["d3-rules"],
-      "rules_queue": 1,
-      "status": "ready",
-      "note": "About +301 bytes of rules."
+      "rules_queue": 2,
+      "status": "done",
+      "note": "PR 583 merged 16 Dec (0.156.9); true rules size 243,791 bytes. Architect read done."
+    },
+    {
+      "id": "rules-live-confirm", "theme": "security",
+      "title": "Members see more: confirm the new rules are live",
+      "parent": "members-see-more-opus",
+      "needs": ["members-see-more-opus"],
+      "status": "needs-me",
+      "needs_me": "On the Firebase rules page, press Ctrl+F and search for attendeeCan('board'). Found = live. Not found = publish from the firestore.rules link on GitHub. Do not tick \"See the Community board\" in Settings until the screens step is merged.",
+      "detail": "claude/members-see-more-status.md"
     },
     {
       "id": "members-see-more-screens", "theme": "members",
@@ -87,18 +109,20 @@
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/members-see-more-screens-sonnet-prompt.md",
       "parent": "members-see-more-opus",
-      "needs": ["members-see-more-opus"],
-      "status": "waiting"
+      "branch": "members-see-more-screens",
+      "needs": ["members-see-more-opus", "rules-live-confirm"],
+      "status": "waiting",
+      "note": "The prompt card needs only the merge; the work board also holds it until you confirm the rules are live."
     },
     {
       "id": "care-entry-screens", "theme": "care",
       "title": "Care entry screens",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/care-entry-screens-sonnet-prompt.md",
+      "pr": 580,
       "needs": [],
-      "clashes_with": ["d3-screens"],
-      "status": "ready",
-      "note": "Same folder (js/visits/) as D3 screens: run one after the other."
+      "status": "done",
+      "note": "PR 580 (0.156.4) seen merged on main by the work board. GitHub could not be read this run, so please say if that is wrong."
     },
     {
       "id": "home-card-days-away", "theme": "polish",
@@ -115,11 +139,13 @@
       "title": "Find a Midweek Group: rules and data",
       "model": "Opus", "effort": "medium",
       "prompt": "claude/find-midweek-group-opus-prompt.md",
-      "needs": ["members-see-more-opus"],
+      "branch": "find-midweek-group-opus",
+      "clashes_with": ["teams-build"],
+      "needs": ["members-see-more-opus", "rules-live-confirm"],
       "architect_read": "required",
-      "rules_queue": 2,
+      "rules_queue": 3,
       "status": "waiting",
-      "note": "About +1,860 bytes of rules. New place in the rules, so the Architect reads before merge."
+      "note": "Next in the rules queue; only your rules-live check holds it. About +1,860 bytes of rules. New place in the rules, so the Architect reads before merge."
     },
     {
       "id": "find-group-read", "theme": "members",
@@ -143,7 +169,7 @@
       "title": "One shape for notes (frees 5,000 to 10,000 bytes)",
       "model": "Fable", "effort": "high",
       "needs": ["d3-rules", "members-see-more-opus", "find-group-opus"],
-      "rules_queue": 3,
+      "rules_queue": 4,
       "status": "waiting",
       "note": "Not designed yet. The Architect designs it first."
     },
