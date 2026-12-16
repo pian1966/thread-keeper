@@ -76,6 +76,10 @@
   .dlg .close{float:right;border:none;background:var(--greybg);color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
   .chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin:2px 4px 2px 0;cursor:pointer;font-size:13px}
   .hidden{display:none}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+  .refresh{border:none;background:var(--orange);color:#fff;padding:11px 20px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+  .refresh[disabled]{opacity:.6;cursor:default}
+  .bar .sub{margin-top:0;flex:1 1 220px}
   footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:30px}
 </style>
 </head>
@@ -84,6 +88,10 @@
   <h1>Thread <span>Keeper</span></h1>
   <div class="sub"><span id="proj">…</span> · <span id="upd"></span></div>
   <div class="sub live"><span class="dot" id="dot"></span><span id="livetxt">Checking GitHub…</span></div>
+  <div class="bar">
+    <button class="refresh" id="refresh" type="button">↻ Update now</button>
+    <span class="sub">Re-reads the list and every pull request from GitHub. New prompts in Claude are added when the updater runs.</span>
+  </div>
 </header>
 <main>
   <div class="tally" id="tally"></div>
@@ -139,7 +147,7 @@ async function live() {
       const j = (m && byId[m[1]]) || jobs.find(x => x.branch && x.branch === p.head?.ref);
       if (j && !j.pr) j.pr = p.number;
     }
-    $('#dot').className = 'dot on'; $('#livetxt').textContent = 'Live from GitHub just now';
+    $('#dot').className = 'dot on'; $('#livetxt').textContent = 'Live from GitHub at ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
   } catch (e) {
     $('#dot').className = 'dot off'; $('#livetxt').textContent = 'GitHub not reachable here: showing the saved list only';
   }
@@ -232,7 +240,26 @@ function openJob(id) {
 }
 $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') $('#dlg').close(); });
 
-let drawn = false;
+// The "Update now" button: read threads.json and GitHub again, then redraw everything.
+let busy = false;
+async function refresh() {
+  if (busy) return; busy = true;
+  const b = $('#refresh'); b.disabled = true; b.textContent = 'Updating…';
+  $('#dot').className = 'dot'; $('#livetxt').textContent = 'Checking GitHub…';
+  try {
+    prs = {};
+    await load();
+    drawn = false;
+    if (!$('#tree').classList.contains('hidden')) await drawTree();
+  } catch (e) {
+    $('#dot').className = 'dot off'; $('#livetxt').textContent = 'Could not update just now (' + e.message + '). Showing what was here before.';
+  } finally {
+    busy = false; b.disabled = false; b.textContent = '↻ Update now';
+  }
+}
+$('#refresh').onclick = refresh;
+
+let drawn = false, drawCount = 0;
 async function drawTree() {
   if (drawn) return; drawn = true;
   $('#legend').innerHTML = ORDER.map(s => `<span class="pill p-${s}">${ICON[s]} ${LABEL[s]}</span>`).join('');
@@ -257,7 +284,7 @@ async function drawTree() {
     }
     for (const j of jobs) src += `click ${safe(j.id)} call tkOpen("${j.id}")\n`;
     window.tkOpen = openJob;
-    const { svg, bindFunctions } = await mermaid.render('tkgraph', src);
+    const { svg, bindFunctions } = await mermaid.render('tkgraph' + (++drawCount), src);
     $('#graph').innerHTML = svg; bindFunctions?.($('#graph'));
     const s = $('#graph svg'), vb = s.viewBox.baseVal;
     if (vb && vb.width) { s.removeAttribute('width'); s.style.width = Math.round(vb.width * 1.35) + 'px'; s.style.height = 'auto'; }

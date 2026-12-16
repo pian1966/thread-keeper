@@ -8,7 +8,7 @@ It is separate from the app it tracks. Today it tracks **Church & Trellis** (`pi
 
 | Part | Where | What it does |
 |---|---|---|
-| **Dashboard** | `index.html` (this repo's website) | Shows Needs you, Do not merge, Ready to merge, Ready to start, Waiting (with what each waits for), Check and Done, plus a family tree of what unlocks what, and the rules queue. Pull request states are read live from GitHub each time it opens. |
+| **Dashboard** | `index.html` (this repo's website) | Shows Needs you, Do not merge, Ready to merge, Ready to start, Waiting (with what each waits for), Check and Done, plus a family tree of what unlocks what, and the rules queue. Pull request states are read live from GitHub each time it opens, and again whenever you tap **Update now**. |
 | **Tracker list** | `threads.json` | One entry per job: its thread name, model and effort, prompt, branch, PR, what it needs first, what it must not run beside, and whether the Architect reads it before merge. |
 | **Merge gate** | `gate/` (copied into church-hub) | A GitHub check called **Thread gate**. It turns a PR title red ("🔴 DO NOT MERGE – … |") and locks Merge while the Architect's read is still needed or a PR it depends on isn't merged. It turns green by itself when that's done. |
 | **Updater** | a scheduled Claude task (`UPDATER-PROMPT.md`) | Every two hours it reads the new prompts and status docs in the Claude project and the pull requests in GitHub, updates `threads.json`, and sends a phone push when something finishes, becomes ready to merge, or must not be merged. |
