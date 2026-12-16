@@ -2,8 +2,8 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-16T08:00:00+02:00",
-  "updated_by": "Claude (first fill, from the Work Board of 16 Dec 07:40)",
+  "updated": "2026-12-16T13:20:00+02:00",
+  "updated_by": "Claude (owner confirmed PR 587 merged)",
   "rules_queue_note": "firestore.rules: merge one at a time. main is 243,439 true bytes; our stop sign is 247,000; Firebase's limit is 256,000.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
@@ -188,9 +188,10 @@
       "id": "small-screens-dec", "theme": "polish",
       "title": "Dark mode fields, profile card headers, sidebar search, leave settings look",
       "model": "Sonnet",
+      "pr": 587,
       "needs": [],
-      "status": "check",
-      "check": "Run and merged, or still waiting?"
+      "status": "done",
+      "note": "PR 587 merged (confirmed by the owner, 16 Dec)."
     }
   ]
 }
