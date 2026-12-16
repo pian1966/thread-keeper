@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thread Keeper</title>
+<meta name="claude:search" content="A dashboard that tracks many build jobs on one software project at once: what needs the owner, which pull requests must not be merged yet, which are ready, what each waiting job is waiting for, and a family tree of what unlocks what. Cards grouped by status with a dependency graph and a rules queue.">
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2622; --soft:#7a7068; --line:#e7dfd3;
+    --orange:#e07a2e; --red:#c8372d; --redbg:#fbe9e6; --amber:#b7791f; --amberbg:#fdf3e1;
+    --green:#2f7d4f; --greenbg:#e6f4ea; --blue:#2f5f9e; --bluebg:#e7eef9; --grey:#8a8178; --greybg:#efebe5;
+    --shadow:0 1px 2px rgba(60,40,20,.06),0 4px 14px rgba(60,40,20,.06);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+    --bg:#191715; --card:#23201d; --ink:#f1ebe3; --soft:#a89e94; --line:#3a352f;
+    --redbg:#3a1f1c; --amberbg:#36291a; --greenbg:#1b2e22; --bluebg:#1c2637; --greybg:#2c2824;
+    --red:#ff7b6e; --amber:#e9b04f; --green:#6fcf97; --blue:#8db4ef;
+  }}
+  :root[data-theme=dark]{
+    --bg:#191715; --card:#23201d; --ink:#f1ebe3; --soft:#a89e94; --line:#3a352f;
+    --redbg:#3a1f1c; --amberbg:#36291a; --greenbg:#1b2e22; --bluebg:#1c2637; --greybg:#2c2824;
+    --red:#ff7b6e; --amber:#e9b04f; --green:#6fcf97; --blue:#8db4ef;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  header{padding:22px 18px 10px;max-width:1100px;margin:0 auto}
+  h1{margin:0;font-size:26px;letter-spacing:-.02em}
+  h1 span{color:var(--orange)}
+  .sub{color:var(--soft);font-size:14px;margin-top:4px}
+  .live{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--grey)}
+  .dot.on{background:var(--green)} .dot.off{background:var(--amber)}
+  main{max-width:1100px;margin:0 auto;padding:6px 14px 60px}
+  .tabs{display:flex;gap:6px;margin:10px 0 14px;overflow-x:auto}
+  .tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .tile{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);cursor:pointer;border:1px solid transparent}
+  .tile:hover{border-color:var(--line)}
+  .tile b{display:block;font-size:26px;letter-spacing:-.02em}
+  .tile small{color:var(--soft);font-size:13px}
+  section{margin:0 0 18px}
+  section h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:18px 4px 8px;display:flex;align-items:center;gap:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .job{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);position:relative;cursor:pointer;border-left:5px solid var(--grey)}
+  .job:hover{outline:1px solid var(--line)}
+  .job .t{font-weight:600;line-height:1.3}
+  .job .m{color:var(--soft);font-size:13px;margin-top:3px}
+  .job .w{font-size:13.5px;margin-top:6px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin:6px 6px 0 0}
+  .s-needs-me{border-left-color:var(--orange)} .p-needs-me{background:var(--amberbg);color:var(--amber)}
+  .s-do-not-merge{border-left-color:var(--red)} .p-do-not-merge{background:var(--redbg);color:var(--red)}
+  .s-ready-to-merge{border-left-color:var(--green)} .p-ready-to-merge{background:var(--greenbg);color:var(--green)}
+  .s-ready{border-left-color:var(--blue)} .p-ready{background:var(--bluebg);color:var(--blue)}
+  .s-running,.s-pr-open{border-left-color:var(--blue)} .p-running,.p-pr-open{background:var(--bluebg);color:var(--blue)}
+  .s-waiting{border-left-color:var(--grey)} .p-waiting{background:var(--greybg);color:var(--soft)}
+  .s-check{border-left-color:var(--amber)} .p-check{background:var(--amberbg);color:var(--amber)}
+  .s-done{border-left-color:var(--green);opacity:.75} .p-done{background:var(--greenbg);color:var(--green)}
+  .p-new{background:var(--orange);color:#fff}
+  .p-clash{background:var(--greybg);color:var(--soft)}
+  .empty{color:var(--soft);font-size:14px;padding:4px 6px}
+  #graph{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px;overflow:auto;min-height:200px}
+  #graph svg{max-width:none!important}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .queue{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px}
+  .queue ol{margin:6px 0 4px 18px;padding:0}
+  .queue li{margin:3px 0}
+  dialog{border:none;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  dialog::backdrop{background:rgba(30,20,10,.35)}
+  .dlg{padding:18px 18px 14px}
+  .dlg h3{margin:0 0 4px;font-size:19px;line-height:1.3}
+  .dlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:14px 0}
+  .dlg dt{color:var(--soft)} .dlg dd{margin:0;word-break:break-word}
+  .dlg a{color:var(--blue)}
+  .dlg .close{float:right;border:none;background:var(--greybg);color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin:2px 4px 2px 0;cursor:pointer;font-size:13px}
+  .hidden{display:none}
+  footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Thread <span>Keeper</span></h1>
+  <div class="sub"><span id="proj">…</span> · <span id="upd"></span></div>
+  <div class="sub live"><span class="dot" id="dot"></span><span id="livetxt">Checking GitHub…</span></div>
+</header>
+<main>
+  <div class="tally" id="tally"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="board">Board</button>
+    <button role="tab" aria-selected="false" data-tab="tree">Family tree</button>
+    <button role="tab" aria-selected="false" data-tab="queue">Rules queue</button>
+  </div>
+  <div id="board"></div>
+  <div id="tree" class="hidden">
+    <div class="legend" id="legend"></div>
+    <div id="graph">Drawing…</div>
+    <p class="sub">Arrows point from what must finish first to what it unlocks. Dotted lines join jobs that must not run at the same time. Tap a box for detail.</p>
+  </div>
+  <div id="queue" class="hidden"></div>
+  <footer>Thread Keeper · data from <code>threads.json</code>, PR states live from GitHub</footer>
+</main>
+
+<dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
+
+<script type="module">
+const LABEL = {
+  'needs-me':'Needs you', 'do-not-merge':'Do not merge', 'ready-to-merge':'Ready to merge',
+  'pr-open':'Pull request open', 'running':'Running', 'ready':'Ready to start',
+  'waiting':'Waiting', 'check':'Check', 'done':'Done'
+};
+const ORDER = ['needs-me','do-not-merge','ready-to-merge','pr-open','running','ready','waiting','check','done'];
+const ICON = {'needs-me':'🙋','do-not-merge':'🔴','ready-to-merge':'🟢','pr-open':'🔍','running':'⚙️','ready':'▶️','waiting':'⏳','check':'❓','done':'✅'};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data, jobs, byId, prs = {};
+
+async function load() {
+  data = await (await fetch('threads.json', {cache:'no-store'})).json();
+  jobs = data.jobs; byId = Object.fromEntries(jobs.map(j => [j.id, j]));
+  $('#proj').textContent = `${data.project} · ${data.repo}`;
+  $('#upd').textContent = 'list updated ' + new Date(data.updated).toLocaleString([], {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+  await live();
+  compute(); render();
+}
+
+// Live pull request states straight from GitHub (public repo, no key needed).
+async function live() {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${data.repo}/pulls?state=all&per_page=80&sort=updated&direction=desc`);
+    if (!r.ok) throw new Error(r.status);
+    const list = await r.json();
+    for (const p of list) prs[p.number] = p;
+    // Match PRs to jobs by "Thread: id" in the description, the branch name, or the PR number.
+    for (const p of list) {
+      const m = (p.body || '').match(/^\s*[-*]?\s*\**Thread\**\s*:\s*([\w.-]+)/im);
+      const j = (m && byId[m[1]]) || jobs.find(x => x.branch && x.branch === p.head?.ref);
+      if (j && !j.pr) j.pr = p.number;
+    }
+    $('#dot').className = 'dot on'; $('#livetxt').textContent = 'Live from GitHub just now';
+  } catch (e) {
+    $('#dot').className = 'dot off'; $('#livetxt').textContent = 'GitHub not reachable here: showing the saved list only';
+  }
+}
+
+function compute() {
+  for (const j of jobs) {
+    j.eff = j.status;
+    const p = j.pr && prs[j.pr];
+    if (p) {
+      j.prState = p.merged_at ? 'merged' : p.state;
+      j.prTitle = p.title; j.prUrl = p.html_url;
+      if (p.merged_at && !['needs-me','check'].includes(j.status)) j.eff = 'done';
+      else if (p.state === 'open') j.eff = (p.title.startsWith('🔴') || j.architect_read === 'required') ? 'do-not-merge' : 'ready-to-merge';
+    }
+  }
+  // A waiting job whose needs are all done can start now.
+  for (const j of jobs) {
+    j.blockers = (j.needs || []).filter(id => byId[id] && byId[id].eff !== 'done');
+    if (j.eff === 'waiting' && (j.needs || []).length && !j.blockers.length) { j.eff = 'ready'; j.unlocked = true; }
+    j.children = jobs.filter(c => (c.needs || []).includes(j.id)).map(c => c.id);
+  }
+}
+
+function card(j) {
+  const bits = [];
+  if (j.model) bits.push(esc(j.model) + (j.effort ? ', ' + esc(j.effort) : ''));
+  if (j.pr) bits.push('PR ' + j.pr);
+  if (j.rules_queue) bits.push('rules queue ' + j.rules_queue);
+  let w = '';
+  if (j.eff === 'needs-me') w = esc(j.needs_me || '');
+  else if (j.eff === 'check') w = esc(j.check || '');
+  else if (j.eff === 'do-not-merge') w = esc((j.prTitle || '').replace(/\|.*$/, '').replace('🔴 DO NOT MERGE – ', 'Blocked: '));
+  else if (j.blockers?.length) w = 'Waiting for: ' + j.blockers.map(id => esc(byId[id].title)).join(' · ');
+  else if (j.unlocked) w = 'Everything it waited for is done.';
+  else if (j.note) w = esc(j.note);
+  const pills = [`<span class="pill p-${j.eff}">${ICON[j.eff]} ${LABEL[j.eff]}</span>`];
+  if (j.unlocked) pills.push('<span class="pill p-new">Can start now</span>');
+  if (j.architect_read === 'required' && j.eff !== 'done') pills.push('<span class="pill p-do-not-merge">Architect reads first</span>');
+  if (j.clashes_with?.length && j.eff !== 'done') pills.push('<span class="pill p-clash">Not together with ' + j.clashes_with.map(c => esc(byId[c]?.title?.split(':')[0] || c)).join(', ') + '</span>');
+  return `<div class="job s-${j.eff}" data-id="${esc(j.id)}"><div class="t">${esc(j.title)}</div>
+    ${bits.length ? `<div class="m">${bits.join(' · ')}</div>` : ''}${w ? `<div class="w">${w}</div>` : ''}<div>${pills.join('')}</div></div>`;
+}
+
+function render() {
+  const counts = Object.fromEntries(ORDER.map(s => [s, jobs.filter(j => j.eff === s).length]));
+  $('#tally').innerHTML = ['needs-me','do-not-merge','ready-to-merge','ready','waiting'].map(s =>
+    `<div class="tile" data-jump="${s}"><b>${counts[s]}</b><small>${ICON[s]} ${LABEL[s]}</small></div>`).join('');
+  $('#board').innerHTML = ORDER.map(s => {
+    const list = jobs.filter(j => j.eff === s);
+    if (!list.length && !['needs-me','do-not-merge'].includes(s)) return '';
+    return `<section id="sec-${s}"><h2>${ICON[s]} ${LABEL[s]}</h2>${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<div class="empty">Nothing here.</div>'}</section>`;
+  }).join('');
+  renderQueue();
+  document.querySelectorAll('.job').forEach(el => el.onclick = () => openJob(el.dataset.id));
+  document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => { tab('board'); document.getElementById('sec-' + el.dataset.jump)?.scrollIntoView({behavior:'smooth'}); });
+}
+
+function renderQueue() {
+  const q = jobs.filter(j => j.rules_queue).sort((a, b) => a.rules_queue - b.rules_queue);
+  $('#queue').innerHTML = `<div class="queue"><b>Security rules: merge one at a time, in this order</b>
+    <ol>${q.map(j => `<li><span class="chip" data-id="${esc(j.id)}">${esc(j.title)}</span> <span class="pill p-${j.eff}">${LABEL[j.eff]}</span></li>`).join('')}</ol>
+    <div class="sub">${esc(data.rules_queue_note || '')}</div></div>`;
+  $('#queue').querySelectorAll('.chip').forEach(el => el.onclick = () => openJob(el.dataset.id));
+}
+
+function openJob(id) {
+  const j = byId[id]; if (!j) return;
+  const link = (ids) => ids?.length ? ids.map(i => `<span class="chip" data-id="${esc(i)}">${esc(byId[i]?.title || i)}</span>`).join('') : '—';
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  $('#dlgbody').innerHTML = `<button class="close" aria-label="Close">×</button>
+    <h3>${esc(j.title)}</h3><span class="pill p-${j.eff}">${ICON[j.eff]} ${LABEL[j.eff]}</span>
+    <dl>
+      ${row('Who runs it', esc([j.model, j.effort].filter(Boolean).join(', ')))}
+      ${row('Prompt', j.prompt ? `<code>${esc(j.prompt)}</code>` : '')}
+      ${row('Detail', j.detail ? `<code>${esc(j.detail)}</code>` : '')}
+      ${row('Branch', j.branch ? `<code>${esc(j.branch)}</code>` : '')}
+      ${row('Pull request', j.pr ? `<a href="${esc(j.prUrl || `https://github.com/${data.repo}/pull/${j.pr}`)}" target="_blank" rel="noopener">#${j.pr}</a> ${j.prState ? '(' + esc(j.prState) + ')' : ''}` : '')}
+      ${row('Architect read', esc(j.architect_read || ''))}
+      ${row('Parent', j.parent ? link([j.parent]) : '')}
+      <dt>Needs first</dt><dd>${link(j.needs)}</dd>
+      <dt>Unlocks</dt><dd>${link(j.children)}</dd>
+      ${row('Not at the same time as', j.clashes_with?.length ? link(j.clashes_with) : '')}
+      ${row('What you need to do', esc(j.needs_me || j.check || ''))}
+      ${row('Note', esc(j.note || ''))}
+    </dl>`;
+  $('#dlgbody .close').onclick = () => $('#dlg').close();
+  $('#dlgbody').querySelectorAll('.chip').forEach(el => el.onclick = () => openJob(el.dataset.id));
+  if (!$('#dlg').open) $('#dlg').showModal();
+}
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') $('#dlg').close(); });
+
+let drawn = false;
+async function drawTree() {
+  if (drawn) return; drawn = true;
+  $('#legend').innerHTML = ORDER.map(s => `<span class="pill p-${s}">${ICON[s]} ${LABEL[s]}</span>`).join('');
+  try {
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    const th = document.documentElement.dataset.theme; const dark = th ? th === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({ startOnLoad:false, theme: dark ? 'dark' : 'base', securityLevel:'loose', flowchart:{ curve:'basis', htmlLabels:true } });
+    const safe = (id) => 'n_' + id.replace(/[^\w]/g, '_');
+    const fill = {'needs-me':'#fde3c8','do-not-merge':'#f8c9c3','ready-to-merge':'#cdebd6','pr-open':'#d4e2f7','running':'#d4e2f7','ready':'#d4e2f7','waiting':'#ece7e0','check':'#fbe7c2','done':'#d9eedf'};
+    const stroke = {'needs-me':'#e07a2e','do-not-merge':'#c8372d','ready-to-merge':'#2f7d4f','pr-open':'#2f5f9e','running':'#2f5f9e','ready':'#2f5f9e','waiting':'#a39a90','check':'#b7791f','done':'#2f7d4f'};
+    let src = 'flowchart TD\n';
+    for (const s of ORDER) src += `classDef ${s.replace(/-/g,'_')} fill:${fill[s]},stroke:${stroke[s]},stroke-width:2px,color:#2b2622\n`;
+    for (const j of jobs) {
+      const t = j.title.replace(/["<>]/g, '').replace(/\(.*?\)/g, '').trim();
+      src += `${safe(j.id)}["${ICON[j.eff]} ${t}${j.pr ? ' · #' + j.pr : ''}"]:::${j.eff.replace(/-/g,'_')}\n`;
+    }
+    for (const j of jobs) for (const n of (j.needs || [])) if (byId[n]) src += `${safe(n)} --> ${safe(j.id)}\n`;
+    const seen = new Set();
+    for (const j of jobs) for (const c of (j.clashes_with || [])) {
+      const k = [j.id, c].sort().join('|'); if (seen.has(k) || !byId[c]) continue; seen.add(k);
+      src += `${safe(j.id)} -. not together .- ${safe(c)}\n`;
+    }
+    for (const j of jobs) src += `click ${safe(j.id)} call tkOpen("${j.id}")\n`;
+    window.tkOpen = openJob;
+    const { svg, bindFunctions } = await mermaid.render('tkgraph', src);
+    $('#graph').innerHTML = svg; bindFunctions?.($('#graph'));
+    const s = $('#graph svg'), vb = s.viewBox.baseVal;
+    if (vb && vb.width) { s.removeAttribute('width'); s.style.width = Math.round(vb.width * 1.35) + 'px'; s.style.height = 'auto'; }
+  } catch (e) {
+    $('#graph').innerHTML = '<div class="empty">The family tree could not be drawn here (no internet for the drawing library). The Board tab has everything.</div>';
+  }
+}
+
+function tab(name) {
+  document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+  for (const id of ['board','tree','queue']) $('#' + id).classList.toggle('hidden', id !== name);
+  if (name === 'tree') drawTree();
+}
+document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
+
+load().catch(e => { $('#board').innerHTML = '<div class="empty">Could not read threads.json: ' + esc(e.message) + '</div>'; });
+</script>
+</body>
+</html>

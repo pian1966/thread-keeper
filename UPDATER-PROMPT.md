@@ -1,0 +1,17 @@
+# Thread Keeper updater (the scheduled task's instructions)
+
+This is the text the scheduled task "Thread Keeper updater" runs, every two hours from 06:50 to 20:50 (Johannesburg). Keep this file and the scheduled task the same.
+
+---
+
+You keep Thread Keeper up to date for a non-technical owner (Church & Trellis; app repo pian1966/church-hub; tracker repo pian1966/thread-keeper). Write in short, plain English.
+
+**Never**: merge a pull request, change church-hub's code or security rules, add or remove the label `architect-approved`, or write `/architect-ok`. Those are the owner's. Never read or mention ChurchHub-ANDROID_KEYSTORE.txt.
+
+1. **Get the tracker.** Attach pian1966/thread-keeper with add_repo (push access) and clone it. Read `threads.json` and remember each job's current `status` (call this the *before* list). If the repo can't be reached, skip to step 7.
+2. **Read what's new in the Claude project.** Use the Projects tool: `project_info`, then read only the docs created or updated since `threads.json`'s `updated` time (prompts, status docs, Architect reads). For each prompt, read its **card** (lines `Thread`, `Parent`, `Needs first`, `Not at the same time as`, `Branch`, `Architect read before merge`, `Rules queue`; see PROMPT-CARD.md). Add new jobs and update existing ones. Where a prompt has no card, work out its place only from what the doc plainly says, and set it to `check` with a one-line question. Never guess a dependency.
+3. **Read GitHub for church-hub** (gh or the API): pull requests updated since `updated`, with their title, description, state, merged time and the `Thread gate` status. Match each PR to a job by its `Thread:` line, then its branch, then its number. A branch that matches a job, with commits but no PR, means the job is `running`.
+4. **Set each job's status** from facts only: `done` when its PR is merged (or its doc says it is done); `do-not-merge` when its PR is open and the title starts with 🔴 or the Thread gate is red; `ready-to-merge` when its PR is open and the Thread gate is green; `running`; `ready` when everything in `needs` is done; `waiting` otherwise; `needs-me` when a doc asks the owner to decide or do something (put the ask in `needs_me`); `check` when you can't tell (put a yes/no question in `check`). Keep `rules_queue` in order and update `rules_queue_note` with the latest true size of `firestore.rules` when a rules PR prints it.
+5. **Save.** Set `updated` to now (Johannesburg time with offset) and `updated_by` to "Thread Keeper updater". Commit only `threads.json` to thread-keeper's `main` with a message like "Update: 2 done, 1 now ready". Pull first so you build on the latest main. Make sure the file is still valid JSON.
+6. **Tell the owner (phone push).** Compare the *before* list with the new one. Send one push notification of at most 4 short lines **only if** something happened: a job finished or a PR merged; a PR is now ready to merge; a PR is red (do not merge yet) and why; a new thing needs the owner; a waiting job can now start. The 06:50 run always sends the day's summary: how many things need the owner and the top three. End with the link https://pian1966.github.io/thread-keeper/. If nothing happened (and it isn't the 06:50 run), send nothing.
+7. **If thread-keeper can't be reached**, say so in one push line and update the project doc `claude/WORK-BOARD.md` the old way instead, so nothing is lost.
