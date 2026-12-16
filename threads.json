@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-16T18:55:00+02:00",
+  "updated": "2026-12-16T22:50:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is about 243,791 true bytes (after PR 583); our stop sign is 247,000; Firebase's limit is 256,000.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is about 243,791 true bytes (after PR 583); our stop sign is 247,000; Firebase's limit is 256,000. PR 590 (not merged) would make it 245,865 true bytes.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
