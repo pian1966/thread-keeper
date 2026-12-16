@@ -5,9 +5,16 @@
   "updated": "2026-12-16T08:00:00+02:00",
   "updated_by": "Claude (first fill, from the Work Board of 16 Dec 07:40)",
   "rules_queue_note": "firestore.rules: merge one at a time. main is 243,439 true bytes; our stop sign is 247,000; Firebase's limit is 256,000.",
+  "themes": {
+    "care": {"label": "Care and visits", "icon": "🤝"},
+    "members": {"label": "Members and groups", "icon": "👥"},
+    "teams": {"label": "Teams and rostering", "icon": "📋"},
+    "security": {"label": "Rules and security", "icon": "🔒"},
+    "polish": {"label": "Look, feel and small items", "icon": "✨"}
+  },
   "jobs": [
     {
-      "id": "d3-rules",
+      "id": "d3-rules", "theme": "care",
       "title": "D3: Seriously ill list's own record (rules and data)",
       "model": "Opus", "effort": "high",
       "prompt": "claude/rules-room-2-d3-status.md",
@@ -19,7 +26,7 @@
       "note": "Merged 16 Dec 05:16 UTC and rules are live, but it was meant to have the Architect's read first."
     },
     {
-      "id": "d3-read",
+      "id": "d3-read", "theme": "care",
       "title": "Architect's read of PR 577 (after the event)",
       "model": "Fable", "effort": "high",
       "parent": "d3-rules",
@@ -29,7 +36,7 @@
       "detail": "claude/rules-room-2-d3-status.md"
     },
     {
-      "id": "d3-screens",
+      "id": "d3-screens", "theme": "care",
       "title": "D3 screens (step 2d)",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/rules-room-2-d3-screens-sonnet-prompt.md",
@@ -39,7 +46,7 @@
       "status": "waiting"
     },
     {
-      "id": "teams-answers",
+      "id": "teams-answers", "theme": "teams",
       "title": "Teams: design decisions Q1 to Q11",
       "parent": "teams-design",
       "needs": [],
@@ -48,7 +55,7 @@
       "detail": "claude/teams-design-status.md"
     },
     {
-      "id": "teams-build",
+      "id": "teams-build", "theme": "teams",
       "title": "Teams build, T2 to T7",
       "model": "Opus, Fable, Sonnet, Haiku, Sonnet",
       "prompt": "claude/teams-build-prompts.md",
@@ -57,7 +64,7 @@
       "status": "waiting"
     },
     {
-      "id": "rules-lab-confirm",
+      "id": "rules-lab-confirm", "theme": "security",
       "title": "Rules lab: required check in Protect main",
       "needs": [],
       "status": "needs-me",
@@ -65,7 +72,7 @@
       "detail": "claude/rules-lab-check-status.md"
     },
     {
-      "id": "members-see-more-opus",
+      "id": "members-see-more-opus", "theme": "members",
       "title": "Members see more: rules and data",
       "model": "Opus", "effort": "medium",
       "prompt": "claude/members-see-more-opus-prompt.md",
@@ -75,7 +82,7 @@
       "note": "About +301 bytes of rules."
     },
     {
-      "id": "members-see-more-screens",
+      "id": "members-see-more-screens", "theme": "members",
       "title": "Members see more: screens",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/members-see-more-screens-sonnet-prompt.md",
@@ -84,7 +91,7 @@
       "status": "waiting"
     },
     {
-      "id": "care-entry-screens",
+      "id": "care-entry-screens", "theme": "care",
       "title": "Care entry screens",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/care-entry-screens-sonnet-prompt.md",
@@ -94,7 +101,7 @@
       "note": "Same folder (js/visits/) as D3 screens: run one after the other."
     },
     {
-      "id": "home-card-days-away",
+      "id": "home-card-days-away", "theme": "polish",
       "title": "Home card: days away (change 1)",
       "model": "Sonnet", "effort": "high",
       "prompt": "claude/home-cards-wording-sonnet-prompt.md",
@@ -104,7 +111,7 @@
       "note": "Check whether change 1 was already run."
     },
     {
-      "id": "find-group-opus",
+      "id": "find-group-opus", "theme": "members",
       "title": "Find a Midweek Group: rules and data",
       "model": "Opus", "effort": "medium",
       "prompt": "claude/find-midweek-group-opus-prompt.md",
@@ -115,7 +122,7 @@
       "note": "About +1,860 bytes of rules. New place in the rules, so the Architect reads before merge."
     },
     {
-      "id": "find-group-read",
+      "id": "find-group-read", "theme": "members",
       "title": "Find a Midweek Group: Architect's read",
       "model": "Fable", "effort": "high",
       "parent": "find-group-opus",
@@ -123,7 +130,7 @@
       "status": "waiting"
     },
     {
-      "id": "find-group-screens",
+      "id": "find-group-screens", "theme": "members",
       "title": "Find a Midweek Group: screens",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/find-midweek-group-screens-sonnet-prompt.md",
@@ -132,7 +139,7 @@
       "status": "waiting"
     },
     {
-      "id": "one-shape-notes",
+      "id": "one-shape-notes", "theme": "security",
       "title": "One shape for notes (frees 5,000 to 10,000 bytes)",
       "model": "Fable", "effort": "high",
       "needs": ["d3-rules", "members-see-more-opus", "find-group-opus"],
@@ -141,7 +148,7 @@
       "note": "Not designed yet. The Architect designs it first."
     },
     {
-      "id": "after-notes",
+      "id": "after-notes", "theme": "polish",
       "title": "Small items: Library final lock, tasks 011 and 012, care reminders by email, push notifications",
       "parent": "one-shape-notes",
       "needs": ["one-shape-notes"],
@@ -149,7 +156,7 @@
       "detail": "claude/push-notifications-plan-fable.md"
     },
     {
-      "id": "rostering-easier",
+      "id": "rostering-easier", "theme": "teams",
       "title": "Rostering made easier, steps 2 to 13",
       "prompt": "claude/rostering-easier-prompts.md",
       "needs": [],
@@ -158,7 +165,7 @@
       "note": "Step 1 (read) done; step 2 (per-service \"how often\" design) not started. Never alongside Teams build."
     },
     {
-      "id": "biometric",
+      "id": "biometric", "theme": "security",
       "title": "Fingerprint and face unlock",
       "model": "Sonnet",
       "prompt": "claude/biometric-unlock-sonnet-prompt.md",
@@ -169,7 +176,7 @@
       "check": "The 15 Dec read said \"do not merge yet, one fix round\". Was the fix round run and merged?"
     },
     {
-      "id": "care-save-screens",
+      "id": "care-save-screens", "theme": "care",
       "title": "Care-save screens",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/care-save-screens-sonnet-prompt.md",
@@ -178,7 +185,7 @@
       "check": "Was it run and merged?"
     },
     {
-      "id": "small-screens-dec",
+      "id": "small-screens-dec", "theme": "polish",
       "title": "Dark mode fields, profile card headers, sidebar search, leave settings look",
       "model": "Sonnet",
       "needs": [],

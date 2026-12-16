@@ -76,6 +76,10 @@
   .dlg .close{float:right;border:none;background:var(--greybg);color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
   .chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin:2px 4px 2px 0;cursor:pointer;font-size:13px}
   .hidden{display:none}
+  .theme{margin:0 0 20px}
+  .theme h3{font-size:16px;margin:16px 4px 8px;display:flex;align-items:center;gap:8px}
+  .theme h3 .n{font-size:12px;font-weight:600;background:var(--greenbg);color:var(--green);border-radius:999px;padding:1px 8px}
+  .donehead{color:var(--soft);font-size:14px;margin:2px 4px 6px}
   .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
   .refresh{border:none;background:var(--orange);color:#fff;padding:11px 20px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
   .refresh[disabled]{opacity:.6;cursor:default}
@@ -97,10 +101,12 @@
   <div class="tally" id="tally"></div>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="board">Board</button>
+    <button role="tab" aria-selected="false" data-tab="done" id="donetab">Done</button>
     <button role="tab" aria-selected="false" data-tab="tree">Family tree</button>
     <button role="tab" aria-selected="false" data-tab="queue">Rules queue</button>
   </div>
   <div id="board"></div>
+  <div id="done" class="hidden"></div>
   <div id="tree" class="hidden">
     <div class="legend" id="legend"></div>
     <div id="graph">Drawing…</div>
@@ -194,16 +200,33 @@ function card(j) {
 
 function render() {
   const counts = Object.fromEntries(ORDER.map(s => [s, jobs.filter(j => j.eff === s).length]));
-  $('#tally').innerHTML = ['needs-me','do-not-merge','ready-to-merge','ready','waiting'].map(s =>
+  $('#donetab').textContent = `Done (${counts.done})`;
+  $('#tally').innerHTML = ['needs-me','do-not-merge','ready-to-merge','ready','waiting','done'].map(s =>
     `<div class="tile" data-jump="${s}"><b>${counts[s]}</b><small>${ICON[s]} ${LABEL[s]}</small></div>`).join('');
-  $('#board').innerHTML = ORDER.map(s => {
+  $('#board').innerHTML = ORDER.filter(s => s !== 'done').map(s => {
     const list = jobs.filter(j => j.eff === s);
     if (!list.length && !['needs-me','do-not-merge'].includes(s)) return '';
     return `<section id="sec-${s}"><h2>${ICON[s]} ${LABEL[s]}</h2>${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<div class="empty">Nothing here.</div>'}</section>`;
   }).join('');
   renderQueue();
+  renderDone();
   document.querySelectorAll('.job').forEach(el => el.onclick = () => openJob(el.dataset.id));
-  document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => { tab('board'); document.getElementById('sec-' + el.dataset.jump)?.scrollIntoView({behavior:'smooth'}); });
+  document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => {
+    if (el.dataset.jump === 'done') { tab('done'); return; }
+    tab('board'); document.getElementById('sec-' + el.dataset.jump)?.scrollIntoView({behavior:'smooth'});
+  });
+}
+
+// Finished work, grouped by theme (set per job as "theme" in threads.json; themes are defined once at the top).
+function renderDone() {
+  const list = jobs.filter(j => j.eff === 'done');
+  if (!list.length) { $('#done').innerHTML = '<div class="empty">Nothing finished yet.</div>'; return; }
+  const themes = data.themes || {};
+  const groups = Object.keys(themes).map(k => ({ ...themes[k], items: list.filter(j => j.theme === k) }));
+  const rest = list.filter(j => !themes[j.theme]);
+  if (rest.length) groups.push({ label: 'Other', icon: '📦', items: rest });
+  $('#done').innerHTML = `<div class="donehead">${list.length} finished, grouped by theme.</div>` + groups.filter(g => g.items.length).map(g =>
+    `<div class="theme"><h3>${g.icon || ''} ${esc(g.label)} <span class="n">${g.items.length}</span></h3><div class="grid">${g.items.map(card).join('')}</div></div>`).join('');
 }
 
 function renderQueue() {
@@ -295,7 +318,7 @@ async function drawTree() {
 
 function tab(name) {
   document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
-  for (const id of ['board','tree','queue']) $('#' + id).classList.toggle('hidden', id !== name);
+  for (const id of ['board','done','tree','queue']) $('#' + id).classList.toggle('hidden', id !== name);
   if (name === 'tree') drawTree();
 }
 document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
