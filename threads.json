@@ -80,6 +80,9 @@
       "needs": [],
       "status": "needs-me",
       "needs_me": "Confirm \"Rules lab\" is listed in GitHub, Settings, Rules, \"Protect main\".",
+      "how": ["Open the link below (you must be signed in as pian1966).", "Click the rule set called \"Protect main\".", "Scroll to \"Require status checks to pass\".", "Look for \"Rules lab\" in that list. Listed = done, tell Claude \"Rules lab is listed\". Not listed = tell Claude, and it will give you the exact steps to add it.", "Stuck? Send Claude a screenshot of that page."],
+      "link": {"label": "Open GitHub rules for church-hub", "url": "https://github.com/pian1966/church-hub/settings/rules"},
+      "ask_claude": "Thread Keeper job rules-lab-confirm: I need to confirm that \"Rules lab\" is a required check in GitHub, Settings, Rules, \"Protect main\" for pian1966/church-hub. Walk me through it one click at a time. I will paste a screenshot of the page; tell me whether Rules lab is listed, and if not, exactly what to click to add it. Then update the board (claude/WORK-BOARD.md) row 3.",
       "detail": "claude/rules-lab-check-status.md"
     },
     {
