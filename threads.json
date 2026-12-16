@@ -2,8 +2,8 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-16T15:59:46+02:00",
-  "updated_by": "Owner (dashboard)",
+  "updated": "2026-12-16T16:51:20+02:00",
+  "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is about 243,791 true bytes (after PR 583); our stop sign is 247,000; Firebase's limit is 256,000.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
@@ -113,9 +113,10 @@
       "prompt": "claude/members-see-more-screens-sonnet-prompt.md",
       "parent": "members-see-more-opus",
       "branch": "members-see-more-screens",
+      "pr": 588,
       "needs": ["members-see-more-opus", "rules-live-confirm"],
-      "status": "waiting",
-      "note": "The prompt card needs only the merge; the work board also holds it until you confirm the rules are live."
+      "status": "done",
+      "note": "PR 588 merged 16 Dec (named as merged in the Find a Midweek Group docs). GitHub could not be read this run, so please say if that is wrong."
     },
     {
       "id": "care-entry-screens", "theme": "care",
@@ -143,12 +144,27 @@
       "model": "Opus", "effort": "medium",
       "prompt": "claude/find-midweek-group-opus-prompt.md",
       "branch": "find-midweek-group-opus",
+      "pr": 589,
       "clashes_with": ["teams-build"],
       "needs": ["members-see-more-opus", "rules-live-confirm"],
       "architect_read": "required",
       "rules_queue": 3,
       "status": "waiting",
-      "note": "Next in the rules queue; only your rules-live check holds it. About +1,860 bytes of rules. New place in the rules, so the Architect reads before merge."
+      "note": "PR 589 is open and its status doc says every check passed (Rules lab: 245,893 true bytes). NOT merged: it waits for the Architect's read. A second build (find-group-opus-55) is also asked for; you choose which to keep."
+    },
+    {
+      "id": "find-group-opus-55", "theme": "members",
+      "title": "Find a Midweek Group: rules and data, second build at Opus 5.5",
+      "model": "Opus 5.5", "effort": "medium",
+      "prompt": "claude/find-midweek-group-opus-55-prompt.md",
+      "parent": "members-see-more-opus",
+      "branch": "find-midweek-group-opus-55",
+      "clashes_with": ["teams-build", "find-group-screens"],
+      "needs": ["members-see-more-opus", "members-see-more-screens"],
+      "architect_read": "required",
+      "rules_queue": 3,
+      "status": "ready",
+      "note": "A second opinion on PR 589. It must not merge or close 589; you pick which one to keep."
     },
     {
       "id": "find-group-read", "theme": "members",
