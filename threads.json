@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-17T06:55:00+02:00",
+  "updated": "2026-12-17T08:55:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is about 245,865 true bytes (after PR 590); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue is One shape for notes step 1 (it frees about 3,000 bytes); then Teams T2. GitHub could not be read this run, so this is from the docs.",
   "themes": {
@@ -286,10 +286,48 @@
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/visits-robot-and-leftovers-opus-prompts.md",
       "branch": "visits-robot-opus",
+      "pr": 594,
       "needs": [],
       "clashes_with": ["visits-leftovers", "one-shape-notes-1"],
-      "status": "check",
-      "check": "This prompt has no card. It says run it one at a time with the leftovers job and not to touch the rules while step N1 is using the queue. Do you want it run now, or after N1?"
+      "architect_read": "required",
+      "status": "do-not-merge",
+      "note": "PR 594 is open and not merged. No change to the security rules. The Architect's first read said not yet (four fixes, now built). Waiting for the Architect's short read. Leave the care-reminders switch off.",
+      "detail": "claude/visits-robot-opus-status.md"
+    },
+    {
+      "id": "visits-robot-read", "theme": "care",
+      "title": "Architect's read of the care reminders robot (PR 594)",
+      "model": "Fable 5.2", "effort": "high",
+      "parent": "visits-robot-opus",
+      "needs": ["visits-robot-opus"],
+      "status": "done",
+      "note": "Done 17 Dec: well built and privacy holds, but do not merge yet. Four fixes (V1 to V4).",
+      "detail": "claude/visits-robot-read-fable.md"
+    },
+    {
+      "id": "visits-robot-fixes", "theme": "care",
+      "title": "Care reminders: four fixes (step 7b)",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/visits-robot-read-fable.md",
+      "parent": "visits-robot-opus",
+      "branch": "visits-robot-opus",
+      "pr": 594,
+      "needs": ["visits-robot-read"],
+      "status": "done",
+      "note": "All four fixes pushed to PR 594 on 17 Dec, not merged. No rules change. GitHub checks green; the Thread gate is red only for the Architect's read.",
+      "detail": "claude/visits-robot-opus-status.md"
+    },
+    {
+      "id": "visits-robot-second-read", "theme": "care",
+      "title": "Architect's short read of the four fixes (step 8b)",
+      "model": "Fable 5.2", "effort": "high",
+      "prompt": "claude/visits-robot-read-fable.md",
+      "parent": "visits-robot-opus",
+      "pr": 594,
+      "needs": ["visits-robot-fixes"],
+      "architect_read": "required",
+      "status": "ready",
+      "note": "This is Prompt 2 at the end of the Architect's read doc. If it says nothing needs changing, PR 594 may be merged."
     },
     {
       "id": "visits-leftovers", "theme": "care",
@@ -300,7 +338,7 @@
       "needs": [],
       "clashes_with": ["visits-robot-opus"],
       "status": "check",
-      "check": "This prompt has no card. It says run it one at a time with the care reminders job. Which goes first?"
+      "check": "This prompt has no card. It says run it one at a time with the care reminders job. That job (PR 594) is built but not merged. Run this one after PR 594 is merged?"
     },
     {
       "id": "after-notes", "theme": "polish",
