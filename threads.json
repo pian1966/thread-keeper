@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-17T14:52:00+02:00",
+  "updated": "2026-12-17T16:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is 243,220 true bytes (after PR 597, One shape for notes step 1, published 17 Dec; it freed about 2,600); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue: Teams T2 (allowance 3,500, about 246,700), then One shape for notes step 2b (frees about 5,100), then roster conflicts T8a (allowance 300).",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is 243,220 true bytes (after PR 597, One shape for notes step 1, published 17 Dec; it freed about 2,600); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue: Teams T2 (allowance 3,500, about 246,700; now ready, N2a merged 17 Dec with no rules change), then One shape for notes step 2b (frees about 5,100), then roster conflicts T8a (allowance 300).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -72,8 +72,8 @@
       "prompt": "claude/teams-build-prompts.md",
       "needs": ["teams-answers", "one-shape-notes-1", "one-shape-notes-2a"],
       "clashes_with": ["rostering-easier", "home-card-days-away"],
-      "status": "waiting",
-      "note": "Step 1 of One shape for notes is merged. T2 now waits only for step N2a (the notes part). Each Teams step also does what claude/teams-build-changes-17-dec-2026.md lists (ask to join a team, certain Sundays, a team that stands down). The old T8 is replaced by the roster conflicts steps."
+      "status": "ready",
+      "note": "Step N2a is merged (PR 600, 17 Dec), so T2 can start. T2 uses the rules queue (stop if the estimate would pass 247,000). Not beside the Count-again job (visits-leftovers), the Home card job or rostering. Each Teams step also does what claude/teams-build-changes-17-dec-2026.md lists (ask to join a team, certain Sundays, a team that stands down). The old T8 is replaced by the roster conflicts steps."
     },
     {
       "id": "rostering-conflicts-answers", "theme": "teams",
@@ -234,8 +234,8 @@
       "effort": "high",
       "needs": ["d3-rules", "members-see-more-opus", "find-group-opus-55"],
       "rules_queue": 4,
-      "status": "running",
-      "note": "Design merged (PR 593). Step N1 merged 17 Dec (PR 597; rules published, true size 243,220 bytes). Your yes to all three is saved. N2a can start now; N2b only 7 or more days after N2a and after Teams T2 and T3.",
+      "status": "waiting",
+      "note": "Design merged (PR 593). Steps N1 (PR 597) and N2a (PR 600, 0.158.5) are merged on 17 Dec. Only N2b is left: not before about 24 Dec, and after Teams T2 and T3.",
       "detail": "claude/one-shape-notes-status.md"
     },
     {
@@ -435,11 +435,12 @@
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/one-shape-notes-2a-opus-prompt.md",
       "parent": "one-shape-notes",
+      "pr": 600,
       "branch": "one-shape-notes-2a",
       "needs": ["one-shape-notes-1"],
       "clashes_with": ["teams-build", "rostering-easier"],
-      "status": "ready",
-      "note": "No rule changes. Prompt written 17 Dec; no branch or PR yet. When it is merged, ask Usage -> versions which version phones must be on before step 2b."
+      "status": "done",
+      "note": "Merged 17 Dec (PR 600, 0.158.5). No rule changes. Phones now work out their own reminders and the Office and petty cash notes. Before step 2b, Usage -> versions must show no phone opened in the last 7 days on a copy older than 0.158.5. One small thing to decide before 2b: should the entry keep who sent a petty cash spend back?"
     },
     {
       "id": "one-shape-notes-2b", "theme": "security",
@@ -453,7 +454,7 @@
       "architect_read": "required",
       "rules_queue": 7,
       "status": "waiting",
-      "note": "Not before N2a has been merged for 7 days, Teams T2 and T3 are merged, and Usage -> versions shows no phone on an older copy. Frees about 5,100 bytes."
+      "note": "N2a merged 17 Dec, so the earliest is about 24 Dec. Also needs Teams T2 and T3 merged, and Usage -> versions showing no phone opened in the last 7 days on a copy older than 0.158.5. Frees about 5,100 bytes."
     },
     {
       "id": "one-shape-notes-2b-read", "theme": "security",
@@ -540,6 +541,16 @@
       "needs": [],
       "status": "done",
       "note": "Merged 17 Dec (PR 598, 0.158.3)."
+    },
+    {
+      "id": "service-outline-design", "theme": "teams",
+      "title": "Service outline: the design",
+      "model": "Fable",
+      "prompt": "claude/service-outline-answers-17-dec-2026.md",
+      "needs": [],
+      "architect_read": "required",
+      "status": "waiting",
+      "note": "Your answers are saved (17 Dec). The Architect designs it after the every-church chain, because it does not fit in the security rules yet (short by about 3,800 bytes even after N2b). Detail: claude/service-planning-roadmap.md."
     }
   ]
 }
