@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-17T09:55:00+02:00",
+  "updated": "2026-12-17T10:58:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is about 245,865 true bytes (after PR 590); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue is One shape for notes step 1 (it frees about 3,000 bytes); then Teams T2. GitHub could not be read this run, so this is from the docs.",
   "themes": {
@@ -291,7 +291,7 @@
       "clashes_with": ["visits-leftovers", "one-shape-notes-1"],
       "architect_read": "required",
       "status": "do-not-merge",
-      "note": "PR 594 is open and not merged. No change to the security rules. The Architect's second read (17 Dec) says the four fixes are right but two more small ones are needed (V5, V6). Do not merge; leave the care-reminders switch off.",
+      "note": "PR 594 is open and not merged (now 0.158.2). No change to the security rules. All six fixes (V1 to V6) are built; waiting for the Architect's third read. Do not merge; leave the care-reminders switch off.",
       "detail": "claude/visits-robot-opus-status.md"
     },
     {
@@ -340,8 +340,8 @@
       "pr": 594,
       "needs": ["visits-robot-second-read"],
       "architect_read": "required",
-      "status": "ready",
-      "note": "This is Prompt 1 in the Architect's second read doc. Push to PR 594 and do not merge. No change to the security rules.",
+      "status": "done",
+      "note": "Built and pushed to PR 594 (0.158.2) on 17 Dec. V5 and V6 done. No change to the security rules. Not merged.",
       "detail": "claude/visits-robot-second-read-fable.md"
     },
     {
@@ -353,7 +353,7 @@
       "pr": 594,
       "needs": ["visits-robot-fixes-2"],
       "architect_read": "required",
-      "status": "waiting",
+      "status": "ready",
       "note": "This is Prompt 2 in the Architect's second read doc. If it says nothing needs changing, PR 594 may be merged."
     },
     {
