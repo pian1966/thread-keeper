@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-16T22:50:00+02:00",
+  "updated": "2026-12-17T06:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is about 243,791 true bytes (after PR 583); our stop sign is 247,000; Firebase's limit is 256,000. PR 590 (not merged) would make it 245,865 true bytes.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is about 245,865 true bytes (after PR 590); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue is One shape for notes step 1 (it frees about 3,000 bytes); then Teams T2. GitHub could not be read this run, so this is from the docs.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -61,18 +61,19 @@
       "title": "Teams: design decisions Q1 to Q11",
       "parent": "teams-design",
       "needs": [],
-      "status": "needs-me",
-      "needs_me": "Answer Q1 to Q11 in the status doc (each has a recommendation).",
-      "detail": "claude/teams-design-status.md"
+      "status": "done", "owner_done": true,
+      "note": "Answered 17 Dec (Q2, Q8 and Q11 differ from the recommendation; the Architect advises all as chosen).",
+      "detail": "claude/teams-answers-17-dec-2026.md"
     },
     {
       "id": "teams-build", "theme": "teams",
       "title": "Teams build, T2 to T7",
       "model": "Opus, Fable, Sonnet, Haiku, Sonnet",
       "prompt": "claude/teams-build-prompts.md",
-      "needs": ["teams-answers"],
+      "needs": ["teams-answers", "one-shape-notes-1"],
       "clashes_with": ["rostering-easier", "home-card-days-away"],
-      "status": "waiting"
+      "status": "waiting",
+      "note": "T2 may start once One shape for notes step 1 is merged (and step N2a for the note part). T8 (position clashes) is a new small step after T6."
     },
     {
       "id": "rules-lab-confirm", "theme": "security",
@@ -103,7 +104,7 @@
       "parent": "members-see-more-opus",
       "needs": ["members-see-more-opus"],
       "status": "needs-me",
-      "needs_me": "On the Firebase rules page, press Ctrl+F and search for attendeeCan('board'). Found = live. Not found = publish from the firestore.rules link on GitHub. Do not tick \"See the Community board\" in Settings until the screens step is merged.",
+      "needs_me": "On the Firebase rules page, press Ctrl+F and search for attendeeCan('board') and for lifeAsks. Found = live. Not found = publish from the firestore.rules link on GitHub. Do not tick \"See the Community board\" in Settings until the screens step is merged.",
       "detail": "claude/members-see-more-status.md"
     },
     {
@@ -151,9 +152,8 @@
       "needs": ["members-see-more-opus", "rules-live-confirm"],
       "architect_read": "required",
       "rules_queue": 3,
-      "status": "check",
-      "note": "PR 589 is open and its status doc says every check passed (Rules lab: 245,893 true bytes). NOT merged: it waits for the Architect's read. The second build is PR 590; you choose which to keep (the 590 status doc recommends 590).",
-      "check": "The Architect's prompt says PR 589 was closed on 16 Dec, replaced by 590. Is 589 closed?"
+      "status": "done",
+      "note": "PR 589 was closed on 16 Dec and replaced by PR 590 (the Work Board and the Architect's read both say so)."
     },
     {
       "id": "find-group-opus-55",
@@ -169,9 +169,8 @@
       "architect_read": "required",
       "rules_queue": 3,
       "pr": 590,
-      "status": "needs-me",
-      "needs_me": "The Architect's read says YES, approve PR 590. Check GitHub still shows head ff648a3 with every check green. Then add the label architect-approved (or comment /architect-ok) and press Merge. To check the rules went live, search the Firebase rules page for lifeAsks.",
-      "note": "Architect's read of 590 done 16 Dec: rules are right, no rules change asked. 589 is closed. True size 245,865 bytes (680 under the stop sign on the estimate)."
+      "status": "done",
+      "note": "PR 590 merged 16 Dec about 20:46 UTC (0.157.1), after the Architect's read said yes. True size about 245,865 bytes."
     },
     {
       "id": "find-group-read",
@@ -195,11 +194,12 @@
       "prompt": "claude/find-midweek-group-55-read-fable.md",
       "parent": "find-group-opus-55",
       "branch": "find-midweek-group-fixes",
+      "pr": 591,
       "needs": ["find-group-opus-55"],
       "clashes_with": ["find-group-screens"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Its prompt is inside the Architect's read (\"The prompt for step 3d\"). No rules change. It still needs saving as its own prompt doc."
+      "status": "done",
+      "note": "PR 591 merged 16 Dec (0.157.2)."
     },
     {
       "id": "find-group-screens",
@@ -210,21 +210,97 @@
       "prompt": "claude/find-midweek-group-screens-sonnet-prompt.md",
       "parent": "find-group-opus-55",
       "needs": ["find-group-opus-55", "find-group-read", "find-group-fixes"],
-      "status": "waiting",
+      "status": "done",
       "clashes_with": ["find-group-fixes"],
       "branch": "find-midweek-group-screens",
-      "note": "The Architect says start after the small fixes (3d), and the prompt needs five small changes first (listed in the read). Say the word and Claude will make them."
+      "pr": 592,
+      "note": "PR 592 merged 16 Dec (0.158.0)."
     },
     {
       "id": "one-shape-notes",
       "theme": "security",
-      "title": "One shape for notes (frees 5,000 to 10,000 bytes)",
-      "model": "Fable",
+      "title": "One shape for notes (whole job: N1, N2a, N2b)",
+      "model": "Fable, then Opus 5.5",
       "effort": "high",
       "needs": ["d3-rules", "members-see-more-opus", "find-group-opus-55"],
       "rules_queue": 4,
-      "status": "waiting",
-      "note": "Not designed yet. The Architect designs it first."
+      "status": "running",
+      "note": "Design done and merged (PR 593, 17 Dec). Frees about 8,100 bytes in two steps (246,320 now, 243,300 after N1, 238,173 after N2b). Step N1 can start now. N2a and N2b wait for your answers.",
+      "detail": "claude/one-shape-notes-status.md"
+    },
+    {
+      "id": "one-shape-notes-design", "theme": "security",
+      "title": "One shape for notes: the Architect's design",
+      "model": "Fable 5.2", "effort": "high",
+      "parent": "one-shape-notes",
+      "pr": 593,
+      "needs": [],
+      "status": "done",
+      "note": "PR 593 (documents only) merged 17 Dec about 05:30 SAST. The Teams design was brought up to date too.",
+      "detail": "claude/one-shape-notes-design-fable.md"
+    },
+    {
+      "id": "one-shape-notes-answers", "theme": "security",
+      "title": "One shape for notes: your decisions and questions",
+      "parent": "one-shape-notes",
+      "needs": ["one-shape-notes-design"],
+      "status": "needs-me",
+      "needs_me": "Answer the six decisions and five questions at the end of the design doc (yes or no to each; the Architect recommends yes to most). N1 needs no answer; N2a and N2b do.",
+      "detail": "claude/one-shape-notes-design-fable.md"
+    },
+    {
+      "id": "one-shape-notes-1", "theme": "security",
+      "title": "One shape for notes, step N1: write the repeated checks once",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/one-shape-notes-1-opus-prompt.md",
+      "parent": "one-shape-notes",
+      "branch": "one-shape-notes-1",
+      "needs": ["one-shape-notes-design"],
+      "clashes_with": ["teams-build", "rostering-easier"],
+      "architect_read": "required",
+      "rules_queue": 5,
+      "status": "ready",
+      "note": "Nothing changes for anyone. Frees about 3,020 bytes. Open the PR and do not merge."
+    },
+    {
+      "id": "one-shape-notes-1-read", "theme": "security",
+      "title": "Architect's read of step N1",
+      "model": "Fable 5.2", "effort": "high",
+      "prompt": "claude/one-shape-notes-1-read-fable-prompt.md",
+      "parent": "one-shape-notes-1",
+      "needs": ["one-shape-notes-1"],
+      "status": "waiting"
+    },
+    {
+      "id": "find-group-switch-on", "theme": "members",
+      "title": "Find a Midweek Group: switch it on",
+      "parent": "find-group-screens",
+      "needs": ["find-group-screens"],
+      "status": "needs-me",
+      "needs_me": "No group shows in Find a group until a leader (or Administrator or Pastor) switches \"Show in Find a group\" on for it. Then try asking to join with a made-up person.",
+      "detail": "claude/WORK-BOARD.md"
+    },
+    {
+      "id": "visits-robot-opus", "theme": "care",
+      "title": "Pastoral care reminders by email (step 7)",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/visits-robot-and-leftovers-opus-prompts.md",
+      "branch": "visits-robot-opus",
+      "needs": [],
+      "clashes_with": ["visits-leftovers", "one-shape-notes-1"],
+      "status": "check",
+      "check": "This prompt has no card. It says run it one at a time with the leftovers job and not to touch the rules while step N1 is using the queue. Do you want it run now, or after N1?"
+    },
+    {
+      "id": "visits-leftovers", "theme": "care",
+      "title": "Count again, Council report boxes, leaders' list (step 6b)",
+      "model": "Opus 5.5", "effort": "medium",
+      "prompt": "claude/visits-robot-and-leftovers-opus-prompts.md",
+      "branch": "visits-screens-data-leftovers",
+      "needs": [],
+      "clashes_with": ["visits-robot-opus"],
+      "status": "check",
+      "check": "This prompt has no card. It says run it one at a time with the care reminders job. Which goes first?"
     },
     {
       "id": "after-notes", "theme": "polish",
@@ -251,8 +327,8 @@
       "pr": 560,
       "needs": [],
       "architect_read": "required",
-      "status": "check",
-      "check": "The 15 Dec read said \"do not merge yet, one fix round\". Was the fix round run and merged?"
+      "status": "done",
+      "note": "The Work Board says it is merged (0.154.4) and tried on Android and iPad. Still to try: Android 10, Windows, iPhone."
     },
     {
       "id": "care-save-screens", "theme": "care",
