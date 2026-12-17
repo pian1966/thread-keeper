@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-17T16:55:00+02:00",
+  "updated": "2026-12-17T18:51:30+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is 243,220 true bytes (after PR 597, One shape for notes step 1, published 17 Dec; it freed about 2,600); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue: Teams T2 (allowance 3,500, about 246,700; now ready, N2a merged 17 Dec with no rules change), then One shape for notes step 2b (frees about 5,100), then roster conflicts T8a (allowance 300).",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is 243,220 true bytes (after PR 597, published 17 Dec); our stop sign is 247,000; Firebase's limit is 256,000. Teams T2 (PR 601, built, waiting for the Architect's read) will take it to 246,702 true bytes, only about 300 under the stop sign. Next after it: One shape for notes step 2b (frees about 5,100), then roster conflicts T8a (allowance 300).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -72,8 +72,24 @@
       "prompt": "claude/teams-build-prompts.md",
       "needs": ["teams-answers", "one-shape-notes-1", "one-shape-notes-2a"],
       "clashes_with": ["rostering-easier", "home-card-days-away"],
+      "branch": "teams-data",
+      "pr": 601,
+      "status": "do-not-merge",
+      "note": "Step T2 is built (PR 601, 0.158.6, 17 Dec). Red on purpose: the Architect's read (T3) is needed before it can merge. All other checks are green. Rules true size 246,702 bytes (stop sign 247,000). Nobody sees anything yet; T4 to T7 follow after the read. Not beside the Count-again job (visits-leftovers), the Home card job or rostering. Each Teams step also does what claude/teams-build-changes-17-dec-2026.md lists. The old T8 is replaced by the roster conflicts steps.",
+      "detail": "claude/teams-data-status.md"
+    },
+    {
+      "id": "teams-read", "theme": "teams",
+      "title": "Teams T3: Architect's read of PR 601",
+      "model": "Fable", "effort": "high",
+      "prompt": "claude/teams-build-prompts.md",
+      "parent": "teams-build",
+      "needs": [],
+      "architect_read": "this is the read",
+      "pr": 601,
       "status": "ready",
-      "note": "Step N2a is merged (PR 600, 17 Dec), so T2 can start. T2 uses the rules queue (stop if the estimate would pass 247,000). Not beside the Count-again job (visits-leftovers), the Home card job or rostering. Each Teams step also does what claude/teams-build-changes-17-dec-2026.md lists (ask to join a team, certain Sundays, a team that stands down). The old T8 is replaced by the roster conflicts steps."
+      "note": "PR 601 is open and waiting for this read. The Architect should also weigh three choices the builder made differently from the design: the team leader's id is now visible beside the department (lineupLeads); only the church office may move a team; and a department leader's put-on-a-date is one write per position. Then you add the label architect-approved or comment /architect-ok.",
+      "detail": "claude/teams-data-status.md"
     },
     {
       "id": "rostering-conflicts-answers", "theme": "teams",
