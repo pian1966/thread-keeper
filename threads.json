@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-17T12:52:00+02:00",
+  "updated": "2026-12-17T14:52:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is about 245,865 true bytes (after PR 590; no rules change since, PRs 594 and 596 did not touch them); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue is One shape for notes step 1 (PR 597, built; it frees about 3,000 bytes, estimated 246,320 to 243,300; its true size is on the Rules lab run); then Teams T2.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is 243,220 true bytes (after PR 597, One shape for notes step 1, published 17 Dec; it freed about 2,600); our stop sign is 247,000; Firebase's limit is 256,000. Next in the queue: Teams T2 (allowance 3,500, about 246,700), then One shape for notes step 2b (frees about 5,100), then roster conflicts T8a (allowance 300).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -70,19 +70,19 @@
       "title": "Teams build, T2 to T7",
       "model": "Opus, Fable, Sonnet, Haiku, Sonnet",
       "prompt": "claude/teams-build-prompts.md",
-      "needs": ["teams-answers", "one-shape-notes-1"],
+      "needs": ["teams-answers", "one-shape-notes-1", "one-shape-notes-2a"],
       "clashes_with": ["rostering-easier", "home-card-days-away"],
       "status": "waiting",
-      "note": "T2 may start once One shape for notes step 1 is merged (and step N2a for the note part). T8 (position clashes) is a new small step after T6. Your 17 Dec answers on rostering conflicts mean the Teams design needs updating before T2 (see the rostering conflicts job)."
+      "note": "Step 1 of One shape for notes is merged. T2 now waits only for step N2a (the notes part). Each Teams step also does what claude/teams-build-changes-17-dec-2026.md lists (ask to join a team, certain Sundays, a team that stands down). The old T8 is replaced by the roster conflicts steps."
     },
     {
       "id": "rostering-conflicts-answers", "theme": "teams",
-      "title": "Rostering conflicts and staff: five questions still open",
+      "title": "Rostering conflicts and staff: your answers",
       "prompt": "claude/rostering-conflicts-answers-17-dec-2026.md",
       "needs": [],
       "clashes_with": ["teams-build", "rostering-easier"],
-      "status": "needs-me",
-      "needs_me": "Your answers of 17 Dec are saved. Five questions are still open: are employed staff still never flagged as overcommitted; is 'how often' per person or per service; can staff opt out of serving at several services on one Sunday; does the hand override also cover a congregation member at two services; and does a team leader who rosters their own team count as a roster maker who may override?",
+      "status": "done", "owner_done": true,
+      "note": "All answered 17 Dec (you said go with all five suggestions). Designed and merged (PR 599). One thing to tell Claude before step T8c: say 'no switch' if you want the new behaviour on from day one; the prompt assumes a switch.",
       "detail": "claude/rostering-conflicts-answers-17-dec-2026.md"
     },
     {
@@ -235,7 +235,7 @@
       "needs": ["d3-rules", "members-see-more-opus", "find-group-opus-55"],
       "rules_queue": 4,
       "status": "running",
-      "note": "Design done and merged (PR 593, 17 Dec). Frees about 8,100 bytes in two steps (246,320 now, 243,300 after N1, 238,173 after N2b). Step N1 is built (PR 597) and waits for the Architect's read. N2a and N2b wait for your answers.",
+      "note": "Design merged (PR 593). Step N1 merged 17 Dec (PR 597; rules published, true size 243,220 bytes). Your yes to all three is saved. N2a can start now; N2b only 7 or more days after N2a and after Teams T2 and T3.",
       "detail": "claude/one-shape-notes-status.md"
     },
     {
@@ -254,8 +254,8 @@
       "title": "One shape for notes: your decisions and questions",
       "parent": "one-shape-notes",
       "needs": ["one-shape-notes-design"],
-      "status": "needs-me",
-      "needs_me": "Answer the six decisions and five questions at the end of the design doc (yes or no to each; the Architect recommends yes to most). N1 needs no answer; N2a and N2b do.",
+      "status": "done", "owner_done": true,
+      "note": "Answered 17 Dec: yes to all three (own reminders, the two Office notices, all seven petty cash notes). The N2a and N2b prompts are filled in.",
       "detail": "claude/one-shape-notes-design-fable.md"
     },
     {
@@ -270,8 +270,8 @@
       "architect_read": "required",
       "pr": 597,
       "rules_queue": 5,
-      "status": "do-not-merge",
-      "note": "PR 597 is open (0.158.3), built by Opus 5.5. Nothing changes for anyone; frees about 3,000 bytes (246,320 down to 243,300, estimated). Red only because the Architect's read is needed. Rules lab passed; browser tests were still running."
+      "status": "done",
+      "note": "Merged 17 Dec (PR 597, 0.158.4) after the Architect's read and your /architect-ok. Rules published; true size 243,220 bytes."
     },
     {
       "id": "one-shape-notes-1-read", "theme": "security",
@@ -281,8 +281,9 @@
       "parent": "one-shape-notes-1",
       "pr": 597,
       "needs": ["one-shape-notes-1"],
-      "status": "ready",
-      "note": "PR 597 is built and waiting for this read. The step 1 job is not merged (it waits for this read), so this one starts now."
+      "status": "done",
+      "note": "Read done 17 Dec: safe to merge, nothing to fix. Merged after your approval.",
+      "detail": "claude/one-shape-notes-1-read-fable.md"
     },
     {
       "id": "find-group-switch-on", "theme": "members",
@@ -427,6 +428,118 @@
       "needs": [],
       "status": "done",
       "note": "PR 587 merged (confirmed by the owner, 16 Dec)."
+    },
+    {
+      "id": "one-shape-notes-2a", "theme": "security",
+      "title": "One shape for notes, step N2a: the app works out the notes itself",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/one-shape-notes-2a-opus-prompt.md",
+      "parent": "one-shape-notes",
+      "branch": "one-shape-notes-2a",
+      "needs": ["one-shape-notes-1"],
+      "clashes_with": ["teams-build", "rostering-easier"],
+      "status": "ready",
+      "note": "No rule changes. Prompt written 17 Dec; no branch or PR yet. When it is merged, ask Usage -> versions which version phones must be on before step 2b."
+    },
+    {
+      "id": "one-shape-notes-2b", "theme": "security",
+      "title": "One shape for notes, step N2b: remove the rules for those notes",
+      "model": "Opus 5.5", "effort": "medium",
+      "prompt": "claude/one-shape-notes-2b-opus-prompt.md",
+      "parent": "one-shape-notes",
+      "branch": "one-shape-notes-2b",
+      "needs": ["one-shape-notes-2a", "teams-build"],
+      "clashes_with": ["roster-conflicts-data"],
+      "architect_read": "required",
+      "rules_queue": 7,
+      "status": "waiting",
+      "note": "Not before N2a has been merged for 7 days, Teams T2 and T3 are merged, and Usage -> versions shows no phone on an older copy. Frees about 5,100 bytes."
+    },
+    {
+      "id": "one-shape-notes-2b-read", "theme": "security",
+      "title": "Architect's read of step N2b",
+      "model": "Fable 5.2", "effort": "medium",
+      "prompt": "claude/one-shape-notes-2b-opus-prompt.md",
+      "parent": "one-shape-notes-2b",
+      "needs": ["one-shape-notes-2b"],
+      "status": "waiting",
+      "note": "Starts once the N2b pull request is open."
+    },
+    {
+      "id": "roster-conflicts-design", "theme": "teams",
+      "title": "Roster conflicts and doubling up: the design",
+      "model": "Fable 5.2", "effort": "high",
+      "parent": "rostering-conflicts-answers",
+      "pr": 599,
+      "needs": ["rostering-conflicts-answers"],
+      "status": "done",
+      "note": "Design merged 17 Dec (PR 599, documents only). It also brought the Teams and One shape designs up to date.",
+      "detail": "claude/roster-conflicts-design-fable.md"
+    },
+    {
+      "id": "roster-conflicts-data", "theme": "teams",
+      "title": "Roster conflicts T8a: the engine, the Store and one rule",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/roster-conflicts-build-prompts.md",
+      "parent": "roster-conflicts-design",
+      "branch": "roster-conflicts-data",
+      "needs": ["teams-build", "one-shape-notes-2b"],
+      "clashes_with": ["rostering-easier"],
+      "architect_read": "required",
+      "rules_queue": 9,
+      "status": "waiting",
+      "note": "Comes after the Teams words step (T6) and One shape step N2b. Allowance 300 bytes of rule size."
+    },
+    {
+      "id": "roster-conflicts-read", "theme": "teams",
+      "title": "Roster conflicts T8b: Architect's read",
+      "model": "Fable 5.2", "effort": "high",
+      "prompt": "claude/roster-conflicts-build-prompts.md",
+      "parent": "roster-conflicts-data",
+      "needs": ["roster-conflicts-data"],
+      "status": "waiting"
+    },
+    {
+      "id": "roster-conflicts-screens", "theme": "teams",
+      "title": "Roster conflicts T8c: the screens",
+      "model": "Sonnet 5.5", "effort": "high",
+      "prompt": "claude/roster-conflicts-build-prompts.md",
+      "parent": "roster-conflicts-design",
+      "branch": "roster-conflicts-screens",
+      "needs": ["roster-conflicts-data"],
+      "clashes_with": ["rostering-easier"],
+      "status": "waiting",
+      "note": "Tell Claude before this step whether you want the switch (the prompt assumes yes)."
+    },
+    {
+      "id": "roster-conflicts-words", "theme": "teams",
+      "title": "Roster conflicts T8d: the words in five languages",
+      "model": "Haiku 5.5", "effort": "medium",
+      "prompt": "claude/roster-conflicts-build-prompts.md",
+      "parent": "roster-conflicts-screens",
+      "branch": "roster-conflicts-screens",
+      "needs": ["roster-conflicts-screens"],
+      "status": "waiting"
+    },
+    {
+      "id": "roster-conflicts-help", "theme": "teams",
+      "title": "Roster conflicts T8e: help, setup tool, website, brochures, slides",
+      "model": "Sonnet 5.5", "effort": "medium",
+      "prompt": "claude/roster-conflicts-build-prompts.md",
+      "parent": "roster-conflicts-design",
+      "branch": "roster-conflicts-help",
+      "needs": ["roster-conflicts-words"],
+      "status": "waiting"
+    },
+    {
+      "id": "photo-adjust", "theme": "polish",
+      "title": "Change photo: move and zoom",
+      "model": "Sonnet",
+      "pr": 598,
+      "branch": "photo-adjust-sonnet",
+      "needs": [],
+      "status": "done",
+      "note": "Merged 17 Dec (PR 598, 0.158.3)."
     }
   ]
 }
