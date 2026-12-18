@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T08:52:00+02:00",
+  "updated": "2026-12-18T10:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. One shape step 2b (PR 607, 0.159.4) was merged on 18 Dec and took the rules down to 241,427 true bytes (stop sign 247,000; Firebase's limit 256,000). Next: Teams T3c (adds about 300), then roster conflicts T8a (allowance 300).",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is 241,427 true bytes (after PR 607, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is already built and waiting for the Architect's read: it takes the rules to 241,628 true bytes (+201, under its 300 allowance). Teams T3c (adds about 300) has not started. Whichever merges second must start from the latest main.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -219,7 +219,7 @@
       "architect_read": "required",
       "rules_queue": 8,
       "status": "ready",
-      "note": "Step N2b is merged, so the room is free (rules now about 241,400 true bytes). Low risk, found in the Architect's read; adds about 300 bytes. Goes before Roster conflicts T8a. The prompt is at the end of the T2b prompt document."
+      "note": "Step N2b is merged, so the room is free (rules now about 241,400 true bytes). Low risk, found in the Architect's read; adds about 300 bytes. Roster conflicts T8a (PR 608) was built first and is waiting for its read; whichever merges second starts from the latest main. The prompt is at the end of the T2b prompt document."
     },
     {
       "id": "rostering-conflicts-answers", "theme": "teams",
@@ -459,6 +459,20 @@
       "detail": "claude/WORK-BOARD.md"
     },
     {
+      "id": "find-group-tidy", "theme": "members",
+      "title": "Find a group tidy: one list, and the switch at the top of a group's page",
+      "plain": "The 'Find a Midweek Group' card now takes people to the Midweek Groups tab instead of showing a second list. The 'Open to new people' tick moves to the top of a group's page. Screens and words only.",
+      "model": "Sonnet 5.5", "effort": "medium",
+      "prompt": "claude/find-group-tidy-sonnet-prompt.md",
+      "parent": "find-group-screens",
+      "needs": ["find-group-screens"],
+      "branch": "find-group-tidy",
+      "architect_read": "not needed",
+      "pr": 609,
+      "status": "running",
+      "note": "PR 609 (0.159.5) is open and the Thread gate is green. Not merged: the Browser C test is red on the same Messages test as PR 608 ('Remind them sends that one person a message'); main's last run was green. The builder merges once every check is green. After it merges, the tick you turn on for the 'switch it on' job is called 'Open to new people (show in Find a group)'."
+    },
+    {
       "id": "visits-robot-opus", "theme": "care",
       "title": "Pastoral care reminders by email (step 7)",
       "plain": "This builds a helper that sends email reminders about pastoral care visits. The switch is off until you want it on. It is finished.",
@@ -673,8 +687,10 @@
       "clashes_with": ["rostering-easier"],
       "architect_read": "required",
       "rules_queue": 9,
-      "status": "ready",
-      "note": "Teams (T2 to T7) and One shape step N2b are merged, so this can start. Merge it after Teams T3c (the rules go one at a time). Allowance 300 bytes of rule size."
+      "pr": 608,
+      "status": "do-not-merge",
+      "note": "Built on 18 Dec (PR 608, 0.159.5). Red on purpose: the Architect's read (T8b) is needed before it can merge. Rules true size 241,628 (+201). Rule steps: every old path the same as main, new path W 401 (limit 1,000). With the switch off, Suggest gives the same answers as main (24 runs). Browser C is also red on one Messages test ('Remind them sends that one person a message'); the builder saw it pass on rerun and the same test fails on PR 609. Nothing new on screens yet (T8c).",
+      "detail": "claude/roster-conflicts-data-status.md"
     },
     {
       "id": "roster-conflicts-read", "theme": "teams",
@@ -684,7 +700,11 @@
       "prompt": "claude/roster-conflicts-build-prompts.md",
       "parent": "roster-conflicts-data",
       "needs": ["roster-conflicts-data"],
-      "status": "waiting"
+      "architect_read": "this is the read",
+      "pr": 608,
+      "status": "ready",
+      "note": "PR 608 is open and waiting for this read. Please also confirm or overrule one change the builder made from the design: a second service on the same day stays amber until the switch is on. Then you add the label architect-approved or comment /architect-ok.",
+      "detail": "claude/roster-conflicts-data-status.md"
     },
     {
       "id": "roster-conflicts-screens", "theme": "teams",
