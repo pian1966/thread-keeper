@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T18:58:00+02:00",
+  "updated": "2026-12-18T20:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged; its rules publish was still running when this was written. Teams T3c (adds about 300) has not started and must start from the latest main.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -594,8 +594,8 @@
       "prompt": "claude/rostering-easier-prompts.md",
       "needs": [],
       "clashes_with": ["teams-build"],
-      "status": "waiting",
-      "note": "Step 1 (read) done; step 2 (per-service \"how often\" design) not started. Never alongside Teams build."
+      "status": "ready",
+      "note": "Step 1 (read) done; step 2 (per-service \"how often\" design) not started. Teams and the roster clash screens are both merged, so it can start when you want it."
     },
     {
       "id": "biometric", "theme": "security",
@@ -787,8 +787,8 @@
       "needs": ["roster-conflicts-data"],
       "clashes_with": ["rostering-easier"],
       "pr": 611,
-      "status": "running",
-      "note": "PR 611 (0.160.0) is built and open. Not ready to merge yet: Browser B is red on the check 'the brochure for other churches opens, fits' (a brochure panel is too tall), Browser D was still running, and the builder asked that it not be merged because T8d comes next on the same branch. The Thread gate is green. The builder's own words for isiZulu, isiXhosa and Sesotho are drafts for a fluent speaker.",
+      "status": "done",
+      "note": "PR 611 (0.160.0) was merged on 18 Dec. The roster clash screens are in the app. The Suggest switch (settings.rosterDouble) is off until an Administrator turns it on.",
       "detail": "claude/roster-conflicts-screens-status.md"
     },
     {
@@ -798,10 +798,12 @@
       "model": "Haiku 5.5", "effort": "medium",
       "prompt": "claude/roster-conflicts-build-prompts.md",
       "parent": "roster-conflicts-screens",
-      "branch": "roster-conflicts-screens",
+      "branch": "roster-conflicts-words",
       "needs": ["roster-conflicts-screens"],
-      "status": "waiting",
-      "note": "The T8c status doc says it already wrote the words in the five main languages, so this step may be smaller than planned. Worth a look when T8c is merged."
+      "pr": 612,
+      "status": "done",
+      "note": "PR 612 (0.160.1) was merged on 18 Dec. It made one word for 'conflict' on every line. A fluent speaker still needs to read the isiZulu, isiXhosa and Sesotho lines (see the next job).",
+      "detail": "claude/roster-conflicts-words-status.md"
     },
     {
       "id": "roster-conflicts-help", "theme": "teams",
@@ -812,7 +814,20 @@
       "parent": "roster-conflicts-design",
       "branch": "roster-conflicts-help",
       "needs": ["roster-conflicts-words"],
-      "status": "waiting"
+      "pr": 614,
+      "status": "ready-to-merge",
+      "note": "PR 613 (help answers and website sentence, 0.160.2) was merged on 18 Dec. The last part, brochure and slides (PR 614, 0.160.3, branch roster-conflicts-brochures), is open and the Thread gate is green. Its Browser A to D and 'checks' tests were still running at 20:50; merge once they are all green. The builder says the staff meaning ('employed staff set up under Leave') in the help came from the project notes, not from a screen, so it is worth a quick read.",
+      "detail": "claude/roster-conflicts-help-status.md"
+    },
+    {
+      "id": "roster-conflicts-fluent-review", "theme": "teams",
+      "title": "Roster conflicts words: a fluent speaker reads the isiZulu, isiXhosa and Sesotho lines",
+      "plain": "The roster clash words in isiZulu, isiXhosa and Sesotho were written by Claude, not by a person who speaks them. Someone who is fluent needs to read them.",
+      "parent": "roster-conflicts-design",
+      "needs": ["roster-conflicts-words"],
+      "status": "needs-me",
+      "needs_me": "Ask a fluent speaker to read the roster clash lines (list in docs/architecture/handover/roster-conflicts-fluent-review.md). It can go with the Teams lines.",
+      "detail": "claude/roster-conflicts-words-status.md"
     },
     {
       "id": "photo-adjust", "theme": "polish",
