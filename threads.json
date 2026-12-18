@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T12:55:00+02:00",
+  "updated": "2026-12-18T14:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is 241,427 true bytes (after PR 607, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is built and fixed after the Architect's first read; it waits for the second read and takes the rules to 241,628 true bytes (+201, under its 300 allowance; the fixes change no rule). Teams T3c (adds about 300) has not started. Whichever merges second must start from the latest main.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is 241,427 true bytes (after PR 607, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is built and fixed after the Architect's first and second reads (0.159.7); it waits for the third read and takes the rules to 241,628 true bytes (+201, under its 300 allowance; the fixes change no rule). Teams T3c (adds about 300) has not started. Whichever merges second must start from the latest main.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -701,7 +701,7 @@
       "rules_queue": 9,
       "pr": 608,
       "status": "do-not-merge",
-      "note": "Built 18 Dec (PR 608). The Architect's first read (T8b) found two small faults and said the security rule is right. The fixes (T8a-2) are pushed (0.159.6, 10:29 UTC) and every check is green except the Thread gate, red on purpose until the second read. Rules true size 241,628 (+201); the fixes change no rule. Do not merge yet.",
+      "note": "Built 18 Dec (PR 608). The Architect's first two reads each found a small fault; both are fixed (latest push 0.159.7, 12:50 UTC) and every check is green except the Thread gate, red on purpose until the third read. No rule changed since the first read; rules true size 241,628 (+201). Do not merge yet.",
       "detail": "claude/roster-conflicts-read-fable.md"
     },
     {
@@ -736,15 +736,44 @@
     {
       "id": "roster-conflicts-read-2", "theme": "teams",
       "title": "Roster conflicts T8b-2: the Architect's second read",
-      "plain": "The Architect checks the fixes. If they are safe, you are asked to write /architect-ok on PR 608, and it can then be merged.",
+      "plain": "The Architect checked the fixes. All four first-round faults are fixed and the security rule is untouched. One new small fault turned up in a quiet background check, and it has been fixed in the next job.",
       "model": "Fable 5.2", "effort": "high",
       "prompt": "claude/roster-conflicts-data-fixes-opus-prompt.md",
       "parent": "roster-conflicts-data",
       "needs": ["roster-conflicts-data-fixes"],
       "architect_read": "this is the read",
       "pr": 608,
+      "status": "done",
+      "note": "Read on 18 Dec: needs a small fix again (G1). Not a security problem; no rule changed. The quiet check of who is employed could put back an older copy of a person's card.",
+      "detail": "claude/roster-conflicts-read-fable.md"
+    },
+    {
+      "id": "roster-conflicts-data-fixes-2", "theme": "teams",
+      "title": "Roster conflicts T8a-3: the one fix from the second read",
+      "plain": "Fixes the quiet check so it looks at the real database first and only changes the 'employed' mark, never the whole card. No rule changes.",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/roster-conflicts-data-fixes-2-opus-prompt.md",
+      "parent": "roster-conflicts-data",
+      "branch": "roster-conflicts-data",
+      "needs": ["roster-conflicts-read-2"],
+      "architect_read": "required",
+      "pr": 608,
+      "status": "done",
+      "note": "Pushed to PR 608 as 0.159.7 (commit cd0e6ea). Every check is green on GitHub (Browser A to D, checks, test, Rules lab). Thread gate is red on purpose until the third read. No rule changed (44,992 tokens, same as before).",
+      "detail": "claude/roster-conflicts-data-fixes-2-status.md"
+    },
+    {
+      "id": "roster-conflicts-read-3", "theme": "teams",
+      "title": "Roster conflicts T8b-3: the Architect's third read",
+      "plain": "The Architect checks the last fix. If it is safe, you are asked to write /architect-ok on PR 608, and it can then be merged.",
+      "model": "Fable 5.2", "effort": "high",
+      "prompt": "claude/roster-conflicts-data-fixes-2-opus-prompt.md",
+      "parent": "roster-conflicts-data",
+      "needs": ["roster-conflicts-data-fixes-2"],
+      "architect_read": "this is the read",
+      "pr": 608,
       "status": "ready",
-      "note": "Its prompt is at the end of the fixes prompt document. The screens (T8c) wait until PR 608 is merged.",
+      "note": "Its prompt is at the end of the T8a-3 prompt document. The screens (T8c) wait until PR 608 is merged.",
       "detail": "claude/roster-conflicts-read-fable.md"
     },
     {
