@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T14:55:00+02:00",
+  "updated": "2026-12-18T16:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is 241,427 true bytes (after PR 607, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is built and fixed after the Architect's first and second reads (0.159.7); it waits for the third read and takes the rules to 241,628 true bytes (+201, under its 300 allowance; the fixes change no rule). Teams T3c (adds about 300) has not started. Whichever merges second must start from the latest main.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged; its rules publish was still running when this was written. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -219,7 +219,7 @@
       "architect_read": "required",
       "rules_queue": 8,
       "status": "ready",
-      "note": "Step N2b is merged, so the room is free (rules now about 241,400 true bytes). Low risk, found in the Architect's read; adds about 300 bytes. Roster conflicts T8a (PR 608) was built first and is waiting for its read; whichever merges second starts from the latest main. The prompt is at the end of the T2b prompt document."
+      "note": "Step N2b is merged, so the room is free. Roster conflicts T8a (PR 608) merged first on 18 Dec, so main's rules are now 241,628 true bytes; this step must start from the latest main. Low risk, found in the Architect's read; adds about 300 bytes. The prompt is at the end of the T2b prompt document."
     },
     {
       "id": "rostering-conflicts-answers", "theme": "teams",
@@ -700,8 +700,8 @@
       "architect_read": "required",
       "rules_queue": 9,
       "pr": 608,
-      "status": "do-not-merge",
-      "note": "Built 18 Dec (PR 608). The Architect's first two reads each found a small fault; both are fixed (latest push 0.159.7, 12:50 UTC) and every check is green except the Thread gate, red on purpose until the third read. No rule changed since the first read; rules true size 241,628 (+201). Do not merge yet.",
+      "status": "done",
+      "note": "Merged 18 Dec (PR 608, 16:51 SA time) after the Architect's third read said Safe. No rule changed since the first read; rules true size 241,628 (+201). The 'Publish database rules' run for the merge was still running when this was written, so check it prints 'released rules'. After the merge an Administrator or a Pastor should open the app once.",
       "detail": "claude/roster-conflicts-read-fable.md"
     },
     {
@@ -772,8 +772,8 @@
       "needs": ["roster-conflicts-data-fixes-2"],
       "architect_read": "this is the read",
       "pr": 608,
-      "status": "ready",
-      "note": "Its prompt is at the end of the T8a-3 prompt document. The screens (T8c) wait until PR 608 is merged.",
+      "status": "done",
+      "note": "Third read done 18 Dec: Safe. PR 608 has been merged.",
       "detail": "claude/roster-conflicts-read-fable.md"
     },
     {
@@ -786,8 +786,8 @@
       "branch": "roster-conflicts-screens",
       "needs": ["roster-conflicts-data"],
       "clashes_with": ["rostering-easier"],
-      "status": "waiting",
-      "note": "Waits until PR 608 is merged. Tell Claude before this step whether you want the switch (the prompt assumes yes)."
+      "status": "ready",
+      "note": "PR 608 is merged, so this can start. Tell Claude before this step whether you want the switch (the prompt assumes yes)."
     },
     {
       "id": "roster-conflicts-words", "theme": "teams",
@@ -845,12 +845,12 @@
     },
     {
       "id": "reminders-robot-failing", "theme": "care",
-      "title": "The hourly reminder robot has failed 4 times in a row",
+      "title": "The hourly reminder robot has failed 5 times in a row",
       "plain": "The helper that sends reminders every few hours has stopped working since the evening of 17 Dec. GitHub says Firebase told it \"resource exhausted\" (HTTP 429), which usually means a free daily limit was used up.",
       "needs": [],
       "status": "needs-me",
       "needs_me": "Open Firebase for the church project and look at usage and quota (Firestore reads and writes). The last good run was 17 Dec 09:41 UTC; failures since 16:30 UTC, the latest at 06:31 UTC today, all at the step that sends pastoral care reminders. Reminders may not be going out until this is fixed.",
-      "note": "Read from the GitHub run log (run 50240632059). Cause not confirmed: the log says only HTTP 429 RESOURCE_EXHAUSTED. It started before Teams T2 was merged."
+      "note": "Read from the GitHub run logs (runs 50240632059 and later). Cause not confirmed: the log says only HTTP 429 RESOURCE_EXHAUSTED. It started before Teams T2 was merged. Failed again at 13:48 UTC on 18 Dec (5th failure in a row)."
     }
   ]
 }
