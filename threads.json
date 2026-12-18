@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T10:55:00+02:00",
+  "updated": "2026-12-18T12:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is 241,427 true bytes (after PR 607, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is already built and waiting for the Architect's read: it takes the rules to 241,628 true bytes (+201, under its 300 allowance). Teams T3c (adds about 300) has not started. Whichever merges second must start from the latest main.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is 241,427 true bytes (after PR 607, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is built and fixed after the Architect's first read; it waits for the second read and takes the rules to 241,628 true bytes (+201, under its 300 allowance; the fixes change no rule). Teams T3c (adds about 300) has not started. Whichever merges second must start from the latest main.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -459,6 +459,17 @@
       "detail": "claude/WORK-BOARD.md"
     },
     {
+      "id": "remind-test-time", "theme": "polish",
+      "title": "Test fix: the 'Remind them' check passes at any hour",
+      "plain": "A browser test failed at certain hours and blocked other changes. It is fixed on main.",
+      "model": "Opus 5.5", "effort": "medium",
+      "needs": [],
+      "branch": "remind-test-time",
+      "pr": 610,
+      "status": "done",
+      "note": "Merged 18 Dec 09:33 UTC."
+    },
+    {
       "id": "find-group-tidy", "theme": "members",
       "title": "Find a group tidy: one list, and the switch at the top of a group's page",
       "plain": "The 'Find a Midweek Group' card now takes people to the Midweek Groups tab instead of showing a second list. The 'Open to new people' tick moves to the top of a group's page. Screens and words only.",
@@ -470,7 +481,8 @@
       "architect_read": "not needed",
       "pr": 609,
       "status": "running",
-      "note": "PR 609 (0.159.5) is open and the Thread gate is green. Not merged: the Browser C test is red on the same Messages test as PR 608 ('Remind them sends that one person a message'); main's last run was green. The builder merges once every check is green. After it merges, the tick you turn on for the 'switch it on' job is called 'Open to new people (show in Find a group)'."
+      "note": "PR 609 (0.159.5) is open and the Thread gate is green. Not merged: Browser C was red on the 'Remind them' test. PR 610 fixed that test on main at 11:33 (SA time), after 609's run, so 609 needs the latest main merged in and its checks run again. Once green it can merge. After it merges, the tick for the 'switch it on' job is called 'Open to new people (show in Find a group)'.",
+      "detail": "claude/find-group-tidy-status.md"
     },
     {
       "id": "visits-robot-opus", "theme": "care",
@@ -689,8 +701,8 @@
       "rules_queue": 9,
       "pr": 608,
       "status": "do-not-merge",
-      "note": "Built on 18 Dec (PR 608, 0.159.5). Red on purpose: the Architect's read (T8b) is needed before it can merge. Rules true size 241,628 (+201). Rule steps: every old path the same as main, new path W 401 (limit 1,000). With the switch off, Suggest gives the same answers as main (24 runs). Browser C is also red on one Messages test ('Remind them sends that one person a message'); the builder saw it pass on rerun and the same test fails on PR 609. Nothing new on screens yet (T8c).",
-      "detail": "claude/roster-conflicts-data-status.md"
+      "note": "Built 18 Dec (PR 608). The Architect's first read (T8b) found two small faults and said the security rule is right. The fixes (T8a-2) are pushed (0.159.6, 10:29 UTC) and every check is green except the Thread gate, red on purpose until the second read. Rules true size 241,628 (+201); the fixes change no rule. Do not merge yet.",
+      "detail": "claude/roster-conflicts-read-fable.md"
     },
     {
       "id": "roster-conflicts-read", "theme": "teams",
@@ -702,9 +714,38 @@
       "needs": ["roster-conflicts-data"],
       "architect_read": "this is the read",
       "pr": 608,
+      "status": "done",
+      "note": "Read on 18 Dec: needs a small fix, not a security problem. The Architect confirmed your point 1 (a second service stays amber until the switch is on). The fixes are in the next two jobs.",
+      "detail": "claude/roster-conflicts-read-fable.md"
+    },
+    {
+      "id": "roster-conflicts-data-fixes", "theme": "teams",
+      "title": "Roster conflicts T8a-2: the fixes from the Architect's read",
+      "plain": "Fixes two faults the Architect found in the roster clash work: office phones not knowing who is employed, and 'happy to cover' not saving. It also removes a wrong Undo and tidies the check before publishing. No rule changes.",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/roster-conflicts-data-fixes-opus-prompt.md",
+      "parent": "roster-conflicts-data",
+      "branch": "roster-conflicts-data",
+      "needs": ["roster-conflicts-read"],
+      "architect_read": "required",
+      "pr": 608,
+      "status": "done",
+      "note": "Pushed to PR 608 as 0.159.6 (10:29 UTC) and its checks are green. Its own status note had not been saved to the project yet when this was checked.",
+      "detail": "claude/roster-conflicts-read-fable.md"
+    },
+    {
+      "id": "roster-conflicts-read-2", "theme": "teams",
+      "title": "Roster conflicts T8b-2: the Architect's second read",
+      "plain": "The Architect checks the fixes. If they are safe, you are asked to write /architect-ok on PR 608, and it can then be merged.",
+      "model": "Fable 5.2", "effort": "high",
+      "prompt": "claude/roster-conflicts-data-fixes-opus-prompt.md",
+      "parent": "roster-conflicts-data",
+      "needs": ["roster-conflicts-data-fixes"],
+      "architect_read": "this is the read",
+      "pr": 608,
       "status": "ready",
-      "note": "PR 608 is open and waiting for this read. Please also confirm or overrule one change the builder made from the design: a second service on the same day stays amber until the switch is on. Then you add the label architect-approved or comment /architect-ok.",
-      "detail": "claude/roster-conflicts-data-status.md"
+      "note": "Its prompt is at the end of the fixes prompt document. The screens (T8c) wait until PR 608 is merged.",
+      "detail": "claude/roster-conflicts-read-fable.md"
     },
     {
       "id": "roster-conflicts-screens", "theme": "teams",
@@ -717,7 +758,7 @@
       "needs": ["roster-conflicts-data"],
       "clashes_with": ["rostering-easier"],
       "status": "waiting",
-      "note": "Tell Claude before this step whether you want the switch (the prompt assumes yes)."
+      "note": "Waits until PR 608 is merged. Tell Claude before this step whether you want the switch (the prompt assumes yes)."
     },
     {
       "id": "roster-conflicts-words", "theme": "teams",
