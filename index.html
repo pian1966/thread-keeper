@@ -86,6 +86,12 @@
   .refresh{border:none;background:var(--orange);color:#fff;padding:11px 20px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
   .refresh[disabled]{opacity:.6;cursor:default}
   .bar .sub{margin-top:0;flex:1 1 220px}
+  .why{margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:34px}
+  .why:hover{background:var(--bluebg)}
+  .plain{margin-top:8px;background:var(--bluebg);border-radius:10px;padding:10px 12px;font-size:15.5px;line-height:1.55}
+  .plain .lbl{display:block;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:3px}
+  .plain.none{background:var(--greybg);color:var(--soft)}
+  .refresh.alt{background:var(--card);color:var(--blue);border:1px solid var(--line)}
   footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:30px}
 </style>
 </head>
@@ -96,6 +102,7 @@
   <div class="sub live"><span class="dot" id="dot"></span><span id="livetxt">Checking GitHub…</span></div>
   <div class="bar">
     <button class="refresh" id="refresh" type="button">↻ Update now</button>
+    <button class="refresh alt" id="explain" type="button" aria-pressed="false">💬 Explain every tile</button>
     <span class="sub">Re-reads the list and every pull request from GitHub. New prompts in Claude are added when the updater runs.</span>
   </div>
 </header>
@@ -180,6 +187,29 @@ function compute() {
   }
 }
 
+// "What does this do?": a plain-English (ESL level) description on every tile. Text comes from "plain" in threads.json.
+const openWhy = new Set();
+let explainAll = false;
+try { explainAll = localStorage.getItem('tk-explain-all') === '1'; } catch (e) {}
+const NO_PLAIN = 'No plain-English description has been written for this job yet. The next update will add one.';
+function whyBlock(j) {
+  const open = openWhy.has(j.id);
+  return `<button class="why" type="button" data-why="${esc(j.id)}" aria-expanded="${open}">${open ? 'Hide' : '💬 What does this do?'}</button>` +
+    `<div class="plain${j.plain ? '' : ' none'}${open ? '' : ' hidden'}"><span class="lbl">In plain English</span>${esc(j.plain || NO_PLAIN)}</div>`;
+}
+function setWhy(btn, open) {
+  const id = btn.dataset.why;
+  open ? openWhy.add(id) : openWhy.delete(id);
+  btn.setAttribute('aria-expanded', open);
+  btn.textContent = open ? 'Hide' : '💬 What does this do?';
+  btn.nextElementSibling.classList.toggle('hidden', !open);
+}
+function syncExplainButton() {
+  const b = $('#explain'); if (!b) return;
+  b.setAttribute('aria-pressed', explainAll);
+  b.textContent = explainAll ? '💬 Hide all explanations' : '💬 Explain every tile';
+}
+
 function card(j) {
   const bits = [];
   if (j.model) bits.push(esc(j.model) + (j.effort ? ', ' + esc(j.effort) : ''));
@@ -197,10 +227,11 @@ function card(j) {
   if (j.architect_read === 'required' && j.eff !== 'done') pills.push('<span class="pill p-do-not-merge">Architect reads first</span>');
   if (j.clashes_with?.length && j.eff !== 'done') pills.push('<span class="pill p-clash">Not together with ' + j.clashes_with.map(c => esc(byId[c]?.title?.split(':')[0] || c)).join(', ') + '</span>');
   return `<div class="job s-${j.eff}" data-id="${esc(j.id)}"><div class="t">${esc(j.title)}</div>
-    ${bits.length ? `<div class="m">${bits.join(' · ')}</div>` : ''}${w ? `<div class="w">${w}</div>` : ''}<div>${pills.join('')}</div></div>`;
+    ${bits.length ? `<div class="m">${bits.join(' · ')}</div>` : ''}${w ? `<div class="w">${w}</div>` : ''}<div>${pills.join('')}</div>${whyBlock(j)}</div>`;
 }
 
 function render() {
+  if (explainAll) jobs.forEach(j => openWhy.add(j.id));
   const counts = Object.fromEntries(ORDER.map(s => [s, jobs.filter(j => j.eff === s).length]));
   $('#donetab').textContent = `Done (${counts.done})`;
   $('#tally').innerHTML = ['needs-me','do-not-merge','ready-to-merge','ready','waiting','done'].map(s =>
@@ -213,6 +244,8 @@ function render() {
   renderQueue();
   renderDone();
   document.querySelectorAll('.job').forEach(el => el.onclick = () => openJob(el.dataset.id));
+  document.querySelectorAll('.why').forEach(b => b.onclick = (e) => { e.stopPropagation(); setWhy(b, b.getAttribute('aria-expanded') !== 'true'); });
+  syncExplainButton();
   document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => {
     if (el.dataset.jump === 'done') { tab('done'); return; }
     tab('board'); document.getElementById('sec-' + el.dataset.jump)?.scrollIntoView({behavior:'smooth'});
@@ -245,6 +278,7 @@ function openJob(id) {
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   $('#dlgbody').innerHTML = `<button class="close" aria-label="Close">×</button>
     <h3>${esc(j.title)}</h3><span class="pill p-${j.eff}">${ICON[j.eff]} ${LABEL[j.eff]}</span>
+    <div class="plain${j.plain ? '' : ' none'}"><span class="lbl">In plain English</span>${esc(j.plain || NO_PLAIN)}</div>
     <dl>
       ${row('Who runs it', esc([j.model, j.effort].filter(Boolean).join(', ')))}
       ${row('Prompt', j.prompt ? `<code>${esc(j.prompt)}</code>` : '')}
@@ -315,6 +349,15 @@ async function markDone(id) {
   try { localStorage.setItem('tk_token', tok); } catch (e4) {}
 }
 $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') $('#dlg').close(); });
+
+// "Explain every tile": opens or closes the plain-English text on all tiles, and remembers the choice on this device.
+$('#explain').onclick = () => {
+  explainAll = !explainAll;
+  try { localStorage.setItem('tk-explain-all', explainAll ? '1' : '0'); } catch (e) {}
+  document.querySelectorAll('.why').forEach(b => setWhy(b, explainAll));
+  if (!explainAll) openWhy.clear();
+  syncExplainButton();
+};
 
 // The "Update now" button: read threads.json and GitHub again, then redraw everything.
 let busy = false;

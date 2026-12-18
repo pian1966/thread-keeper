@@ -16,6 +16,7 @@
     {
       "id": "d3-rules", "theme": "care",
       "title": "D3: Seriously ill list's own record (rules and data)",
+      "plain": "The app keeps a list of people who are seriously ill. This job gave that list its own small, private record. Now only the right people can see it.",
       "model": "Opus", "effort": "high",
       "prompt": "claude/rules-room-2-d3-status.md",
       "branch": "rules-room-2-d3",
@@ -28,6 +29,7 @@
     {
       "id": "d3-read", "theme": "care",
       "title": "Architect's read of PR 577 (after the event)",
+      "plain": "The Architect is a careful Claude that checks work. It checked this job after it was already live. It found the work safe, with one small fix.",
       "model": "Fable", "effort": "high",
       "parent": "d3-rules",
       "needs": ["d3-rules"],
@@ -38,6 +40,7 @@
     {
       "id": "d3-live-try", "theme": "care",
       "title": "D3: one try on the live app, before the pilot",
+      "plain": "This is a test that you do by hand in the real app. Use a made-up person. Check that they show on the secretary's list, and that they go when their care ends.",
       "parent": "d3-rules",
       "needs": ["d3-rules"],
       "status": "needs-me",
@@ -47,6 +50,7 @@
     {
       "id": "d3-screens", "theme": "care",
       "title": "D3 screens (step 2d)",
+      "plain": "This built the screens that people see for the seriously ill list. It is finished and live.",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/rules-room-2-d3-screens-sonnet-prompt.md",
       "parent": "d3-rules",
@@ -59,6 +63,7 @@
     {
       "id": "teams-answers", "theme": "teams",
       "title": "Teams: design decisions Q1 to Q11",
+      "plain": "Claude asked you 11 questions about how teams should work. You answered them. Now the builders can start.",
       "parent": "teams-design",
       "needs": [],
       "status": "done", "owner_done": true,
@@ -68,6 +73,7 @@
     {
       "id": "teams-build", "theme": "teams",
       "title": "Teams build, T2 to T7",
+      "plain": "A team is a small group that serves together, like a band. This job builds teams in the app. It has six steps. Most are finished. The last two are still to do.",
       "model": "Opus, Fable, Sonnet, Haiku, Sonnet",
       "prompt": "claude/teams-build-prompts.md",
       "needs": ["teams-answers", "one-shape-notes-1", "one-shape-notes-2a"],
@@ -81,6 +87,7 @@
     {
       "id": "teams-read", "theme": "teams",
       "title": "Teams T3: Architect's read of PR 601",
+      "plain": "The Architect checked the first big part of the Teams work. It found a few small faults. Nobody could see them yet.",
       "model": "Fable",
       "effort": "high",
       "prompt": "claude/teams-build-prompts.md",
@@ -95,6 +102,7 @@
     {
       "id": "teams-data-fixes", "theme": "teams",
       "title": "Teams T2b: the small fixes from the Architect's read",
+      "plain": "Claude fixed the small faults that the Architect found. Nothing changed for the people who use the app.",
       "model": "Opus 5.5",
       "effort": "high",
       "prompt": "claude/teams-data-fixes-opus-prompt.md",
@@ -111,6 +119,7 @@
     {
       "id": "teams-read-2", "theme": "teams",
       "title": "Teams T3b: Architect's second read of PR 601",
+      "plain": "The Architect checked the fixes a second time. You said it was safe, and then the work was added to the app.",
       "model": "Fable",
       "effort": "high",
       "prompt": "claude/teams-data-fixes-opus-prompt.md",
@@ -125,6 +134,7 @@
     {
       "id": "teams-data-fixes-2", "theme": "teams",
       "title": "Teams T3d: people leaving one team together all leave it; a position left on is listed once",
+      "plain": "Two small fixes. When people leave a team together, they all leave it. A position that stays switched on shows only one time.",
       "model": "Opus 5.5",
       "effort": "medium",
       "prompt": "claude/teams-data-fixes-2-opus-prompt.md",
@@ -139,6 +149,7 @@
     {
       "id": "teams-screens-a", "theme": "teams",
       "title": "Teams T4: the team screens, part A (0.159.0)",
+      "plain": "This builds the first Teams screens. You can see teams inside a department and make a new team. It also changes the Me page and the Serve page. It is finished.",
       "model": "Sonnet 5.5",
       "effort": "high",
       "prompt": "claude/teams-build-prompts.md",
@@ -153,6 +164,7 @@
     {
       "id": "teams-screens-b", "theme": "teams",
       "title": "Teams T5: team screens, part B (0.159.1)",
+      "plain": "This builds more Teams screens. You can put a whole team on a date with one tap. It also adds the team leader page and the printed roster. It is finished.",
       "model": "Sonnet 5.5",
       "effort": "high",
       "prompt": "claude/teams-build-prompts.md",
@@ -167,6 +179,7 @@
     {
       "id": "teams-words", "theme": "teams",
       "title": "Teams T6: the words check (0.159.2)",
+      "plain": "This checks all the words on the Teams screens. It changes only words, not how the app works. It is ready to add to the app. A person who speaks isiZulu, isiXhosa and Sesotho still needs to read those words.",
       "model": "Haiku 5.5",
       "effort": "medium",
       "prompt": "claude/teams-words-haiku-prompt.md",
@@ -180,6 +193,7 @@
     {
       "id": "teams-help", "theme": "teams",
       "title": "Teams T7: help, setup tool, website, brochures, slides",
+      "plain": "This updates the help pages, setup tool, website, brochures and slides so they talk about Teams. It starts after the words check is finished.",
       "model": "Sonnet 5.5",
       "effort": "medium",
       "prompt": "claude/teams-build-prompts.md",
@@ -192,6 +206,7 @@
     {
       "id": "teams-rules-tidy", "theme": "security",
       "title": "Teams T3c: three small tightenings in the security rules",
+      "plain": "This makes three small changes to the security rules. The security rules decide who can see and change information. The Architect found these three small problems. The risk is low.",
       "model": "Opus 5.5",
       "effort": "high",
       "prompt": "claude/teams-data-fixes-opus-prompt.md",
@@ -206,6 +221,7 @@
     {
       "id": "rostering-conflicts-answers", "theme": "teams",
       "title": "Rostering conflicts and staff: your answers",
+      "plain": "You answered five questions about roster clashes and staff. Claude used your answers to make the plan.",
       "prompt": "claude/rostering-conflicts-answers-17-dec-2026.md",
       "needs": [],
       "clashes_with": ["teams-build", "rostering-easier"],
@@ -216,6 +232,7 @@
     {
       "id": "rules-lab-confirm", "theme": "security",
       "title": "Rules lab: required check in Protect main",
+      "plain": "This is a check of one GitHub setting. It makes sure the Rules lab test must pass before new work is added to the app.",
       "needs": [],
       "status": "done", "owner_done": true,
       "needs_me": "Confirm \"Rules lab\" is listed in GitHub, Settings, Rules, \"Protect main\".",
@@ -227,6 +244,7 @@
     {
       "id": "members-see-more-opus", "theme": "members",
       "title": "Members see more: rules and data",
+      "plain": "This lets church members see more in the app: the community board, birthdays, and a choice to share a document with the whole church. This part changes the data and the security rules. It is finished.",
       "model": "Opus", "effort": "medium",
       "prompt": "claude/members-see-more-opus-prompt.md",
       "branch": "members-see-more-opus",
@@ -239,6 +257,7 @@
     {
       "id": "rules-live-confirm", "theme": "security",
       "title": "Members see more: confirm the new rules are live",
+      "plain": "You check that the new security rules are live on the Firebase website. Search the page for two words. If you find them, the rules are live.",
       "parent": "members-see-more-opus",
       "needs": ["members-see-more-opus"],
       "status": "needs-me",
@@ -248,6 +267,7 @@
     {
       "id": "members-see-more-screens", "theme": "members",
       "title": "Members see more: screens",
+      "plain": "This builds the screens for the 'members see more' work. It is finished.",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/members-see-more-screens-sonnet-prompt.md",
       "parent": "members-see-more-opus",
@@ -260,6 +280,7 @@
     {
       "id": "care-entry-screens", "theme": "care",
       "title": "Care entry screens",
+      "plain": "This improves the screens where people add care information, for example a person's next of kin. It is finished.",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/care-entry-screens-sonnet-prompt.md",
       "pr": 580,
@@ -270,6 +291,7 @@
     {
       "id": "home-card-days-away", "theme": "polish",
       "title": "Home card: days away (change 1)",
+      "plain": "This changes the card on the Home page that shows who is away. It uses clearer words and a sorted list. It has not started yet.",
       "model": "Sonnet", "effort": "high",
       "prompt": "claude/home-cards-wording-sonnet-prompt.md",
       "needs": [],
@@ -281,6 +303,7 @@
       "id": "find-group-opus",
       "theme": "members",
       "title": "Find a Midweek Group: rules and data",
+      "plain": "This was the first try at the data part of 'Find a Midweek Group'. It was closed and a better one replaced it.",
       "model": "Opus",
       "effort": "medium",
       "prompt": "claude/find-midweek-group-opus-prompt.md",
@@ -297,6 +320,7 @@
       "id": "find-group-opus-55",
       "theme": "members",
       "title": "Find a Midweek Group: rules and data, second build at Opus 5.5",
+      "plain": "This builds the data and security part of 'Find a Midweek Group'. It is where people look for a Bible study group to join. It is finished and live.",
       "model": "Opus 5.5",
       "effort": "medium",
       "prompt": "claude/find-midweek-group-opus-55-prompt.md",
@@ -314,6 +338,7 @@
       "id": "find-group-read",
       "theme": "members",
       "title": "Find a Midweek Group: Architect's read of PR 590",
+      "plain": "The Architect checked the Find a Group work. It said yes, the work can go live. It also asked for three small fixes.",
       "model": "Fable",
       "effort": "high",
       "parent": "find-group-opus-55",
@@ -327,6 +352,7 @@
       "id": "find-group-fixes",
       "theme": "members",
       "title": "Find a Midweek Group: three small data fixes (step 3d)",
+      "plain": "This makes the three small fixes that the Architect asked for. It is finished.",
       "model": "Opus 5.5",
       "effort": "medium",
       "prompt": "claude/find-midweek-group-55-read-fable.md",
@@ -343,6 +369,7 @@
       "id": "find-group-screens",
       "theme": "members",
       "title": "Find a Midweek Group: screens",
+      "plain": "This builds the screens where people look for a group and ask to join. It is finished.",
       "model": "Sonnet",
       "effort": "medium",
       "prompt": "claude/find-midweek-group-screens-sonnet-prompt.md",
@@ -358,6 +385,7 @@
       "id": "one-shape-notes",
       "theme": "security",
       "title": "One shape for notes (whole job: N1, N2a, N2b)",
+      "plain": "The security rules were getting too big. This job makes them smaller. The app works out some notes by itself, so the rules do not need to. It has three steps. Two are done. One is left.",
       "model": "Fable, then Opus 5.5",
       "effort": "high",
       "needs": ["d3-rules", "members-see-more-opus", "find-group-opus-55"],
@@ -369,6 +397,7 @@
     {
       "id": "one-shape-notes-design", "theme": "security",
       "title": "One shape for notes: the Architect's design",
+      "plain": "The Architect made a plan for making the security rules smaller. The plan is finished.",
       "model": "Fable 5.2", "effort": "high",
       "parent": "one-shape-notes",
       "pr": 593,
@@ -380,6 +409,7 @@
     {
       "id": "one-shape-notes-answers", "theme": "security",
       "title": "One shape for notes: your decisions and questions",
+      "plain": "You answered the Architect's questions about the plan. You said yes to all three.",
       "parent": "one-shape-notes",
       "needs": ["one-shape-notes-design"],
       "status": "done", "owner_done": true,
@@ -389,6 +419,7 @@
     {
       "id": "one-shape-notes-1", "theme": "security",
       "title": "One shape for notes, step N1: write the repeated checks once",
+      "plain": "Step 1. Some checks were written many times in the rules. Now each check is written only once. This makes the rules shorter. It is finished.",
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/one-shape-notes-1-opus-prompt.md",
       "parent": "one-shape-notes",
@@ -404,6 +435,7 @@
     {
       "id": "one-shape-notes-1-read", "theme": "security",
       "title": "Architect's read of step N1",
+      "plain": "The Architect checked step 1. It found it safe. There was nothing to fix.",
       "model": "Fable 5.2", "effort": "high",
       "prompt": "claude/one-shape-notes-1-read-fable-prompt.md",
       "parent": "one-shape-notes-1",
@@ -416,6 +448,7 @@
     {
       "id": "find-group-switch-on", "theme": "members",
       "title": "Find a Midweek Group: switch it on",
+      "plain": "No group shows in 'Find a group' until a leader turns it on. You turn it on for one group. Then you test asking to join with a made-up person.",
       "parent": "find-group-screens",
       "needs": ["find-group-screens"],
       "status": "needs-me",
@@ -425,6 +458,7 @@
     {
       "id": "visits-robot-opus", "theme": "care",
       "title": "Pastoral care reminders by email (step 7)",
+      "plain": "This builds a helper that sends email reminders about pastoral care visits. The switch is off until you want it on. It is finished.",
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/visits-robot-and-leftovers-opus-prompts.md",
       "branch": "visits-robot-opus",
@@ -439,6 +473,7 @@
     {
       "id": "visits-robot-read", "theme": "care",
       "title": "Architect's read of the care reminders robot (PR 594)",
+      "plain": "The Architect checked the reminder helper. It is well made and it keeps private information safe. But the Architect found four problems to fix first.",
       "model": "Fable 5.2", "effort": "high",
       "parent": "visits-robot-opus",
       "needs": ["visits-robot-opus"],
@@ -449,6 +484,7 @@
     {
       "id": "visits-robot-fixes", "theme": "care",
       "title": "Care reminders: four fixes (step 7b)",
+      "plain": "Claude fixed the four problems that the Architect found.",
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/visits-robot-read-fable.md",
       "parent": "visits-robot-opus",
@@ -462,6 +498,7 @@
     {
       "id": "visits-robot-second-read", "theme": "care",
       "title": "Architect's short read of the four fixes (step 8b)",
+      "plain": "The Architect checked the four fixes. They were right. But two more small problems were still there.",
       "model": "Fable 5.2", "effort": "high",
       "prompt": "claude/visits-robot-read-fable.md",
       "parent": "visits-robot-opus",
@@ -475,6 +512,7 @@
     {
       "id": "visits-robot-fixes-2", "theme": "care",
       "title": "Care reminders: two more fixes, V5 and V6 (step 7c)",
+      "plain": "Claude fixed the last two small problems.",
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/visits-robot-second-read-fable.md",
       "parent": "visits-robot-opus",
@@ -489,6 +527,7 @@
     {
       "id": "visits-robot-third-read", "theme": "care",
       "title": "Architect's third read of the care reminders fixes (step 8c)",
+      "plain": "The Architect checked for the third time. Everything was fine, so the work went live.",
       "model": "Fable 5.2", "effort": "high",
       "prompt": "claude/visits-robot-second-read-fable.md",
       "parent": "visits-robot-opus",
@@ -501,6 +540,7 @@
     {
       "id": "visits-leftovers", "theme": "care",
       "title": "Count again, Council report boxes, leaders' list (step 6b)",
+      "plain": "Three small jobs for pastoral care: count again, add boxes for Council reports, and fix the leaders' list. It can start now.",
       "model": "Opus 5.5", "effort": "medium",
       "prompt": "claude/visits-robot-and-leftovers-opus-prompts.md",
       "branch": "visits-screens-data-leftovers",
@@ -512,6 +552,7 @@
     {
       "id": "after-notes", "theme": "polish",
       "title": "Small items: Library final lock, tasks 011 and 012, care reminders by email, push notifications",
+      "plain": "A group of small jobs. They wait until the security rules are smaller. They include the Library final lock, two small tasks, and push notifications (alerts on the phone).",
       "parent": "one-shape-notes",
       "needs": ["one-shape-notes"],
       "status": "waiting",
@@ -520,6 +561,7 @@
     {
       "id": "rostering-easier", "theme": "teams",
       "title": "Rostering made easier, steps 2 to 13",
+      "plain": "This makes it easier to make the roster. The roster is the list of who serves and when. It has many steps. The first step is done. The next step has not started.",
       "prompt": "claude/rostering-easier-prompts.md",
       "needs": [],
       "clashes_with": ["teams-build"],
@@ -529,6 +571,7 @@
     {
       "id": "biometric", "theme": "security",
       "title": "Fingerprint and face unlock",
+      "plain": "This lets people open the app with a fingerprint or a face scan. It is finished. It still needs tests on Android 10, Windows and iPhone.",
       "model": "Sonnet",
       "prompt": "claude/biometric-unlock-sonnet-prompt.md",
       "pr": 560,
@@ -540,6 +583,7 @@
     {
       "id": "care-save-screens", "theme": "care",
       "title": "Care-save screens",
+      "plain": "This improves the screens that people use to save care information. It is finished.",
       "model": "Sonnet", "effort": "medium",
       "prompt": "claude/care-save-screens-sonnet-prompt.md",
       "needs": [],
@@ -551,6 +595,7 @@
     {
       "id": "small-screens-dec", "theme": "polish",
       "title": "Dark mode fields, profile card headers, sidebar search, leave settings look",
+      "plain": "Four small improvements to how screens look: required boxes in dark mode, headers on profile cards, the search in the side menu, and the leave settings. It is finished.",
       "model": "Sonnet",
       "pr": 587,
       "needs": [],
@@ -560,6 +605,7 @@
     {
       "id": "one-shape-notes-2a", "theme": "security",
       "title": "One shape for notes, step N2a: the app works out the notes itself",
+      "plain": "Step 2a. Phones now work out their own reminders and some notes. The server does not need to keep them. It is finished.",
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/one-shape-notes-2a-opus-prompt.md",
       "parent": "one-shape-notes",
@@ -573,6 +619,7 @@
     {
       "id": "one-shape-notes-2b", "theme": "security",
       "title": "One shape for notes, step N2b: remove the rules for those notes",
+      "plain": "Step 2b. Take away the old rules for those notes. This makes the rules about 5,000 bytes smaller. It must wait until about 24 December.",
       "model": "Opus 5.5", "effort": "medium",
       "prompt": "claude/one-shape-notes-2b-opus-prompt.md",
       "parent": "one-shape-notes",
@@ -587,6 +634,7 @@
     {
       "id": "one-shape-notes-2b-read", "theme": "security",
       "title": "Architect's read of step N2b",
+      "plain": "The Architect will check step 2b. This starts when step 2b is ready.",
       "model": "Fable 5.2", "effort": "medium",
       "prompt": "claude/one-shape-notes-2b-opus-prompt.md",
       "parent": "one-shape-notes-2b",
@@ -597,6 +645,7 @@
     {
       "id": "roster-conflicts-design", "theme": "teams",
       "title": "Roster conflicts and doubling up: the design",
+      "plain": "The Architect made a plan for roster clashes. A clash is when one person is on two jobs at the same time. The plan is finished.",
       "model": "Fable 5.2", "effort": "high",
       "parent": "rostering-conflicts-answers",
       "pr": 599,
@@ -608,6 +657,7 @@
     {
       "id": "roster-conflicts-data", "theme": "teams",
       "title": "Roster conflicts T8a: the engine, the Store and one rule",
+      "plain": "This builds the main part of the roster clash check: the working part, the data and one rule. It waits for earlier jobs to finish.",
       "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/roster-conflicts-build-prompts.md",
       "parent": "roster-conflicts-design",
@@ -622,6 +672,7 @@
     {
       "id": "roster-conflicts-read", "theme": "teams",
       "title": "Roster conflicts T8b: Architect's read",
+      "plain": "The Architect checks the roster clash work to make sure it is safe.",
       "model": "Fable 5.2", "effort": "high",
       "prompt": "claude/roster-conflicts-build-prompts.md",
       "parent": "roster-conflicts-data",
@@ -631,6 +682,7 @@
     {
       "id": "roster-conflicts-screens", "theme": "teams",
       "title": "Roster conflicts T8c: the screens",
+      "plain": "This builds the screens for roster clashes. Before it starts, tell Claude if you want an on/off switch.",
       "model": "Sonnet 5.5", "effort": "high",
       "prompt": "claude/roster-conflicts-build-prompts.md",
       "parent": "roster-conflicts-design",
@@ -643,6 +695,7 @@
     {
       "id": "roster-conflicts-words", "theme": "teams",
       "title": "Roster conflicts T8d: the words in five languages",
+      "plain": "This writes the words for the roster clash screens in five languages.",
       "model": "Haiku 5.5", "effort": "medium",
       "prompt": "claude/roster-conflicts-build-prompts.md",
       "parent": "roster-conflicts-screens",
@@ -653,6 +706,7 @@
     {
       "id": "roster-conflicts-help", "theme": "teams",
       "title": "Roster conflicts T8e: help, setup tool, website, brochures, slides",
+      "plain": "This updates the help pages, setup tool, website, brochures and slides so they talk about roster clashes.",
       "model": "Sonnet 5.5", "effort": "medium",
       "prompt": "claude/roster-conflicts-build-prompts.md",
       "parent": "roster-conflicts-design",
@@ -663,6 +717,7 @@
     {
       "id": "photo-adjust", "theme": "polish",
       "title": "Change photo: move and zoom",
+      "plain": "This lets people move and zoom a photo when they change it. It is finished.",
       "model": "Sonnet",
       "pr": 598,
       "branch": "photo-adjust-sonnet",
@@ -673,6 +728,7 @@
     {
       "id": "service-outline-design", "theme": "teams",
       "title": "Service outline: the design",
+      "plain": "The Architect makes a plan for the service outline. The service outline is the order of a church service. It waits because the security rules are too full for now.",
       "model": "Fable",
       "prompt": "claude/service-outline-answers-17-dec-2026.md",
       "needs": [],
