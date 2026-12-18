@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T16:55:00+02:00",
+  "updated": "2026-12-18T18:58:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged; its rules publish was still running when this was written. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -480,8 +480,8 @@
       "branch": "find-group-tidy",
       "architect_read": "not needed",
       "pr": 609,
-      "status": "running",
-      "note": "PR 609 (0.159.5) is open and the Thread gate is green. Not merged: Browser C was red on the 'Remind them' test. PR 610 fixed that test on main at 11:33 (SA time), after 609's run, so 609 needs the latest main merged in and its checks run again. Once green it can merge. After it merges, the tick for the 'switch it on' job is called 'Open to new people (show in Find a group)'.",
+      "status": "done",
+      "note": "PR 609 merged on 18 Dec at 17:05 (SA time), version 0.159.8, every check green. The tick for the 'switch it on' job is called 'Open to new people (show in Find a group)' and now sits at the top of a group's page.",
       "detail": "claude/find-group-tidy-status.md"
     },
     {
@@ -786,8 +786,10 @@
       "branch": "roster-conflicts-screens",
       "needs": ["roster-conflicts-data"],
       "clashes_with": ["rostering-easier"],
-      "status": "ready",
-      "note": "PR 608 is merged, so this can start. Tell Claude before this step whether you want the switch (the prompt assumes yes)."
+      "pr": 611,
+      "status": "running",
+      "note": "PR 611 (0.160.0) is built and open. Not ready to merge yet: Browser B is red on the check 'the brochure for other churches opens, fits' (a brochure panel is too tall), Browser D was still running, and the builder asked that it not be merged because T8d comes next on the same branch. The Thread gate is green. The builder's own words for isiZulu, isiXhosa and Sesotho are drafts for a fluent speaker.",
+      "detail": "claude/roster-conflicts-screens-status.md"
     },
     {
       "id": "roster-conflicts-words", "theme": "teams",
@@ -798,7 +800,8 @@
       "parent": "roster-conflicts-screens",
       "branch": "roster-conflicts-screens",
       "needs": ["roster-conflicts-screens"],
-      "status": "waiting"
+      "status": "waiting",
+      "note": "The T8c status doc says it already wrote the words in the five main languages, so this step may be smaller than planned. Worth a look when T8c is merged."
     },
     {
       "id": "roster-conflicts-help", "theme": "teams",
