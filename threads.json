@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T06:52:00+02:00",
+  "updated": "2026-12-18T08:52:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. Teams T2 (PR 601, 0.158.7) was merged on 17 Dec and took the rules to about 246,702 true bytes, only about 300 under our stop sign of 247,000 (Firebase's limit is 256,000); the later Teams steps (PR 602 to 605) changed no rule. Next: One shape for notes step 2b (frees about 5,100), then Teams T3c (adds about 300), then roster conflicts T8a (allowance 300).",
+  "rules_queue_note": "firestore.rules: merge one at a time. One shape step 2b (PR 607, 0.159.4) was merged on 18 Dec and took the rules down to 241,427 true bytes (stop sign 247,000; Firebase's limit 256,000). Next: Teams T3c (adds about 300), then roster conflicts T8a (allowance 300).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -73,15 +73,15 @@
     {
       "id": "teams-build", "theme": "teams",
       "title": "Teams build, T2 to T7",
-      "plain": "A team is a small group that serves together, like a band. This job builds teams in the app. It has six steps. Most are finished. The last two are still to do.",
+      "plain": "A team is a small group that serves together, like a band. This job builds teams in the app. It has six steps. All six are finished.",
       "model": "Opus, Fable, Sonnet, Haiku, Sonnet",
       "prompt": "claude/teams-build-prompts.md",
       "needs": ["teams-answers", "one-shape-notes-1", "one-shape-notes-2a"],
       "clashes_with": ["rostering-easier", "home-card-days-away"],
       "branch": "teams-words",
       "pr": 601,
-      "status": "running",
-      "note": "T2 (PR 601), T3d (PR 602), T4 (PR 603) and T5 (PR 604) are merged (17 and 18 Dec; the app is at 0.159.1). T6, the words check, is PR 605 (0.159.2), open and clear to merge. Only T7 (help, setup tool, website, brochures, slides) is left after it. Not beside the Count-again job (visits-leftovers), the Home card job or rostering. The old T8 is replaced by the roster conflicts steps.",
+      "status": "done",
+      "note": "All steps are merged: T2 (PR 601), T3d (PR 602), T4 (PR 603), T5 (PR 604), T6 (PR 605) and T7 (PR 606), 17 and 18 Dec. Left over: a fluent speaker must read the isiZulu, isiXhosa and Sesotho words (see teams-fluent-review). The old T8 is replaced by the roster conflicts steps.",
       "detail": "claude/teams-data-status.md"
     },
     {
@@ -179,7 +179,7 @@
     {
       "id": "teams-words", "theme": "teams",
       "title": "Teams T6: the words check (0.159.2)",
-      "plain": "This checks all the words on the Teams screens. It changes only words, not how the app works. It is ready to add to the app. A person who speaks isiZulu, isiXhosa and Sesotho still needs to read those words.",
+      "plain": "This checked all the words on the Teams screens. It changed only words, not how the app works. It is finished. A person who speaks isiZulu, isiXhosa and Sesotho still needs to read those words.",
       "model": "Haiku 5.5",
       "effort": "medium",
       "prompt": "claude/teams-words-haiku-prompt.md",
@@ -187,21 +187,24 @@
       "needs": ["teams-screens-b"],
       "branch": "teams-words",
       "pr": 605,
-      "status": "ready-to-merge",
-      "note": "PR 605 is open and the Thread gate is green. GitHub's browser checks were still running at the last look, so merge when they are all green. Words only. A fluent speaker still needs to read the isiZulu, isiXhosa and Sesotho lines (list: teams-fluent-review.md in the repository)."
+      "status": "done",
+      "note": "Merged 18 Dec (PR 605, 0.159.2). Words only: 3 lines changed, 111 lines checked. A fluent speaker still needs to read the isiZulu, isiXhosa and Sesotho lines (list: teams-fluent-review.md in the repository).",
+      "detail": "claude/teams-words-status.md"
     },
     {
       "id": "teams-help", "theme": "teams",
       "title": "Teams T7: help, setup tool, website, brochures, slides",
-      "plain": "This updates the help pages, setup tool, website, brochures and slides so they talk about Teams. It starts after the words check is finished.",
+      "plain": "This updated the help pages, setup tool, website, brochures and slides so they talk about Teams. It is finished.",
       "model": "Sonnet 5.5",
       "effort": "medium",
       "prompt": "claude/teams-build-prompts.md",
       "parent": "teams-build",
       "needs": ["teams-words"],
       "branch": "teams-help",
-      "status": "waiting",
-      "note": "Starts once T6 (PR 605) is merged. The prompt is the \"T7\" section of the Teams build prompts."
+      "pr": 606,
+      "status": "done",
+      "note": "Merged 18 Dec (PR 606, 0.159.3). Help answers, setup tool, website, one brochure phrase, slides and a tip. The other-churches and administrators brochure panels are full, so they were left as they were.",
+      "detail": "claude/teams-help-status.md"
     },
     {
       "id": "teams-rules-tidy", "theme": "security",
@@ -215,8 +218,8 @@
       "needs": ["one-shape-notes-2b"],
       "architect_read": "required",
       "rules_queue": 8,
-      "status": "waiting",
-      "note": "Low risk, found in the Architect's read. Needs the room that step N2b frees; adds about 300 bytes. Goes after N2b and before Roster conflicts T8a. The prompt is at the end of the T2b prompt document."
+      "status": "ready",
+      "note": "Step N2b is merged, so the room is free (rules now about 241,400 true bytes). Low risk, found in the Architect's read; adds about 300 bytes. Goes before Roster conflicts T8a. The prompt is at the end of the T2b prompt document."
     },
     {
       "id": "rostering-conflicts-answers", "theme": "teams",
@@ -385,13 +388,13 @@
       "id": "one-shape-notes",
       "theme": "security",
       "title": "One shape for notes (whole job: N1, N2a, N2b)",
-      "plain": "The security rules were getting too big. This job makes them smaller. The app works out some notes by itself, so the rules do not need to. It has three steps. Two are done. One is left.",
+      "plain": "The security rules were getting too big. This job makes them smaller. The app works out some notes by itself, so the rules do not need to. It has three steps. All three are done.",
       "model": "Fable, then Opus 5.5",
       "effort": "high",
       "needs": ["d3-rules", "members-see-more-opus", "find-group-opus-55"],
       "rules_queue": 4,
-      "status": "waiting",
-      "note": "Design merged (PR 593). Steps N1 (PR 597) and N2a (PR 600, 0.158.5) are merged on 17 Dec. Only N2b is left: not before about 24 Dec, and after Teams T2 and T3.",
+      "status": "done",
+      "note": "Design merged (PR 593). Steps N1 (PR 597), N2a (PR 600) and N2b (PR 607, 0.159.4, merged 18 Dec) are all merged. The rules are about 5,000 bytes smaller.",
       "detail": "claude/one-shape-notes-status.md"
     },
     {
@@ -555,7 +558,7 @@
       "plain": "A group of small jobs. They wait until the security rules are smaller. They include the Library final lock, two small tasks, and push notifications (alerts on the phone).",
       "parent": "one-shape-notes",
       "needs": ["one-shape-notes"],
-      "status": "waiting",
+      "status": "ready",
       "detail": "claude/push-notifications-plan-fable.md"
     },
     {
@@ -619,7 +622,7 @@
     {
       "id": "one-shape-notes-2b", "theme": "security",
       "title": "One shape for notes, step N2b: remove the rules for those notes",
-      "plain": "Step 2b. Take away the old rules for those notes. This makes the rules about 5,000 bytes smaller. It must wait until about 24 December.",
+      "plain": "Step 2b. Took away the old rules for those notes. This makes the rules about 5,000 bytes smaller. It is finished.",
       "model": "Opus 5.5", "effort": "medium",
       "prompt": "claude/one-shape-notes-2b-opus-prompt.md",
       "parent": "one-shape-notes",
@@ -628,19 +631,23 @@
       "clashes_with": ["roster-conflicts-data"],
       "architect_read": "required",
       "rules_queue": 7,
-      "status": "waiting",
-      "note": "N2a merged 17 Dec, so the earliest is about 24 Dec. Also needs Teams T2 and T3 merged, and Usage -> versions showing no phone opened in the last 7 days on a copy older than 0.158.5. Frees about 5,100 bytes."
+      "pr": 607,
+      "status": "done",
+      "note": "Merged 18 Dec (PR 607, 0.159.4). The Architect read the rules and found them safe. True size 241,427 bytes (was about 246,700). The Publish database rules run after the merge succeeded.",
+      "detail": "claude/one-shape-notes-2b-status.md"
     },
     {
       "id": "one-shape-notes-2b-read", "theme": "security",
       "title": "Architect's read of step N2b",
-      "plain": "The Architect will check step 2b. This starts when step 2b is ready.",
+      "plain": "The Architect checked step 2b. It found the rules safe to merge. It is finished.",
       "model": "Fable 5.2", "effort": "medium",
       "prompt": "claude/one-shape-notes-2b-opus-prompt.md",
       "parent": "one-shape-notes-2b",
       "needs": ["one-shape-notes-2b"],
-      "status": "waiting",
-      "note": "Starts once the N2b pull request is open."
+      "pr": 607,
+      "status": "done",
+      "note": "Done 18 Dec. Rules safe to merge; the only thing in the way was a version clash with PR 606, which was fixed before the merge.",
+      "detail": "claude/one-shape-notes-2b-read-fable.md"
     },
     {
       "id": "roster-conflicts-design", "theme": "teams",
@@ -666,8 +673,8 @@
       "clashes_with": ["rostering-easier"],
       "architect_read": "required",
       "rules_queue": 9,
-      "status": "waiting",
-      "note": "Comes after the Teams words step (T6) and One shape step N2b. Allowance 300 bytes of rule size."
+      "status": "ready",
+      "note": "Teams (T2 to T7) and One shape step N2b are merged, so this can start. Merge it after Teams T3c (the rules go one at a time). Allowance 300 bytes of rule size."
     },
     {
       "id": "roster-conflicts-read", "theme": "teams",
@@ -735,6 +742,25 @@
       "architect_read": "required",
       "status": "waiting",
       "note": "Your answers are saved (17 Dec). The Architect designs it after the every-church chain, because it does not fit in the security rules yet (short by about 3,800 bytes even after N2b). Detail: claude/service-planning-roadmap.md."
+    },
+    {
+      "id": "teams-fluent-review", "theme": "teams",
+      "title": "Teams words: a fluent speaker reads the isiZulu, isiXhosa and Sesotho lines",
+      "plain": "The Teams words in isiZulu, isiXhosa and Sesotho were checked by Claude, not by a person who speaks them. Someone who is fluent needs to read them.",
+      "parent": "teams-build",
+      "needs": ["teams-words"],
+      "status": "needs-me",
+      "needs_me": "Ask a fluent speaker to read the 111 Teams lines (list in docs/architecture/handover/teams-fluent-review.md). One question to settle: on the printed roster, should isiZulu say Ithimba or iqembu for the Team row?",
+      "detail": "claude/teams-words-status.md"
+    },
+    {
+      "id": "reminders-robot-failing", "theme": "care",
+      "title": "The hourly reminder robot has failed 4 times in a row",
+      "plain": "The helper that sends reminders every few hours has stopped working since the evening of 17 Dec. GitHub says Firebase told it \"resource exhausted\" (HTTP 429), which usually means a free daily limit was used up.",
+      "needs": [],
+      "status": "needs-me",
+      "needs_me": "Open Firebase for the church project and look at usage and quota (Firestore reads and writes). The last good run was 17 Dec 09:41 UTC; failures since 16:30 UTC, the latest at 06:31 UTC today, all at the step that sends pastoral care reminders. Reminders may not be going out until this is fixed.",
+      "note": "Read from the GitHub run log (run 50240632059). Cause not confirmed: the log says only HTTP 429 RESOURCE_EXHAUSTED. It started before Teams T2 was merged."
     }
   ]
 }
