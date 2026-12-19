@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-19T16:55:00+02:00",
+  "updated": "2026-12-19T18:52:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
