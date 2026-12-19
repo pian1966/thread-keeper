@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-18T20:55:00+02:00",
+  "updated": "2026-12-19T06:51:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -294,13 +294,15 @@
     {
       "id": "home-card-days-away", "theme": "polish",
       "title": "Home card: days away (change 1)",
-      "plain": "This changes the card on the Home page that shows who is away. It uses clearer words and a sorted list. It has not started yet.",
+      "plain": "This changes the card on the Home page that shows who has not said when they will be away. It now has clearer words and a list grouped by service, department and position. It is finished and in the app.",
       "model": "Sonnet", "effort": "high",
       "prompt": "claude/home-cards-wording-sonnet-prompt.md",
+      "branch": "home-cards-days-away",
       "needs": [],
       "clashes_with": ["teams-build"],
-      "status": "ready",
-      "note": "Checked 17 Dec: not done. Main still has the older wording from PR 554 (0.152.3); the new words and the sorted list are not there, and there is no branch or PR."
+      "pr": 615,
+      "status": "done",
+      "note": "PR 615 (0.160.4) was merged on 18 Dec. Who is counted and who is reminded did not change. Try it on the live app with made-up people (on the Work Board)."
     },
     {
       "id": "find-group-opus",
@@ -595,7 +597,7 @@
       "needs": [],
       "clashes_with": ["teams-build"],
       "status": "ready",
-      "note": "Step 1 (read) done; step 2 (per-service \"how often\" design) not started. Teams and the roster clash screens are both merged, so it can start when you want it."
+      "note": "Step 1 (read) done. Step 3b (bug fixes, PR 616) and step 3 (quick wins, PR 618, 0.160.6) are merged. Next is step 2 (per-service \"how often\" design), not started; then steps 4 to 13. Waiting for you: decision E (the button on a role anyone can join: Join or Offer to join)."
     },
     {
       "id": "biometric", "theme": "security",
@@ -815,8 +817,8 @@
       "branch": "roster-conflicts-help",
       "needs": ["roster-conflicts-words"],
       "pr": 614,
-      "status": "ready-to-merge",
-      "note": "PR 613 (help answers and website sentence, 0.160.2) was merged on 18 Dec. The last part, brochure and slides (PR 614, 0.160.3, branch roster-conflicts-brochures), is open and the Thread gate is green. Its Browser A to D and 'checks' tests were still running at 20:50; merge once they are all green. The builder says the staff meaning ('employed staff set up under Leave') in the help came from the project notes, not from a screen, so it is worth a quick read.",
+      "status": "done",
+      "note": "PR 613 (help answers and website sentence, 0.160.2) and PR 614 (brochure and slides, 0.160.3) were both merged on 18 Dec. The builder says the staff meaning ('employed staff set up under Leave') in the help came from the project notes, not from a screen, so it is worth a quick read.",
       "detail": "claude/roster-conflicts-help-status.md"
     },
     {
@@ -863,12 +865,60 @@
     },
     {
       "id": "reminders-robot-failing", "theme": "care",
-      "title": "The hourly reminder robot has failed 5 times in a row",
-      "plain": "The helper that sends reminders every few hours has stopped working since the evening of 17 Dec. GitHub says Firebase told it \"resource exhausted\" (HTTP 429), which usually means a free daily limit was used up.",
+      "title": "The hourly reminder robot has failed 8 times in a row",
+      "plain": "The helper that sends reminders every few hours has stopped working since the evening of 17 Dec. It has now failed 8 times in a row. GitHub says Firebase told it \"resource exhausted\" (HTTP 429), which usually means a free daily limit was used up.",
       "needs": [],
       "status": "needs-me",
       "needs_me": "Open Firebase for the church project and look at usage and quota (Firestore reads and writes). The last good run was 17 Dec 09:41 UTC; failures since 16:30 UTC, the latest at 06:31 UTC today, all at the step that sends pastoral care reminders. Reminders may not be going out until this is fixed.",
-      "note": "Read from the GitHub run logs (runs 50240632059 and later). Cause not confirmed: the log says only HTTP 429 RESOURCE_EXHAUSTED. It started before Teams T2 was merged. Failed again at 13:48 UTC on 18 Dec (5th failure in a row)."
+      "note": "Read from the GitHub run logs. Now 8 failures in a row (runs 14 to 21); the latest was 19 Dec 02:05 UTC. Cause not confirmed from the logs (HTTP 429 RESOURCE_EXHAUSTED); the Work Board says it is most likely the free daily Firebase allowance running out."
+    },
+    {
+      "id": "rostering-bug-fixes", "theme": "teams",
+      "title": "Rostering bug fixes (step 3b): volunteering services, month bar, drafts in To do, I can't make it",
+      "plain": "Four small rostering problems were fixed. Edit volunteering keeps each position's own services. The month bar never offers a month that is already published. Drafts no longer show in To do. \"I can't make it\" no longer lists who is free.",
+      "model": "Sonnet 5.5", "effort": "high",
+      "prompt": "claude/rostering-easier-prompts.md",
+      "parent": "rostering-easier",
+      "branch": "rostering-bug-fixes",
+      "needs": [],
+      "pr": 616,
+      "status": "done",
+      "note": "PR 616 (0.160.5) was merged on 18 Dec. No change to the security rules.",
+      "detail": "claude/rostering-bug-fixes-status.md"
+    },
+    {
+      "id": "rostering-quick-wins", "theme": "teams",
+      "title": "Rostering quick wins (step 3): say what happens next",
+      "plain": "Eleven small word and layout changes on Serve, Me and Rosters. They say what happens next and who will be told.",
+      "model": "Sonnet 5.5", "effort": "medium",
+      "prompt": "claude/rostering-easier-prompts.md",
+      "parent": "rostering-easier",
+      "branch": "rostering-quick-wins",
+      "needs": ["rostering-bug-fixes"],
+      "pr": 618,
+      "status": "done",
+      "note": "PR 618 (0.160.6) was merged on 19 Dec. No change to the security rules. It also fixed a test that failed from the 19th of every month.",
+      "detail": "claude/rostering-quick-wins-status.md"
+    },
+    {
+      "id": "rostering-decision-e", "theme": "teams",
+      "title": "Rostering: what should the button say on a role anyone can join?",
+      "plain": "On a role that anyone can join, the button still says \"Offer to join\". Claude is waiting for you to choose between \"Join\" and \"Offer to join\".",
+      "parent": "rostering-easier",
+      "needs": ["rostering-quick-wins"],
+      "status": "needs-me",
+      "needs_me": "Tell Claude whether the button on a role anyone can join should say Join or Offer to join (decision E). Also say whether \"I can't make it\" should keep today's sentence for older turns that have no team (the builder read it that way).",
+      "detail": "claude/rostering-quick-wins-status.md"
+    },
+    {
+      "id": "rostering-live-try", "theme": "teams",
+      "title": "Try the 18 Dec rostering changes on the live app",
+      "plain": "You try the new rostering changes with made-up people to see they work as you expect.",
+      "parent": "rostering-easier",
+      "needs": ["rostering-bug-fixes"],
+      "status": "needs-me",
+      "needs_me": "With made-up people: (a) People, Edit volunteering on someone with a 10am and a 5pm position, add a third: the first two keep their services; (b) publish next month: the button offers the month after; (c) I can't make it shows no names; (d) the Home card about days away: open the people who haven't replied and see the groups. Then say \"update the board\".",
+      "detail": "claude/WORK-BOARD.md"
     }
   ]
 }
