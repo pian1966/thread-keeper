@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-19T06:51:00+02:00",
+  "updated": "2026-12-19T08:55:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -919,6 +919,51 @@
       "status": "needs-me",
       "needs_me": "With made-up people: (a) People, Edit volunteering on someone with a 10am and a 5pm position, add a third: the first two keep their services; (b) publish next month: the button offers the month after; (c) I can't make it shows no names; (d) the Home card about days away: open the people who haven't replied and see the groups. Then say \"update the board\".",
       "detail": "claude/WORK-BOARD.md"
+    },
+    {
+      "id": "gemini-review-2026-12-19", "theme": "security",
+      "title": "Gemini's code review of 19 Dec filed in the repository",
+      "plain": "A second AI (Gemini) read through the app's code and wrote down what it found. The review is now saved in the repository so each point can become a job.",
+      "pr": 619,
+      "needs": [],
+      "status": "done",
+      "note": "Merged 19 Dec (PR 619, a document only). Its item 1 became the job storage-keys-by-church."
+    },
+    {
+      "id": "storage-keys-by-church", "theme": "security",
+      "title": "Keep each church's saved-on-the-phone changes apart (0.160.7)",
+      "plain": "If one person uses two churches on the same phone or computer, changes waiting to be sent for one church could be sent to the other. This fixes that by giving each church its own labelled storage. Nobody sees a difference on screen.",
+      "model": "Opus 5.5",
+      "parent": "gemini-review-2026-12-19",
+      "pr": 621,
+      "branch": "storage-keys-by-church",
+      "needs": ["gemini-review-2026-12-19"],
+      "architect_read": "required",
+      "status": "do-not-merge",
+      "note": "Built 19 Dec (PR 621, version 0.160.7). All the automatic checks are green, but the Thread gate is red: it is waiting for the Architect's read, because this moves people's waiting changes on every device. Do not merge until the Architect says it is safe and you add the label architect-approved.",
+      "detail": "claude/storage-keys-by-church-status.md"
+    },
+    {
+      "id": "storage-keys-by-church-read", "theme": "security",
+      "title": "Architect's read of the per-church storage change (PR 621)",
+      "plain": "The Architect is a careful Claude that checks work. It must prove that moving the waiting changes loses nothing and never sends them to the wrong church.",
+      "model": "Fable 5.2", "effort": "high",
+      "parent": "storage-keys-by-church",
+      "needs": [],
+      "prompt": "claude/storage-keys-by-church-read-fable-prompt.md",
+      "status": "ready",
+      "note": "The prompt is written (19 Dec). PR 621 is built and open, so the read can start now. Its answer goes in claude/storage-keys-by-church-read-fable.md."
+    },
+    {
+      "id": "roadmap-plugins-note", "theme": "security",
+      "title": "Roadmap line: should music be an optional add-on with its own free Firebase project?",
+      "plain": "This adds one unticked line to the roadmap and a note. It asks the Architect, later and before the song library is designed, whether music should be an optional add-on with its own free database. It is a question, not a decision. Only documents change.",
+      "pr": 620,
+      "branch": "roadmap-plugins-note",
+      "needs": [],
+      "status": "ready-to-merge",
+      "note": "PR 620 is open (documents only, no version change). The Thread gate is green. The idea is written up in claude/plugins-and-separate-databases-note.md.",
+      "detail": "claude/plugins-and-separate-databases-note.md"
     }
   ]
 }
