@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-20T18:51:01+02:00",
+  "updated": "2026-12-20T20:56:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -978,6 +978,81 @@
       "check": "This prompt has no card. Run it now, or after you have tried the 18 Dec rostering changes (rostering-live-try)?",
       "note": "The review (20 Dec) is written and its Fable prompt is at the end of the same document. Its answer will go in claude/rostering-simplify-design-fable.md and will list six decisions for you in plain words.",
       "detail": "claude/rostering-simplicity-review-20-dec-2026.md"
+    },
+    {
+      "id": "manual-foundation",
+      "theme": "polish",
+      "title": "The manual, step 1: foundation (0.160.7)",
+      "plain": "A phone-friendly online manual for your church, plus a robot that takes the screenshots from the demo church and a check that fails when the manual no longer matches the app. This step builds the frame and two starter pages.",
+      "model": "Sonnet 5.5",
+      "effort": "high",
+      "parent": "user-manuals",
+      "pr": 622,
+      "branch": "manual-foundation",
+      "needs": [],
+      "prompt": "claude/user-manuals-plan-20-dec-2026.md",
+      "status": "ready-to-merge",
+      "note": "PR 622 is open. The Thread gate is green. The four browser-test parts were still running when last checked, so merge only when every check shows green. It also fixes one test that was failing on main since 20 Dec.",
+      "detail": "claude/user-manuals-plan-20-dec-2026.md"
+    },
+    {
+      "id": "manual-volunteers",
+      "theme": "polish",
+      "title": "The manual, step 2: the Volunteer manual",
+      "plain": "Claude writes the ten Volunteer pages (signing in, joining a team, how often, days away, answering a turn, reminders) with screenshots.",
+      "model": "Sonnet 5.5",
+      "effort": "medium",
+      "parent": "user-manuals",
+      "needs": [
+        "manual-foundation"
+      ],
+      "prompt": "claude/user-manuals-plan-20-dec-2026.md",
+      "status": "waiting",
+      "note": "Starts once step 1 is merged. The plan has no card; the order is taken from its build-steps table. It will tell you plainly whether a volunteer can ask NOT to serve with someone.",
+      "detail": "claude/user-manuals-plan-20-dec-2026.md"
+    },
+    {
+      "id": "manual-coordinators",
+      "theme": "polish",
+      "title": "The manual, step 3: the Roster coordinator manual",
+      "plain": "Claude writes the coordinator manual: first-time setup, the monthly or quarterly routine, and a part for leaders who roster their own department.",
+      "model": "Sonnet 5.5",
+      "effort": "medium",
+      "parent": "user-manuals",
+      "needs": [
+        "manual-foundation"
+      ],
+      "prompt": "claude/user-manuals-plan-20-dec-2026.md",
+      "status": "waiting",
+      "note": "The plan says to start only after the first-roster checklist (rostering steps 9 and 10, part of the rostering-easier job) is merged. That checklist is not built yet, so this waits. The plan has no card.",
+      "detail": "claude/user-manuals-plan-20-dec-2026.md"
+    },
+    {
+      "id": "manual-walkthrough",
+      "theme": "polish",
+      "title": "The manual, step 4: a fresh read-through",
+      "plain": "The Architect follows every page on a phone-size demo as a new volunteer, a new coordinator and a new leader, and reports what is unclear. No changes made.",
+      "model": "Fable 5.2",
+      "effort": "medium",
+      "parent": "user-manuals",
+      "needs": [
+        "manual-volunteers",
+        "manual-coordinators"
+      ],
+      "status": "waiting",
+      "note": "Comes after both manuals are written. The plan lists it but has not written its prompt yet.",
+      "detail": "claude/user-manuals-plan-20-dec-2026.md"
+    },
+    {
+      "id": "manual-owner-question",
+      "theme": "polish",
+      "title": "The manual: is a band's team leader allowed to roster?",
+      "plain": "Today a band's Team leader cannot roster; a Department leader can. The manual describes today's rule unless you decide otherwise.",
+      "parent": "user-manuals",
+      "needs": [],
+      "status": "needs-me",
+      "needs_me": "Decide: should a band's Team leader be allowed to roster their own band, or must they be made the Department leader? Until you decide, the manual says a Team leader has no roster rights. (The rostering review of 20 Dec asks the same thing.)",
+      "detail": "claude/user-manuals-plan-20-dec-2026.md"
     }
   ]
 }
