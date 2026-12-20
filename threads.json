@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-20T12:55:00+02:00",
+  "updated": "2026-12-20T14:55:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -865,12 +865,11 @@
     },
     {
       "id": "reminders-robot-failing", "theme": "care",
-      "title": "The hourly reminder robot has failed 14 times in a row",
-      "plain": "The helper that sends reminders every few hours has stopped working since the evening of 17 Dec. It has now failed 14 times in a row. GitHub says Firebase told it \"resource exhausted\" (HTTP 429), which usually means a free daily limit was used up.",
+      "title": "The hourly reminder robot failed 14 times in a row, then worked again",
+      "plain": "The helper that sends reminders every few hours stopped working on the evening of 17 Dec and failed 14 times in a row, then ran fine again on 20 Dec. GitHub said Firebase told it \"resource exhausted\" (HTTP 429), which usually means a free daily limit was used up.",
       "needs": [],
-      "status": "needs-me",
-      "needs_me": "Open Firebase for the church project and look at usage and quota (Firestore reads and writes). The last good run was 17 Dec 09:41 UTC; failures since 16:30 UTC on 17 Dec, the latest at 06:14 UTC on 20 Dec, all at the step that sends pastoral care reminders. Reminders may not be going out until this is fixed.",
-      "note": "Read from the GitHub run logs. Now 14 failures in a row (runs 14 to 27); the latest was 20 Dec 06:14 UTC. Cause not confirmed from the logs (HTTP 429 RESOURCE_EXHAUSTED); the Work Board says it is most likely the free daily Firebase allowance running out."
+      "status": "done",
+      "note": "Recovered: the run on 20 Dec at 12:14 UTC succeeded, after 14 failures in a row (17 Dec 16:30 UTC to 20 Dec 06:14 UTC; HTTP 429 RESOURCE_EXHAUSTED). The cause was never confirmed, most likely the free daily Firebase allowance. It may happen again, so a look at Firebase usage is still worthwhile."
     },
     {
       "id": "rostering-bug-fixes", "theme": "teams",
