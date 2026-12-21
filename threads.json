@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-21T12:55:00+02:00",
+  "updated": "2026-12-21T18:56:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main. Leave Manager check (PR 624, queue 10) also changes the rules: the rules lab printed 244,131 true bytes for it (21 Dec), so about 2,900 remain before the stop sign; it waits for the Architect's read.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Leave Manager check (PR 624, queue 10): the rules lab printed 244,131 true bytes for it (21 Dec). The Architect's read (21 Dec) asks for fixes that change its rules again (the robot's list rule goes, a small leaveCheck/open record comes), so that size will move and the second read follows. Rostering Step 4 (per-service frequency) is designed (PR 625) at an estimated +3,127 bytes (+666 more if department leaders may open a roster early): about 245,630 from today's main, so about 1,370 under the stop sign. Both together would pass it (244,131 + 3,127 is about 247,260), so the second one in must be checked on the rules lab first. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office change only the office's rules, not the churches'.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -974,8 +974,8 @@
       "prompt": "claude/rostering-simplify-design-fable-prompt.md",
       "parent": "rostering-easier",
       "needs": ["rostering-step2-design"],
-      "status": "waiting",
-      "note": "Run this after the Step 2 design is merged (it reads that design). The full ready-to-paste prompt is written (21 Dec) and has all your answers built in. It saves its design in claude/rostering-simplify-design-fable.md and the step-by-step prompts in claude/rostering-simplify-build-prompts.md.",
+      "status": "ready",
+      "note": "The Step 2 design is merged (PR 625), so this can start now. The full ready-to-paste prompt is claude/rostering-simplify-design-fable-prompt.md. It saves its design in claude/rostering-simplify-design-fable.md and the step-by-step prompts in claude/rostering-simplify-build-prompts.md.",
       "detail": "claude/rostering-simplicity-review-20-dec-2026.md"
     },
     {
@@ -985,13 +985,25 @@
       "plain": "The Architect designs how a volunteer says how often they serve at each service (for example, monthly at 8am but only now and then at 10am). It uses your five answers of 21 Dec. A document only, no code.",
       "model": "Fable 5.2",
       "effort": "high",
-      "prompt": "claude/per-service-frequency-design-fable-prompt.md",
       "parent": "rostering-easier",
       "branch": "per-service-frequency-design",
+      "pr": 625,
       "needs": [],
-      "status": "ready",
-      "note": "Your answers D1 to D5 and the six simplicity questions are saved (21 Dec). The full ready-to-paste prompt is written (claude/per-service-frequency-design-fable-prompt.md); paste it into a new chat. Still open: whether a break has an end date (Claude will recommend one). Questions 1 and 3 (monthly first-join, drafts on for new churches) are assumptions the design will check.",
-      "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
+      "status": "done",
+      "note": "Done 21 Dec: the design is written and merged (PR 625, document only; nothing was built). Pastors may roster needs no building for Christ Church Howick: an Administrator ticks 'Manage rosters, teams and services' under Settings > Access and roles > What Pastors can do. Nine questions are open for you (see the new job 'Rostering step 2: nine questions for you').",
+      "detail": "claude/per-service-frequency-design-status.md"
+    },
+    {
+      "id": "rostering-step2-owner-questions",
+      "theme": "teams",
+      "title": "Rostering step 2: nine questions for you",
+      "plain": "The design of 'how often at each service' is finished. Nine small questions are left. For each one Claude recommends an answer, so a quick yes to all is fine.",
+      "parent": "rostering-easier",
+      "needs": [],
+      "status": "needs-me",
+      "needs_me": "Answer the nine questions in claude/per-service-frequency-design-status.md (Claude recommends the first answer for each). 1) A break gets an optional end date (4 weeks, 3 months, Until I say)? 2) People in two or more positions are asked for each on its own rhythm, so they may be asked more than before? 3) Pastors: keep a tick that starts on? 4) Should a rostering Pastor also be told the reason someone can't make it (recommended no)? 5) Roster lengths: month, quarter, six months, year? 6) First join starts at Monthly? 7) When someone stops or takes a break, their draft places are cleared by themselves, with a line saying what? 8) New churches start with draft rosters on? 9) Who answers a request to serve more: the office only, or department leaders too?",
+      "note": "Until these are answered the three build prompts for Step 4 cannot be written.",
+      "detail": "claude/per-service-frequency-design-status.md"
     },
     {
       "id": "rostering-step4-data",
@@ -1001,11 +1013,11 @@
       "model": "Opus 5.5",
       "effort": "high",
       "parent": "rostering-easier",
-      "needs": ["rostering-step2-design", "rostering-simplify-design", "storage-keys-by-church"],
+      "needs": ["rostering-step2-design", "rostering-simplify-design", "rostering-step2-owner-questions", "storage-keys-by-church"],
       "architect_read": "required",
       "status": "waiting",
-      "note": "Starts after the two design documents, after you answer the questions they raise, and after the per-church storage change (PR 621) is merged, because both edit js/store.js. Changes the security rules, so one at a time with the other rules jobs. Rules have about 5,370 bytes spare before the 247,000 stop sign. Open the pull request, do not merge. Prompt: Step 4 in claude/rostering-easier-prompts.md plus the text in section 6 of the 21 Dec document.",
-      "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
+      "note": "Starts after the simplify design, after you answer the nine questions, and after the per-church storage change (PR 621) is merged, because both edit js/store.js. The design (PR 625) splits it into three small pull requests: B1a the engine (no rules), B1b the data and rules (open, do not merge; then the Architect's read), B1c the roster opening, roster lengths and the Pastors' default tick. Their prompts are not written yet. The design estimates +3,127 bytes of security rules. That fits only if it goes in before PR 624 (see the rules note).",
+      "detail": "claude/per-service-frequency-design-status.md"
     },
     {
       "id": "rostering-step5-read",
@@ -1128,10 +1140,53 @@
       "theme": "members",
       "title": "Prayer cards: share them between churches through the office",
       "plain": "Each church has one prayer card, shown to other churches on Home. Today that only works in the demo. This job makes the sharing work between real churches, through the office. History and thanksgiving come after it.",
-      "needs": [],
+      "needs": ["prayer-cards-office-data"],
       "status": "waiting",
-      "note": "Your decisions are saved (21 Dec). No build prompt has been written yet, so nothing can start. Next: write a build prompt for sharing through the office. The Architect should confirm the shape first.",
+      "note": "Your decisions are saved (21 Dec) and the design is written (claude/prayer-cards-office-design.md). Next: put the design in the repository, then the build steps listed in the design.",
       "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
+    },
+    {
+      "id": "prayer-cards-office-design",
+      "theme": "members",
+      "title": "Prayer cards through the office: the design",
+      "plain": "The Architect designed how churches share their prayer card through the office: you check each card, a robot gives every church one card a week, and old cards stay in each church's own database.",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "parent": "prayer-cards-sharing",
+      "needs": [],
+      "status": "done",
+      "note": "Done 21 Dec. The design is written (claude/prayer-cards-office-design.md). It is not yet in the repository: the run could not push. Nothing was built and no rules were changed. The churches' own security rules do not change at all; only the office's rules grow.",
+      "detail": "claude/prayer-cards-office-design-status.md"
+    },
+    {
+      "id": "prayer-cards-design-push",
+      "theme": "members",
+      "title": "Prayer cards: put the design into the repository",
+      "plain": "A small paperwork job: copy the finished design into church-hub so the builder can read it there.",
+      "model": "Sonnet 5.5",
+      "effort": "low",
+      "parent": "prayer-cards-sharing",
+      "branch": "prayer-cards-office-design",
+      "needs": ["prayer-cards-office-design"],
+      "status": "ready",
+      "note": "Documents only. The ready-to-paste prompt is in claude/prayer-cards-office-design-status.md, under 'To put it in the repository'. It adds the design under docs/architecture/handover/, adds three lines to the roadmap, and may merge only if every check is green.",
+      "detail": "claude/prayer-cards-office-design-status.md"
+    },
+    {
+      "id": "prayer-cards-office-data",
+      "theme": "members",
+      "title": "Prayer cards through the office: rules, robot and data (step 1, no screens)",
+      "plain": "Builds the behind-the-scenes part: the office's rules, the robot that picks each church's weekly card, and how the app fetches it. No screens yet.",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "prompt": "claude/prayer-cards-office-design.md (section 16)",
+      "parent": "prayer-cards-sharing",
+      "branch": "prayer-cards-office-data",
+      "needs": ["prayer-cards-design-push", "prayer-cards-owner-questions"],
+      "architect_read": "required",
+      "status": "waiting",
+      "note": "The ready prompt is section 16 of the design. It starts after the design is in the repository and you have answered the decisions. It opens a pull request and does not merge; the Architect reads it first. After merging you must re-publish the office's rules by hand (docs/OFFICE-SETUP.md step 6). Later steps in the design: the Architect's read, the screens, the words, then history, the six-monthly reminder and thanksgiving.",
+      "detail": "claude/prayer-cards-office-design-status.md"
     },
     {
       "id": "prayer-cards-history-thanks",
@@ -1149,13 +1204,13 @@
     {
       "id": "prayer-cards-owner-questions",
       "theme": "members",
-      "title": "Prayer cards: two questions for you",
-      "plain": "Two small things are still open before the reminders can be built.",
+      "title": "Prayer cards: the design's decisions and two questions for you",
+      "plain": "The design chose the safest answer for twelve decisions because nobody was there to ask. Please confirm or change them, and answer two questions.",
       "parent": "prayer-cards-sharing",
       "needs": [],
       "status": "needs-me",
-      "needs_me": "Choose the two fixed reminder months for all churches (for example June and December). Say what should happen if the person who wrote the card has left: should the church leader answer instead?",
-      "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
+      "needs_me": "Read section 14 of claude/prayer-cards-office-design.md and say if you want any of D1 to D12 changed (nothing to do if you agree). The three that matter most: D3, may a photo with people in it go through the office (only with the existing tick, and you look at each one)? D7, until churches' registrations can be verified, your check of each card is also the check that the church is real. D1, the office keeps no history: old cards live only in each church's own database. Then answer two questions: Q1, which two months do the six-monthly reminders go out in (suggested June and December)? Q2, who is reminded if the person who wrote the card has left (suggested the Senior Pastor, or the Administrators if none is set)?",
+      "detail": "claude/prayer-cards-office-design-status.md"
     },
     {
       "id": "leave-discrepancy-checker",
@@ -1170,7 +1225,7 @@
       "architect_read": "required",
       "rules_queue": 10,
       "status": "do-not-merge",
-      "note": "Built 21 Dec (PR 624, version 0.160.9). The Thread gate is red: it is waiting for the Architect's read, because this changes the security rules (the robot may now list open leave requests). The rules lab accepted the rules: true size 244,131 bytes. Browser D and test are also red; the status doc says one browser check (manual part, 'me-volunteer: the screen does not show Coming up') also fails on main today, and it depends on the date. Do not merge until the Architect has read it and you add the label architect-approved.",
+      "note": "Built 21 Dec (PR 624, version 0.160.9). The Architect has read it (21 Dec): fix first. The Thread gate is red on purpose, waiting for the fixes, a short second read, and then your label architect-approved. The rules lab accepted the first version (true size 244,131 bytes); the fixes change the rules again, so the size will move. Browser D and test are red; the status doc says one manual check ('me-volunteer: the screen does not show Coming up') also fails on main and is not part of this work. Do not merge.",
       "detail": "claude/leave-discrepancy-status.md"
     },
     {
@@ -1183,9 +1238,39 @@
       "parent": "leave-discrepancy-checker",
       "pr": 624,
       "needs": [],
-      "status": "check",
-      "check": "PR 624 is built, but no prompt for the Architect's read is saved yet. Should Claude write the Fable prompt now? Things for it to look at: the robot may now list Approved and Pending leave requests (the reason field is readable by any robot account); the new leaveCheck record; and that the rules tests ran for the first time on GitHub.",
-      "note": "Its answer would go in claude/leave-discrepancy-read-fable.md."
+      "status": "done",
+      "note": "Done 21 Dec. Verdict: fix first. One must-fix: the robot should not be able to read leave requests at all (they can hold health reasons); it will read a small list kept by Administrators' and the Rector's apps instead. Also: the robot should ask Google for only the nine columns it needs, plus four small fixes and the wording in the documents. The fixes change the security rules again, so a short second read follows.",
+      "detail": "claude/leave-discrepancy-check-read-fable.md"
+    },
+    {
+      "id": "leave-discrepancy-check-fixes",
+      "theme": "care",
+      "title": "Leave check: the fixes from the Architect's read (PR 624)",
+      "plain": "Six fixes before the Leave Manager check can be merged. The biggest: the robot must not be able to read leave requests at all, only a small list of ids, dates and status.",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "parent": "leave-discrepancy-checker",
+      "branch": "leave-discrepancy-check",
+      "pr": 624,
+      "needs": [],
+      "architect_read": "required",
+      "rules_queue": 10,
+      "status": "ready",
+      "note": "The full ready-to-paste prompt is at the end of claude/leave-discrepancy-check-read-fable.md ('Prompt for the fix'). It works on the same branch and pull request (no new PR), does not merge, and writes claude/leave-discrepancy-check-fixes-status.md and the prompt for the second read.",
+      "detail": "claude/leave-discrepancy-check-read-fable.md"
+    },
+    {
+      "id": "leave-discrepancy-read-2",
+      "theme": "care",
+      "title": "Architect's second read of the Leave Manager check (changed parts only)",
+      "plain": "A short second check by the Architect, on only the parts the fixes changed (the security rules and the robot's access).",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "parent": "leave-discrepancy-checker",
+      "pr": 624,
+      "needs": ["leave-discrepancy-check-fixes"],
+      "status": "waiting",
+      "note": "The fix session writes its ready-to-paste prompt in claude/leave-discrepancy-check-read-2-fable-prompt.md. The answer would go in claude/leave-discrepancy-check-read-2-fable.md. After a good second read you add the label architect-approved."
     },
     {
       "id": "leave-check-setup",
@@ -1195,8 +1280,8 @@
       "parent": "leave-discrepancy-checker",
       "needs": ["leave-discrepancy-checker"],
       "status": "needs-me",
-      "needs_me": "Steps 1 to 3 can be done now. 1) In the Google Cloud project that holds the service account, switch on the Google Sheets API. 2) Share the Leave Manager sheet with the service account as a Viewer only (its address is client_email in the .json key). 3) Add two secrets on church-hub: LEAVE_SHEET_ROBOT_KEY (the whole .json key) and LEAVE_SHEET_ID (the part of the sheet's link between /d/ and /edit). After PR 624 is merged and the rules are published: an Administrator opens Church & Trellis once; check the Administrators and the Rector have an email in People; then run Actions > Leave Manager check > Run workflow. Staff emails in the sheet's Staff tab must match People.",
-      "note": "The robot cannot run until these are done. See docs/LEAVE-CHECK.md in PR 624.",
+      "needs_me": "Steps 1 to 3 can be done now. 1) Make a new Google service account for this check alone (not the slides robot's), in a Google Cloud project, and switch on the Google Sheets API there. 2) Share the Leave Manager sheet with that service account as a Viewer only, and with nobody else (its address is client_email in the .json key). 3) Add two secrets on church-hub: LEAVE_SHEET_ROBOT_KEY (the whole .json key) and LEAVE_SHEET_ID (the part of the sheet's link between /d/ and /edit). After PR 624 is fixed and merged and the rules are published: an Administrator opens Church & Trellis once (this saves the list the robot reads); check the Administrators and the Rector have an email in People; then run Actions > Leave Manager check > Run workflow. Staff emails in the sheet's Staff tab must match People.",
+      "note": "The robot cannot run until these are done. The Architect's read asked that the Google key belong to this check alone; docs/LEAVE-CHECK.md in PR 624 will say so after the fixes.",
       "detail": "claude/leave-discrepancy-status.md"
     }
   ]
