@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-21T10:58:00+02:00",
+  "updated": "2026-12-21T12:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
+  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main. Leave Manager check (PR 624, queue 10) also changes the rules: the rules lab printed 244,131 true bytes for it (21 Dec), so about 2,900 remain before the stop sign; it waits for the Architect's read.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -1161,14 +1161,43 @@
       "id": "leave-discrepancy-checker",
       "theme": "care",
       "title": "Leave check: tell the Rector and Administrators when Leave Manager and Church & Trellis disagree",
-      "plain": "While the church tries Leave Manager (the old Google Sheet) and Church & Trellis's own Leave side by side, a robot will check each day for leave booked in one but not the other. It will email and message the Rector and the Administrators. It only reads; it changes nothing.",
+      "plain": "A robot checks each day for leave booked in Leave Manager (the old Google Sheet) but not in Church & Trellis, or the other way round. It tells the Rector and the Administrators. It only reads; it changes nothing. It is built, but it waits for the Architect's read.",
       "model": "Opus 5.5",
+      "effort": "high",
+      "branch": "leave-discrepancy-check",
+      "pr": 624,
       "needs": [],
       "architect_read": "required",
+      "rules_queue": 10,
+      "status": "do-not-merge",
+      "note": "Built 21 Dec (PR 624, version 0.160.9). The Thread gate is red: it is waiting for the Architect's read, because this changes the security rules (the robot may now list open leave requests). The rules lab accepted the rules: true size 244,131 bytes. Browser D and test are also red; the status doc says one browser check (manual part, 'me-volunteer: the screen does not show Coming up') also fails on main today, and it depends on the date. Do not merge until the Architect has read it and you add the label architect-approved.",
+      "detail": "claude/leave-discrepancy-status.md"
+    },
+    {
+      "id": "leave-discrepancy-read",
+      "theme": "care",
+      "title": "Architect's read of the Leave Manager check (PR 624)",
+      "plain": "The Architect is a careful Claude that checks work. It checks that the new security rules let the robot see only what it needs. It also checks that no names or reasons for leave can leak.",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "parent": "leave-discrepancy-checker",
+      "pr": 624,
+      "needs": [],
       "status": "check",
-      "check": "The plan is saved (21 Dec) but no build prompt has been written yet. Should Claude write the Opus prompt now? When it is built you will also need to create a read-only Google service account, share the Leave Manager sheet with it, and add two secrets, LEAVE_SHEET_ROBOT_KEY and LEAVE_SHEET_ID.",
-      "note": "Your choices: a live read of the sheet, flag only 'in one system but not the other', email and Message, once a day. It needs new security rules (so it changes the rules queue), so one at a time with the other rules jobs, and the Architect reads it before merging.",
-      "detail": "claude/leave-discrepancy-plan.md"
+      "check": "PR 624 is built, but no prompt for the Architect's read is saved yet. Should Claude write the Fable prompt now? Things for it to look at: the robot may now list Approved and Pending leave requests (the reason field is readable by any robot account); the new leaveCheck record; and that the rules tests ran for the first time on GitHub.",
+      "note": "Its answer would go in claude/leave-discrepancy-read-fable.md."
+    },
+    {
+      "id": "leave-check-setup",
+      "theme": "care",
+      "title": "Leave check: set up Google and GitHub so the robot can run",
+      "plain": "The robot needs a few things from you before it can work. It needs permission to read the Leave Manager sheet, and two secret codes saved on GitHub. Nothing is changed in the sheet.",
+      "parent": "leave-discrepancy-checker",
+      "needs": ["leave-discrepancy-checker"],
+      "status": "needs-me",
+      "needs_me": "Steps 1 to 3 can be done now. 1) In the Google Cloud project that holds the service account, switch on the Google Sheets API. 2) Share the Leave Manager sheet with the service account as a Viewer only (its address is client_email in the .json key). 3) Add two secrets on church-hub: LEAVE_SHEET_ROBOT_KEY (the whole .json key) and LEAVE_SHEET_ID (the part of the sheet's link between /d/ and /edit). After PR 624 is merged and the rules are published: an Administrator opens Church & Trellis once; check the Administrators and the Rector have an email in People; then run Actions > Leave Manager check > Run workflow. Staff emails in the sheet's Staff tab must match People.",
+      "note": "The robot cannot run until these are done. See docs/LEAVE-CHECK.md in PR 624.",
+      "detail": "claude/leave-discrepancy-status.md"
     }
   ]
 }
