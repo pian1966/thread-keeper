@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-21T06:55:00+02:00",
+  "updated": "2026-12-21T08:55:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -597,7 +597,7 @@
       "needs": [],
       "clashes_with": ["teams-build"],
       "status": "ready",
-      "note": "Step 1 (read) done. Step 3b (bug fixes, PR 616) and step 3 (quick wins, PR 618, 0.160.6) are merged. Next is step 2 (per-service \"how often\" design), not started; then steps 4 to 13. Waiting for you: decision E (the button on a role anyone can join: Join or Offer to join)."
+      "note": "Step 1 (read) done. Step 3b (bug fixes, PR 616) and step 3 (quick wins, PR 618, 0.160.6) are merged. Your answers D1 to D5 for step 2 are saved (21 Dec; plan in claude/rostering-answers-and-plan-21-dec-2026.md). Next: step 2 design, then the simplicity plan, then step 4 and 5, then the screen steps 6 to 13 one at a time. Waiting for you: decision E (the button on a role anyone can join: Join or Offer to join)."
     },
     {
       "id": "biometric", "theme": "security",
@@ -973,11 +973,52 @@
       "effort": "high",
       "prompt": "claude/rostering-simplicity-review-20-dec-2026.md",
       "parent": "rostering-easier",
-      "needs": [],
-      "status": "check",
-      "check": "This prompt has no card. Run it now, or after you have tried the 18 Dec rostering changes (rostering-live-try)?",
-      "note": "The review (20 Dec) is written and its Fable prompt is at the end of the same document. Its answer will go in claude/rostering-simplify-design-fable.md and will list six decisions for you in plain words.",
+      "needs": ["rostering-step2-design"],
+      "status": "waiting",
+      "note": "The 21 Dec plan says run this after the Step 2 design (it reads that design). The review (20 Dec) is written and its Fable prompt is at the end of the same document. Its answer will go in claude/rostering-simplify-design-fable.md and will list six decisions for you in plain words.",
       "detail": "claude/rostering-simplicity-review-20-dec-2026.md"
+    },
+    {
+      "id": "rostering-step2-design",
+      "theme": "teams",
+      "title": "Rostering step 2: design how often a person serves, per service",
+      "plain": "The Architect designs how a volunteer says how often they serve at each service (for example, monthly at 8am but only now and then at 10am). It uses your five answers of 21 Dec. A document only, no code.",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "prompt": "claude/rostering-answers-and-plan-21-dec-2026.md",
+      "parent": "rostering-easier",
+      "branch": "per-service-frequency-design",
+      "needs": [],
+      "status": "ready",
+      "note": "Your answers D1 to D5 are saved (21 Dec). The ready-to-paste prompt is in section 5 of the document. Still open: whether a break has an end date (Claude will recommend one).",
+      "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
+    },
+    {
+      "id": "rostering-step4-data",
+      "theme": "teams",
+      "title": "Rostering step 4: data, rules and engine for per-service frequency, and Pastors may roster",
+      "plain": "Builds the behind-the-scenes part of the step 2 design. It also lets Pastors roster the same as the roster team, which changes who may do what. The Architect must read it before it is merged.",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "parent": "rostering-easier",
+      "needs": ["rostering-step2-design", "rostering-simplify-design"],
+      "architect_read": "required",
+      "status": "waiting",
+      "note": "Starts after the two design documents, and after you answer the questions they raise. Changes the security rules, so one at a time with the other rules jobs. Rules have about 5,370 bytes spare before the 247,000 stop sign. Open the pull request, do not merge. Prompt: Step 4 in claude/rostering-easier-prompts.md plus the text in section 6 of the 21 Dec document.",
+      "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
+    },
+    {
+      "id": "rostering-step5-read",
+      "theme": "teams",
+      "title": "Rostering step 5: Architect's read of step 4",
+      "plain": "The Architect checks step 4 with its own requests and says whether it is safe to merge.",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "parent": "rostering-step4-data",
+      "needs": ["rostering-step4-data"],
+      "status": "waiting",
+      "note": "Waits for step 4's pull request. Prompt: Step 5 in claude/rostering-easier-prompts.md.",
+      "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
     },
     {
       "id": "manual-foundation",
