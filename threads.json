@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-20T20:56:00+02:00",
+  "updated": "2026-12-21T06:55:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -991,8 +991,8 @@
       "branch": "manual-foundation",
       "needs": [],
       "prompt": "claude/user-manuals-plan-20-dec-2026.md",
-      "status": "ready-to-merge",
-      "note": "PR 622 is open. The Thread gate is green. The four browser-test parts were still running when last checked, so merge only when every check shows green. It also fixes one test that was failing on main since 20 Dec.",
+      "status": "done",
+      "note": "PR 622 is merged (20 Dec, version 0.160.7). The manual site, the screenshot robot and the up-to-date checks are live. It also fixed a test that was failing on main since 20 Dec.",
       "detail": "claude/user-manuals-plan-20-dec-2026.md"
     },
     {
@@ -1007,9 +1007,11 @@
         "manual-foundation"
       ],
       "prompt": "claude/user-manuals-plan-20-dec-2026.md",
-      "status": "waiting",
-      "note": "Starts once step 1 is merged. The plan has no card; the order is taken from its build-steps table. It will tell you plainly whether a volunteer can ask NOT to serve with someone.",
-      "detail": "claude/user-manuals-plan-20-dec-2026.md"
+      "status": "done",
+      "note": "PR 623 is merged (20 Dec, version 0.160.8). Ten Volunteer pages and 20 pictures are live. Two things for you: see the two manual jobs that need you.",
+      "detail": "claude/user-manuals-plan-20-dec-2026.md",
+      "pr": 623,
+      "branch": "manual-volunteers"
     },
     {
       "id": "manual-coordinators",
@@ -1024,7 +1026,7 @@
       ],
       "prompt": "claude/user-manuals-plan-20-dec-2026.md",
       "status": "waiting",
-      "note": "The plan says to start only after the first-roster checklist (rostering steps 9 and 10, part of the rostering-easier job) is merged. That checklist is not built yet, so this waits. The plan has no card.",
+      "note": "Waits for the first-roster checklist (rostering steps 9 and 10, part of rostering-easier). That checklist is not built yet. The Volunteer manual (step 2) is merged. The plan has no card.",
       "detail": "claude/user-manuals-plan-20-dec-2026.md"
     },
     {
@@ -1040,7 +1042,7 @@
         "manual-coordinators"
       ],
       "status": "waiting",
-      "note": "Comes after both manuals are written. The plan lists it but has not written its prompt yet.",
+      "note": "Comes after both manuals are written. Step 2 (Volunteer manual) is merged; step 3 (Roster coordinator manual) has not started. The plan lists it but has not written its prompt yet.",
       "detail": "claude/user-manuals-plan-20-dec-2026.md"
     },
     {
@@ -1053,6 +1055,66 @@
       "status": "needs-me",
       "needs_me": "Decide: should a band's Team leader be allowed to roster their own band, or must they be made the Department leader? Until you decide, the manual says a Team leader has no roster rights. (The rostering review of 20 Dec asks the same thing.)",
       "detail": "claude/user-manuals-plan-20-dec-2026.md"
+    },
+    {
+      "id": "manual-volunteers-fluent-review",
+      "theme": "polish",
+      "title": "The manual: a fluent speaker reads the four new What's new lines",
+      "plain": "Claude wrote one new \"What's new\" sentence about the Volunteer manual in four languages. Claude is not a fluent speaker of them. A person who is fluent needs to read them.",
+      "parent": "manual-volunteers",
+      "needs": [
+        "manual-volunteers"
+      ],
+      "status": "needs-me",
+      "needs_me": "Ask fluent speakers to read the new What's new line about the Volunteer manual: Afrikaans, isiZulu and isiXhosa (drafted by Claude) and Sesotho (marked 'needs a fluent speaker'). It can go with the Teams and roster conflicts lines.",
+      "detail": "claude/manual-volunteers-status.md"
+    },
+    {
+      "id": "manual-serve-apart-question",
+      "theme": "polish",
+      "title": "The manual: can a volunteer ask NOT to serve with someone?",
+      "plain": "Today a volunteer can ask to serve WITH someone, but cannot ask to be kept apart from someone. Only the church office and roster coordinators can. The manual says so and tells the volunteer to write to the Office.",
+      "parent": "manual-volunteers",
+      "needs": [
+        "manual-volunteers"
+      ],
+      "status": "needs-me",
+      "needs_me": "Decide if a volunteer should be able to ask to be kept apart from someone (a request they send to the office). Also: (1) the Serving together page shows volunteers a Keep apart box that looks usable; (2) a volunteer put in a keep-apart group by the office sees an Edit button on it; (3) Ask to serve with someone saves at once and asks nobody. Tell Claude what you want changed; any of these would be roadmap items.",
+      "detail": "claude/manual-volunteers-status.md"
+    },
+    {
+      "id": "prayer-cards-sharing",
+      "theme": "members",
+      "title": "Prayer cards: share them between churches through the office",
+      "plain": "Each church has one prayer card, shown to other churches on Home. Today that only works in the demo. This job makes the sharing work between real churches, through the office. History and thanksgiving come after it.",
+      "needs": [],
+      "status": "waiting",
+      "note": "Your decisions are saved (21 Dec). No build prompt has been written yet, so nothing can start. Next: write a build prompt for sharing through the office. The Architect should confirm the shape first.",
+      "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
+    },
+    {
+      "id": "prayer-cards-history-thanks",
+      "theme": "members",
+      "title": "Prayer cards: keep every old card, and ask every 6 months what was answered",
+      "plain": "Each monthly update keeps the old card forever. Twice a year the church is asked which prayer points were answered, and shares thanks with other churches only if it ticks share.",
+      "parent": "prayer-cards-sharing",
+      "needs": [
+        "prayer-cards-sharing"
+      ],
+      "status": "waiting",
+      "note": "Waits for sharing between churches (the job before it). Not prompted yet.",
+      "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
+    },
+    {
+      "id": "prayer-cards-owner-questions",
+      "theme": "members",
+      "title": "Prayer cards: two questions for you",
+      "plain": "Two small things are still open before the reminders can be built.",
+      "parent": "prayer-cards-sharing",
+      "needs": [],
+      "status": "needs-me",
+      "needs_me": "Choose the two fixed reminder months for all churches (for example June and December). Say what should happen if the person who wrote the card has left: should the church leader answer instead?",
+      "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
     }
   ]
 }
