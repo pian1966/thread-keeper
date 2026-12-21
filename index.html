@@ -91,6 +91,7 @@
   .plain{margin-top:8px;background:var(--bluebg);border-radius:10px;padding:10px 12px;font-size:15.5px;line-height:1.55}
   .plain .lbl{display:block;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:3px}
   .plain.none{background:var(--greybg);color:var(--soft)}
+  .plain.next{background:var(--amberbg)} .plain.next .lbl{color:var(--amber)}
   .refresh.alt{background:var(--card);color:var(--blue);border:1px solid var(--line)}
   footer{color:var(--soft);font-size:12.5px;text-align:center;margin-top:30px}
 </style>
@@ -272,13 +273,61 @@ function renderQueue() {
   $('#queue').querySelectorAll('.chip').forEach(el => el.onclick = () => openJob(el.dataset.id));
 }
 
+
+// A one-line "what happens next", worked out from the job's status. No extra data needed.
+function nextStep(j) {
+  const names = ids => ids.map(i => byId[i]?.title || i).join('; ');
+  switch (j.eff) {
+    case 'needs-me': return 'You do the step shown under "What you need to do". Then press Mark as done.';
+    case 'check': return 'You answer the question shown under "What you need to do". Then Claude can move this on.';
+    case 'do-not-merge': return j.architect_read === 'required'
+      ? 'The Architect reads this pull request. When it is safe, you add the label architect-approved. Then you can merge.'
+      : 'Wait until the red check is fixed. Do not merge it yet.';
+    case 'ready-to-merge': return 'All checks are green. You can merge it when you are happy.';
+    case 'pr-open': return 'The pull request is open and is being checked.';
+    case 'running': return 'Claude is building it. A pull request appears when it is ready to check.';
+    case 'ready': return j.prompt ? 'It can start now. Paste its prompt into a new Claude chat.' : 'It can start now.';
+    case 'waiting': return j.blockers?.length ? 'It waits for these to finish first: ' + names(j.blockers) + '.' : 'It is waiting its turn.';
+    case 'done': return 'Nothing more to do. This job is finished.';
+    default: return '';
+  }
+}
+function prAge(p) {
+  const days = t => Math.max(0, Math.floor((Date.now() - new Date(t)) / 864e5));
+  const ago = d => d === 0 ? 'today' : d === 1 ? '1 day ago' : d + ' days ago';
+  if (p.merged_at) return 'Merged ' + ago(days(p.merged_at));
+  if (p.state === 'closed') return 'Closed ' + ago(days(p.closed_at || p.updated_at));
+  return 'Opened ' + ago(days(p.created_at)) + '; last changed ' + ago(days(p.updated_at));
+}
+// The Thread gate and the other checks for an open pull request (looked up only when its window is opened).
+async function loadGate(j) {
+  const el = document.getElementById('gate'); const p = j.pr && prs[j.pr];
+  if (!el || !p?.head?.sha) return;
+  try {
+    const base = `https://api.github.com/repos/${data.repo}/commits/${p.head.sha}`;
+    const [st, cr] = await Promise.all([fetch(base + '/status'), fetch(base + '/check-runs?per_page=100')]);
+    if (!st.ok || !cr.ok) throw new Error('x');
+    const status = await st.json(), runs = (await cr.json()).check_runs || [];
+    const gate = (status.statuses || []).find(x => x.context === 'Thread gate');
+    const bad = runs.filter(r => r.status === 'completed' && ['failure', 'timed_out', 'cancelled'].includes(r.conclusion)).map(r => r.name);
+    const wait = runs.filter(r => r.status !== 'completed').map(r => r.name);
+    const parts = [];
+    if (gate) parts.push(`${gate.state === 'success' ? '🟢' : '🔴'} Thread gate: ${esc(gate.description || gate.state)}`);
+    if (bad.length) parts.push('🔴 Failing: ' + bad.map(esc).join(', '));
+    if (wait.length) parts.push('⏳ Still running: ' + wait.map(esc).join(', '));
+    if (!bad.length && !wait.length && runs.length) parts.push('🟢 All other checks pass');
+    el.innerHTML = parts.join('<br>') || 'No checks reported yet.';
+  } catch (e) { el.textContent = 'Could not look up the checks right now.'; }
+}
+
 function openJob(id) {
   const j = byId[id]; if (!j) return;
-  const link = (ids) => ids?.length ? ids.map(i => `<span class="chip" data-id="${esc(i)}">${esc(byId[i]?.title || i)}</span>`).join('') : '—';
+  const link = (ids) => ids?.length ? ids.map(i => `<span class="chip" data-id="${esc(i)}">${byId[i] ? ICON[byId[i].eff] + ' ' : ''}${esc(byId[i]?.title || i)}</span>`).join('') : '—';
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   $('#dlgbody').innerHTML = `<button class="close" aria-label="Close">×</button>
     <h3>${esc(j.title)}</h3><span class="pill p-${j.eff}">${ICON[j.eff]} ${LABEL[j.eff]}</span>
     <div class="plain${j.plain ? '' : ' none'}"><span class="lbl">In plain English</span>${esc(j.plain || NO_PLAIN)}</div>
+    <div class="plain next"><span class="lbl">What happens next</span>${esc(nextStep(j))}</div>
     <dl>
       ${row('Who runs it', esc([j.model, j.effort].filter(Boolean).join(', ')))}
       ${row('Prompt', j.prompt ? `<code>${esc(j.prompt)}</code>` : '')}
@@ -286,6 +335,9 @@ function openJob(id) {
       ${row('Branch', j.branch ? `<code>${esc(j.branch)}</code>` : '')}
       ${row('Pull request', j.pr ? `<a href="${esc(j.prUrl || `https://github.com/${data.repo}/pull/${j.pr}`)}" target="_blank" rel="noopener">#${j.pr}</a> ${j.prState ? '(' + esc(j.prState) + ')' : ''}` : '')}
       ${row('Architect read', esc(j.architect_read || ''))}
+      ${j.pr && prs[j.pr] ? `<dt>Pull request age</dt><dd>${esc(prAge(prs[j.pr]))}</dd>` : ''}
+      ${j.pr && prs[j.pr] && prs[j.pr].state === 'open' ? `<dt>Checks</dt><dd id="gate">Looking up…</dd>` : ''}
+      ${j.rules_queue ? `<dt>Security rules queue</dt><dd>Place ${j.rules_queue} of ${jobs.filter(x => x.rules_queue).length}. Security rules are merged one at a time. The full queue is shown on the main page.</dd>` : ''}
       ${row('Parent', j.parent ? link([j.parent]) : '')}
       <dt>Needs first</dt><dd>${link(j.needs)}</dd>
       <dt>Unlocks</dt><dd>${link(j.children)}</dd>
@@ -293,6 +345,7 @@ function openJob(id) {
       ${row('What you need to do', esc(j.needs_me || j.check || ''))}
       ${row('Note', esc(j.note || ''))}
     </dl>
+    ${j.history?.length ? `<h4 style="margin:14px 0 4px">History</h4><ul class="how">${j.history.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${j.how?.length ? `<h4 style="margin:14px 0 4px">How to do it</h4><ol class="how">${j.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
     ${j.link ? `<p><a class="btn" href="${esc(j.link.url)}" target="_blank" rel="noopener">${esc(j.link.label || 'Open')} ↗</a></p>` : ''}
     ${j.ask_claude ? `<p><button class="btn" id="askc">📋 Copy a prompt for Claude</button> <span class="sub" id="askmsg">Paste it into a chat in the Church Hub project.</span></p>` : ''}`;
@@ -306,6 +359,7 @@ function openJob(id) {
     try { await navigator.clipboard.writeText(j.ask_claude); $('#askmsg').textContent = 'Copied. Now paste it into a Claude chat.'; }
     catch (e) { $('#askmsg').textContent = 'Could not copy. Select the text: ' + j.ask_claude; }
   };
+  loadGate(j);
   $('#dlgbody .close').onclick = () => $('#dlg').close();
   $('#dlgbody').querySelectorAll('.chip').forEach(el => el.onclick = () => openJob(el.dataset.id));
   if (!$('#dlg').open) $('#dlg').showModal();
