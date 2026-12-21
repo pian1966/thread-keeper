@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-21T08:55:00+02:00",
+  "updated": "2026-12-21T10:58:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Roster conflicts T8a (PR 608) is merged and published; T8c, T8d and T8e (PRs 611 to 614) change no rules. Teams T3c (adds about 300) has not started and must start from the latest main.",
   "themes": {
@@ -597,7 +597,7 @@
       "needs": [],
       "clashes_with": ["teams-build"],
       "status": "ready",
-      "note": "Step 1 (read) done. Step 3b (bug fixes, PR 616) and step 3 (quick wins, PR 618, 0.160.6) are merged. Your answers D1 to D5 for step 2 are saved (21 Dec; plan in claude/rostering-answers-and-plan-21-dec-2026.md). Next: step 2 design, then the simplicity plan, then step 4 and 5, then the screen steps 6 to 13 one at a time. Waiting for you: decision E (the button on a role anyone can join: Join or Offer to join)."
+      "note": "Step 1 (read) done. Step 3b (bug fixes, PR 616) and step 3 (quick wins, PR 618, 0.160.6) are merged. Your answers D1 to D5 for step 2 are saved (21 Dec; plan in claude/rostering-answers-and-plan-21-dec-2026.md). Next: step 2 design, then the simplicity plan, then step 4 and 5, then the screen steps 6 to 13 one at a time. Decision E is answered: the button says Join."
     },
     {
       "id": "biometric", "theme": "security",
@@ -902,12 +902,12 @@
     {
       "id": "rostering-decision-e", "theme": "teams",
       "title": "Rostering: what should the button say on a role anyone can join?",
-      "plain": "On a role that anyone can join, the button still says \"Offer to join\". Claude is waiting for you to choose between \"Join\" and \"Offer to join\".",
+      "plain": "On a role that anyone can join, the button still says \"Offer to join\". You chose \"Join\".",
       "parent": "rostering-easier",
       "needs": ["rostering-quick-wins"],
-      "status": "needs-me",
-      "needs_me": "Tell Claude whether the button on a role anyone can join should say Join or Offer to join (decision E). Also say whether \"I can't make it\" should keep today's sentence for older turns that have no team (the builder read it that way).",
-      "detail": "claude/rostering-quick-wins-status.md"
+      "status": "done",
+      "note": "You answered on 21 Dec: the button says Join (roles where someone looks first keep Ask to join). The change itself will be built in a later screens step. Your answer did not cover the second question, whether \"I can't make it\" keeps today's sentence for older turns with no team, so the builder's reading stands.",
+      "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
     },
     {
       "id": "rostering-live-try", "theme": "teams",
@@ -971,11 +971,11 @@
       "plain": "On 20 Dec Claude read all the rostering screens and found the system is not too hard to use, but it shows too much too early. This job asks the Architect to turn that review into an ordered plan. No code changes.",
       "model": "Fable 5.2",
       "effort": "high",
-      "prompt": "claude/rostering-simplicity-review-20-dec-2026.md",
+      "prompt": "claude/rostering-simplify-design-fable-prompt.md",
       "parent": "rostering-easier",
       "needs": ["rostering-step2-design"],
       "status": "waiting",
-      "note": "The 21 Dec plan says run this after the Step 2 design (it reads that design). The review (20 Dec) is written and its Fable prompt is at the end of the same document. Its answer will go in claude/rostering-simplify-design-fable.md and will list six decisions for you in plain words.",
+      "note": "Run this after the Step 2 design is merged (it reads that design). The full ready-to-paste prompt is written (21 Dec) and has all your answers built in. It saves its design in claude/rostering-simplify-design-fable.md and the step-by-step prompts in claude/rostering-simplify-build-prompts.md.",
       "detail": "claude/rostering-simplicity-review-20-dec-2026.md"
     },
     {
@@ -985,12 +985,12 @@
       "plain": "The Architect designs how a volunteer says how often they serve at each service (for example, monthly at 8am but only now and then at 10am). It uses your five answers of 21 Dec. A document only, no code.",
       "model": "Fable 5.2",
       "effort": "high",
-      "prompt": "claude/rostering-answers-and-plan-21-dec-2026.md",
+      "prompt": "claude/per-service-frequency-design-fable-prompt.md",
       "parent": "rostering-easier",
       "branch": "per-service-frequency-design",
       "needs": [],
       "status": "ready",
-      "note": "Your answers D1 to D5 are saved (21 Dec). The ready-to-paste prompt is in section 5 of the document. Still open: whether a break has an end date (Claude will recommend one).",
+      "note": "Your answers D1 to D5 and the six simplicity questions are saved (21 Dec). The full ready-to-paste prompt is written (claude/per-service-frequency-design-fable-prompt.md); paste it into a new chat. Still open: whether a break has an end date (Claude will recommend one). Questions 1 and 3 (monthly first-join, drafts on for new churches) are assumptions the design will check.",
       "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
     },
     {
@@ -1001,10 +1001,10 @@
       "model": "Opus 5.5",
       "effort": "high",
       "parent": "rostering-easier",
-      "needs": ["rostering-step2-design", "rostering-simplify-design"],
+      "needs": ["rostering-step2-design", "rostering-simplify-design", "storage-keys-by-church"],
       "architect_read": "required",
       "status": "waiting",
-      "note": "Starts after the two design documents, and after you answer the questions they raise. Changes the security rules, so one at a time with the other rules jobs. Rules have about 5,370 bytes spare before the 247,000 stop sign. Open the pull request, do not merge. Prompt: Step 4 in claude/rostering-easier-prompts.md plus the text in section 6 of the 21 Dec document.",
+      "note": "Starts after the two design documents, after you answer the questions they raise, and after the per-church storage change (PR 621) is merged, because both edit js/store.js. Changes the security rules, so one at a time with the other rules jobs. Rules have about 5,370 bytes spare before the 247,000 stop sign. Open the pull request, do not merge. Prompt: Step 4 in claude/rostering-easier-prompts.md plus the text in section 6 of the 21 Dec document.",
       "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
     },
     {
@@ -1156,6 +1156,19 @@
       "status": "needs-me",
       "needs_me": "Choose the two fixed reminder months for all churches (for example June and December). Say what should happen if the person who wrote the card has left: should the church leader answer instead?",
       "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
+    },
+    {
+      "id": "leave-discrepancy-checker",
+      "theme": "care",
+      "title": "Leave check: tell the Rector and Administrators when Leave Manager and Church & Trellis disagree",
+      "plain": "While the church tries Leave Manager (the old Google Sheet) and Church & Trellis's own Leave side by side, a robot will check each day for leave booked in one but not the other. It will email and message the Rector and the Administrators. It only reads; it changes nothing.",
+      "model": "Opus 5.5",
+      "needs": [],
+      "architect_read": "required",
+      "status": "check",
+      "check": "The plan is saved (21 Dec) but no build prompt has been written yet. Should Claude write the Opus prompt now? When it is built you will also need to create a read-only Google service account, share the Leave Manager sheet with it, and add two secrets, LEAVE_SHEET_ROBOT_KEY and LEAVE_SHEET_ID.",
+      "note": "Your choices: a live read of the sheet, flag only 'in one system but not the other', email and Message, once a day. It needs new security rules (so it changes the rules queue), so one at a time with the other rules jobs, and the Architect reads it before merging.",
+      "detail": "claude/leave-discrepancy-plan.md"
     }
   ]
 }
