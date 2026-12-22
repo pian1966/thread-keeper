@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-22T18:52:00+02:00",
+  "updated": "2026-12-22T21:05:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628, merged 22 Dec) changed only the office's rules, not the churches'. Update 22 Dec (afternoon): PR 631 (Pastors may send the prayer card) added one line to the churches' rules; the rules lab printed 245,210 true bytes, so main is now about 245,210 (4,790 left before the guard of 250,000). The office's rules must still be published again by hand. Update 22 Dec (evening): the Architect's plan (claude/rules-room-3-plan-fable.md) says rostering step B1b does not fit as things are (only 1,790 bytes left). It proposes one tidy-up step first (Step R1, job rules-room-3), which writes eleven repeated checks once and should free about 4,900 to 5,400 bytes, so main should drop to about 240,000. Nothing would decide differently. After it, B1b (about 3,130, allow 3,500) and B1c (about 690) fit, with about 3,000 to spare. It also proposes to keep the stop sign at 247,000 and make it a real test. The plan has four yes-or-no questions for you.",
+  "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628, merged 22 Dec) changed only the office's rules, not the churches'. Update 22 Dec (afternoon): PR 631 (Pastors may send the prayer card) added one line to the churches' rules; the rules lab printed 245,210 true bytes, so main is now about 245,210 (4,790 left before the guard of 250,000). The office's rules must still be published again by hand. Update 22 Dec (evening): the Architect's plan (claude/rules-room-3-plan-fable.md) says rostering step B1b does not fit as things are (only 1,790 bytes left). It proposes one tidy-up step first (Step R1, job rules-room-3), which writes eleven repeated checks once and should free about 4,900 to 5,400 bytes, so main should drop to about 240,000. Nothing would decide differently. After it, B1b (about 3,130, allow 3,500) and B1c (about 690) fit, with about 3,000 to spare. It also proposes to keep the stop sign at 247,000 and make it a real test. The plan has four yes-or-no questions for you. Update 22 Dec (night): Step R1 is open as PR 636 and waits for the Architect's read (R2). The Rules lab printed 237,744 true bytes for it (main is 245,210), which leaves about 9,250 under the stop sign of 247,000 and fits B1b (about 3,130) and B1c (about 690) with room to spare. Nothing else may change firestore.rules until PR 636 is merged.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -1456,10 +1456,11 @@
       "prompt": "claude/rostering-simplify-build-prompts.md",
       "parent": "rostering-easier",
       "branch": "per-service-frequency-engine",
+      "pr": 635,
       "needs": ["storage-keys-by-church", "band-leader-words"],
-      "status": "ready",
-      "note": "PR 621 and the Band leader words are both merged, so it can start. No rules, no screens. It can run beside the rules tidy-up (Step R1). Prompt: Step B1a.",
-      "detail": "claude/rostering-simplify-design-fable.md"
+      "status": "done",
+      "note": "Merged 22 Dec (PR 635, version 0.160.17). Nothing looks different yet and nobody's record was changed. Someone in two or more positions is now asked for each one on its own rhythm, so their total may rise. Status: claude/per-service-frequency-engine-status.md. It found one small fix that Step B1b now does first.",
+      "detail": "claude/per-service-frequency-engine-status.md"
     },
     {
       "id": "per-service-frequency-data",
@@ -1468,14 +1469,14 @@
       "plain": "Lets a person's own record say how often at each service, take a break, or serve less straight away. This changes who may write what, so the Architect reads it before it is merged.",
       "model": "Opus 5.5",
       "effort": "high",
-      "prompt": "claude/rostering-simplify-build-prompts.md",
+      "prompt": "claude/per-service-frequency-data-opus-prompt.md",
       "parent": "rostering-easier",
       "branch": "per-service-frequency-data",
       "needs": ["per-service-frequency-engine", "storage-keys-by-church", "rules-room-3"],
       "clashes_with": ["leave-discrepancy-checker", "teams-rules-tidy"],
       "architect_read": "required",
       "status": "waiting",
-      "note": "Opens the pull request but does not merge. Adds about 3,130 bytes of security rules (allow 3,500). It must wait for the rules tidy-up (Step R1, job rules-room-3) to be merged, which should bring the rules down to about 240,000 bytes. Prompt: Step B1b.",
+      "note": "Opens the pull request but does not merge. Adds about 3,130 bytes of security rules (allow 3,500). The engine (B1a, PR 635) is merged. It must now wait only for the rules tidy-up (Step R1, PR 636) to be read and merged. The new, updated prompt is claude/per-service-frequency-data-opus-prompt.md (22 Dec); it replaces the B1b prompt in the older document and tells Claude to stop if the rules are not under 243,100 bytes.",
       "detail": "claude/rostering-simplify-design-fable.md"
     },
     {
@@ -1824,7 +1825,7 @@
       "needs": [],
       "status": "needs-me",
       "needs_me": "Section 5 of claude/rules-room-3-plan-fable.md. 1) May Opus do the tidy-up step R1, then the Architect's read R2, before rostering step B1b (recommended: yes)? 2) Keep the stop sign at 247,000 (yes)? 3) Make the stop sign a real test, so no pull request can pass 247,000 unless someone changes the number on purpose (yes)? 4) Later, may the Architect design the next source of room, simpler rules for the Library's star scores (yes)? If you say no to 3, tell the Architect before pasting R1.",
-      "note": "Until you answer, the R1 prompt is ready but waits for your yes.",
+      "note": "Step R1 has already been started (PR 636), so the first three look like a yes in practice. Please still say so, and answer the fourth.",
       "detail": "claude/rules-room-3-plan-fable.md"
     },
     {
@@ -1837,11 +1838,12 @@
       "prompt": "claude/rules-room-3-plan-fable.md",
       "parent": "rostering-easier",
       "branch": "rules-room-3",
+      "pr": 636,
       "needs": ["rules-room-3-plan"],
       "architect_read": "required",
       "rules_queue": 11,
-      "status": "ready",
-      "note": "Ready to paste (Step R1) once you say yes to the questions in the job above. It opens the pull request and does not merge. It can run beside Step B1a. No other open pull request may change firestore.rules. The rules lab must print 243,100 true bytes or less.",
+      "status": "do-not-merge",
+      "note": "PR 636 is open (0.160.18) and marked DO NOT MERGE until the Architect has read it (step R2). The Rules lab passed: true size 237,744 bytes (was 245,210), so about 9,250 bytes are free under the 247,000 stop sign. Browser tests and the rules job were still running when last looked at. The stop sign is now a real test. Do not merge before R2.",
       "detail": "claude/rules-room-3-plan-fable.md"
     },
     {
@@ -1854,9 +1856,10 @@
       "prompt": "claude/rules-room-3-plan-fable.md",
       "parent": "rules-room-3",
       "branch": "rules-room-3",
+      "pr": 636,
       "needs": ["rules-room-3"],
-      "status": "waiting",
-      "note": "Starts when R1's pull request is open. If safe, you add the label architect-approved and merge. The merge publishes the rules: the run 'Publish database rules' must end green. Prompt: Step R2.",
+      "status": "ready",
+      "note": "R1's pull request (636) is open, so the Architect's read can start now (checks were still finishing). If safe, you add the label architect-approved and merge. The merge publishes the rules: the run 'Publish database rules' must end green. Prompt: Step R2.",
       "detail": "claude/rules-room-3-plan-fable.md"
     },
     {
