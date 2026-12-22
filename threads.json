@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-22T08:50:00+02:00",
+  "updated": "2026-12-22T10:55:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628, merged 22 Dec) changed only the office's rules, not the churches' - main's firestore.rules size is unchanged; the office's rules must be published again by hand.",
   "themes": {
@@ -1144,7 +1144,7 @@
       "plain": "Each church has one prayer card, shown to other churches on Home. Today that only works in the demo. This job makes the sharing work between real churches, through the office. History and thanksgiving come after it.",
       "needs": ["prayer-cards-office-data"],
       "status": "waiting",
-      "note": "Your decisions are saved (21 Dec) and the design is in the repository (PR 626). Step 1, the behind-the-scenes part, is built, checked twice by the Architect and merged (PR 628, 22 Dec). Nothing is live: the switch is off. Next come the screens, then history and thanksgiving.",
+      "note": "Your decisions are saved (21 Dec) and the design is in the repository (PR 626). Step 1, the behind-the-scenes part, is built, checked twice by the Architect and merged (PR 628, 22 Dec). The screens are built too and merged (PR 629, 22 Dec). Nothing is live: the switch is off. Next come the go-live decisions, then history and thanksgiving.",
       "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
     },
     {
@@ -1238,10 +1238,35 @@
       "model": "Sonnet 5.5", "effort": "medium",
       "prompt": "docs/architecture/handover/prayer-cards-office-screens-sonnet.md (in the repository)",
       "parent": "prayer-cards-sharing",
+      "branch": "prayer-cards-office-screens", "pr": 629,
       "needs": ["prayer-cards-office-data"],
-      "status": "ready",
-      "note": "The Architect named this as the next step (22 Dec). The instructions are in the repository and now include the words for a failed take-out and for 'not sent'. Not started yet.",
-      "detail": "claude/prayer-cards-office-read-2-fable.md"
+      "status": "done",
+      "note": "Merged 22 Dec (PR 629, about 09:40 SA time), version 0.160.12. The church screens are built but switched off, so nobody sees them yet. Your Cards to check page on office.html is live. Nothing in the churches' security rules changed. Things still to settle before go-live are on the new job below.",
+      "detail": "claude/prayer-cards-office-screens-status.md"
+    },
+    {
+      "id": "prayer-cards-office-screens-read", "theme": "members",
+      "title": "Prayer cards through the office: the Architect's read of PR 629",
+      "plain": "The Architect checked the new prayer card screens and your Cards to check page. It found them safe, and fixed two small things on the same branch.",
+      "model": "Fable 5.2", "effort": "medium",
+      "prompt": "claude/prayer-cards-office-screens-read-fable-prompt.md",
+      "parent": "prayer-cards-office-screens",
+      "branch": "prayer-cards-office-screens", "pr": 629,
+      "needs": ["prayer-cards-office-screens"],
+      "status": "done",
+      "note": "Done 22 Dec. Verdict: safe to merge. PR 629 was then merged.",
+      "detail": "claude/prayer-cards-office-screens-read-fable.md"
+    },
+    {
+      "id": "prayer-cards-golive-decisions", "theme": "members",
+      "title": "Prayer cards: what to settle before switching the circle on",
+      "plain": "The screens are built but switched off. A few things are still open before they can go live. The first one is yours to decide.",
+      "parent": "prayer-cards-sharing",
+      "needs": ["prayer-cards-office-screens"],
+      "status": "needs-me",
+      "needs_me": "Decide the wording for a card that could not be sent: today it says 'your card will be sent later', but nothing sends it again by itself. Should it say something plainer (Claude rewords it), or should Claude build a real resend? Also decide: a Pastor with the 'settings' tick can change the prayer card, but only Administrators send it or add to its history. Is that what you want?",
+      "note": "From the Architect's read of 22 Dec. Claude's own to-do list before go-live: Help answers (docs/help/subscription.md), a What's new line, a setup tool item, a fluent speaker to read the new isiZulu, isiXhosa and Sesotho lines, a 'save your changes first' hint, and a check that each card's church is real before you send it out (the robot does not check registrations). Still to check from before: the office's rules are published again (job office-rules-republish).",
+      "detail": "claude/prayer-cards-office-screens-read-fable.md"
     },
     {
       "id": "office-rules-republish", "theme": "security",
