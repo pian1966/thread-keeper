@@ -2,7 +2,7 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-22T14:52:00+02:00",
+  "updated": "2026-12-22T16:51:00+02:00",
   "updated_by": "Thread Keeper updater",
   "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628, merged 22 Dec) changed only the office's rules, not the churches'. Update 22 Dec (afternoon): PR 631 (Pastors may send the prayer card) added one line to the churches' rules; the rules lab printed 245,210 true bytes, so main is now about 245,210 (4,790 left before the guard of 250,000). The office's rules must still be published again by hand.",
   "themes": {
@@ -938,8 +938,8 @@
       "branch": "storage-keys-by-church",
       "needs": ["gemini-review-2026-12-19"],
       "architect_read": "required",
-      "status": "do-not-merge",
-      "note": "Built 19 Dec. The Architect's read (21 Dec) says it is safe to merge; the branch is now version 0.160.9 (the title still says 0.160.7). Browser D is green now (PR 627 fixed the manual check) and all checks pass. Two things stop it. 1) GitHub says it clashes with main (PRs 624, 627 and now 631 went in after it was built), so main has to be brought into the branch first, as was done for PR 624. 2) The Thread gate stays red until you add the label architect-approved. Add the label after main is brought in and the checks are green, then Merge.",
+      "status": "done",
+      "note": "Merged 22 Dec (version 0.160.15). The Architect's read said it was safe.",
       "detail": "claude/storage-keys-by-church-read-fable.md"
     },
     {
@@ -1743,10 +1743,11 @@
       "plain": "Checking a change has grown from about 5 to about 13 minutes. This spreads the browser tests over eight machines instead of four and stops each session running the whole browser test before GitHub does it again. No test is removed and the app itself is not touched.",
       "model": "Sonnet 5.6", "effort": "medium",
       "prompt": "claude/faster-building-plan-22-dec-2026.md",
+      "pr": 632,
       "branch": "faster-checks",
       "needs": [],
-      "status": "ready",
-      "note": "Advice written 22 Dec; nothing started. This is Prompt 1 in the plan. It changes only the test set-up and CLAUDE.md, not the app or the security rules, so it can run beside other jobs. No Architect read needed.",
+      "status": "ready-to-merge",
+      "note": "Built 22 Dec as PR 632; all checks pass and the Thread gate is green. The whole check now takes about 9 minutes (was about 12), not the 6 to 8 hoped for, because one step, the rule steps, takes 7 minutes by itself. A possible next step, for you to decide: run that step only when the security rules change (about 5 minutes in all). No Architect read needed. Merge when ready.",
       "detail": "claude/faster-building-plan-22-dec-2026.md"
     },
     {
