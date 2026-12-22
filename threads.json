@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-22T12:55:00+02:00",
+  "updated": "2026-12-22T14:52:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628, merged 22 Dec) changed only the office's rules, not the churches' - main's firestore.rules size is unchanged; the office's rules must be published again by hand.",
+  "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628, merged 22 Dec) changed only the office's rules, not the churches'. Update 22 Dec (afternoon): PR 631 (Pastors may send the prayer card) added one line to the churches' rules; the rules lab printed 245,210 true bytes, so main is now about 245,210 (4,790 left before the guard of 250,000). The office's rules must still be published again by hand.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -939,7 +939,7 @@
       "needs": ["gemini-review-2026-12-19"],
       "architect_read": "required",
       "status": "do-not-merge",
-      "note": "Built 19 Dec. The Architect's read (21 Dec) says it is safe to merge; the branch is now version 0.160.9 (the title still says 0.160.7). Browser D is green now (PR 627 fixed the manual check) and all checks pass. Two things stop it. 1) GitHub says it now clashes with main (PRs 624 and 627 went in after it was built), so main has to be brought into the branch first, as was done for PR 624. 2) The Thread gate stays red until you add the label architect-approved. Add the label after main is brought in and the checks are green, then Merge.",
+      "note": "Built 19 Dec. The Architect's read (21 Dec) says it is safe to merge; the branch is now version 0.160.9 (the title still says 0.160.7). Browser D is green now (PR 627 fixed the manual check) and all checks pass. Two things stop it. 1) GitHub says it clashes with main (PRs 624, 627 and now 631 went in after it was built), so main has to be brought into the branch first, as was done for PR 624. 2) The Thread gate stays red until you add the label architect-approved. Add the label after main is brought in and the checks are green, then Merge.",
       "detail": "claude/storage-keys-by-church-read-fable.md"
     },
     {
@@ -1272,13 +1272,27 @@
     {
       "id": "prayer-cards-office-pastors", "theme": "members",
       "title": "Prayer cards: let Pastors send the card too",
-      "plain": "You decided on 22 Dec that Administrators and Pastors with the 'settings' tick can both send the church's prayer card, take it out and put it back. This builds that.",
+      "plain": "Administrators and Pastors with the 'settings' tick can now both send the church's prayer card, take it out and put it back. Still switched off for everyone.",
+      "model": "Opus 5.6", "effort": "medium",
       "parent": "prayer-cards-sharing",
-      "branch": "prayer-cards-office-pastors",
+      "branch": "prayer-cards-office-pastors", "pr": 631,
       "needs": ["prayer-cards-office-screens"],
-      "status": "ready",
-      "note": "Your decision is saved (22 Dec). No prompt is written yet, so nothing has started. The office still accepts only one Google account per church, so both people sign in to the office with the same account (for example a shared church office address). Letting each use their own account would change the office's design and rules.",
-      "detail": "claude/prayer-cards-office-who-sends-decision.md"
+      "status": "done",
+      "note": "Done 22 Dec: merged (PR 631, version 0.160.14) and the churches' rules published by themselves. The office still accepts only one Google account per church, so everyone who sends uses the same one. Before the circle is switched on, tell churches to use a Google account the church owns, not a Pastor's own: the first account to send becomes the church's only office account.",
+      "detail": "claude/prayer-cards-office-pastors-status.md"
+    },
+    {
+      "id": "prayer-cards-office-pastors-read", "theme": "members",
+      "title": "Prayer cards: Pastors may send too - the Architect's read of PR 631",
+      "plain": "The Architect checked the change that lets Pastors send the prayer card. It found it safe, and added one extra test on the same branch.",
+      "model": "Fable 5.2", "effort": "medium",
+      "prompt": "claude/prayer-cards-office-pastors-read-fable-prompt.md",
+      "parent": "prayer-cards-office-pastors",
+      "branch": "prayer-cards-office-pastors", "pr": 631,
+      "needs": ["prayer-cards-office-pastors"],
+      "status": "done",
+      "note": "Done 22 Dec. Verdict: safe to merge. PR 631 was then merged.",
+      "detail": "claude/prayer-cards-office-pastors-read-fable.md"
     },
     {
       "id": "prayer-cards-golive-decisions", "theme": "members",
@@ -1286,8 +1300,8 @@
       "plain": "The screens are built but switched off. You have answered the questions that were open. What is left is Claude's to do before the circle can go live.",
       "parent": "prayer-cards-sharing",
       "needs": ["prayer-cards-office-screens", "prayer-cards-office-tidy", "prayer-cards-office-pastors"],
-      "status": "waiting",
-      "note": "Answered 22 Dec: the 'sent later' wording was fixed (PR 630, merged), and Pastors with the 'settings' tick will be able to send too (job prayer-cards-office-pastors, not built yet). From the Architect's read of 22 Dec. Claude's own to-do list before go-live: Help answers (docs/help/subscription.md), a What's new line, a setup tool item, a fluent speaker to read the new isiZulu, isiXhosa and Sesotho lines, a 'save your changes first' hint, and a check that each card's church is real before you send it out (the robot does not check registrations). Still to check from before: the office's rules are published again (job office-rules-republish).",
+      "status": "ready",
+      "note": "Answered 22 Dec: the 'sent later' wording was fixed (PR 630, merged), and Pastors with the 'settings' tick can now send too (PR 631, merged). From the Architect's read of 22 Dec. Claude's own to-do list before go-live: Help answers (docs/help/subscription.md), a What's new line, a setup tool item, a fluent speaker to read the new isiZulu, isiXhosa and Sesotho lines, a 'save your changes first' hint, and a check that each card's church is real before you send it out (the robot does not check registrations). Still to check from before: the office's rules are published again (job office-rules-republish). Also, before switching on, tell churches to send with a Google account the church owns, not a Pastor's own.",
       "detail": "claude/prayer-cards-office-screens-read-fable.md"
     },
     {
@@ -1722,6 +1736,39 @@
       "needs_me": "Settle the Firebase reads allowance (Work Board row 1, claude/WORK-BOARD.md). Nothing in the rostering build needs the paid plan.",
       "note": "Carried over from the Architect's design of 21 Dec.",
       "detail": "claude/rostering-simplify-design-fable.md"
+    },
+    {
+      "id": "faster-checks", "theme": "polish",
+      "title": "Faster checks: GitHub's tests down from about 13 minutes to 6 to 8",
+      "plain": "Checking a change has grown from about 5 to about 13 minutes. This spreads the browser tests over eight machines instead of four and stops each session running the whole browser test before GitHub does it again. No test is removed and the app itself is not touched.",
+      "model": "Sonnet 5.6", "effort": "medium",
+      "prompt": "claude/faster-building-plan-22-dec-2026.md",
+      "branch": "faster-checks",
+      "needs": [],
+      "status": "ready",
+      "note": "Advice written 22 Dec; nothing started. This is Prompt 1 in the plan. It changes only the test set-up and CLAUDE.md, not the app or the security rules, so it can run beside other jobs. No Architect read needed.",
+      "detail": "claude/faster-building-plan-22-dec-2026.md"
+    },
+    {
+      "id": "no-version-clashes-design", "theme": "polish",
+      "title": "Stop pull requests clashing over version numbers (design only)",
+      "plain": "Most merges change the version, the file fingerprints and the changelog, so every other open pull request then clashes and has to be tested again. The Architect designs a way to stop that. Design only; nothing in the app changes.",
+      "model": "Fable 5.2", "effort": "high",
+      "prompt": "claude/faster-building-plan-22-dec-2026.md",
+      "needs": [],
+      "status": "ready",
+      "note": "Advice written 22 Dec; nothing started. This is Prompt 2 in the plan. It will list the clicks you would have to make, and ask you some yes-or-no questions. It will save its answer as claude/no-version-clashes-design.md.",
+      "detail": "claude/faster-building-plan-22-dec-2026.md"
+    },
+    {
+      "id": "store-split", "theme": "polish",
+      "title": "Split js/store.js into areas (and shorten CLAUDE.md)",
+      "plain": "The shared data file has grown from 127 KB to 482 KB. This splits it by area, one area at a time, with no change to what people see.",
+      "needs": ["no-version-clashes-design"],
+      "architect_read": "required",
+      "status": "waiting",
+      "note": "Step 3 of the plan of 22 Dec: do it gradually, after the version-clash design, one area just before that area next needs work. Opus builds, the Architect reads. No prompt is written yet.",
+      "detail": "claude/faster-building-plan-22-dec-2026.md"
     }
   ]
 }
