@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-21T20:58:00+02:00",
+  "updated": "2026-12-22T06:53:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. main is now 241,628 true bytes (after PR 608, 18 Dec; stop sign 247,000; Firebase's limit 256,000). Leave Manager check (PR 624, queue 10): the rules lab printed 244,131 true bytes for it (21 Dec). The Architect's read (21 Dec) asks for fixes that change its rules again (the robot's list rule goes, a small leaveCheck/open record comes), so that size will move and the second read follows. Rostering (per-service frequency, designed in PR 625 and re-planned on 21 Dec) now comes as two rule changes: B1b about +3,127 bytes and B1c about +687. That is about 245,600 from today's estimate of 241,790, so about 1,390 under the stop sign, and little room is left afterwards. Leave Manager's 244,131 plus B1b's 3,127 would be about 247,260, past the stop sign, so whichever goes in second must be checked on the rules lab first. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office change only the office's rules, not the churches'.",
+  "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628) change only the office's rules, not the churches'.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -939,7 +939,7 @@
       "needs": ["gemini-review-2026-12-19"],
       "architect_read": "required",
       "status": "do-not-merge",
-      "note": "Built 19 Dec. The Architect's read (21 Dec) says it is safe to merge; the branch is now version 0.160.9 (the title still says 0.160.7). It cannot be merged yet for two reasons. 1) Browser D is red on one manual picture check ('me-volunteer: the screen does not show Coming up'). That same check also fails on main and on PR 624, so it is not caused by this change. 2) The Thread gate stays red until you add the label architect-approved. Add the label once Browser D is green, then Merge.",
+      "note": "Built 19 Dec. The Architect's read (21 Dec) says it is safe to merge; the branch is now version 0.160.9 (the title still says 0.160.7). Browser D is green now (PR 627 fixed the manual check) and all checks pass. Two things stop it. 1) GitHub says it now clashes with main (PRs 624 and 627 went in after it was built), so main has to be brought into the branch first, as was done for PR 624. 2) The Thread gate stays red until you add the label architect-approved. Add the label after main is brought in and the checks are green, then Merge.",
       "detail": "claude/storage-keys-by-church-read-fable.md"
     },
     {
@@ -1139,13 +1139,12 @@
       "detail": "claude/manual-volunteers-status.md"
     },
     {
-      "id": "prayer-cards-sharing",
-      "theme": "members",
+      "id": "prayer-cards-sharing", "theme": "members",
       "title": "Prayer cards: share them between churches through the office",
       "plain": "Each church has one prayer card, shown to other churches on Home. Today that only works in the demo. This job makes the sharing work between real churches, through the office. History and thanksgiving come after it.",
       "needs": ["prayer-cards-office-data"],
       "status": "waiting",
-      "note": "Your decisions are saved (21 Dec) and the design is written and now in the repository (PR 626). Next: you confirm the design's decisions and answer two questions, then the build steps listed in the design.",
+      "note": "Your decisions are saved (21 Dec) and the design is in the repository (PR 626). Step 1, the behind-the-scenes part, is built (PR 628) and is waiting for the Architect's fixes. Screens, words, history and thanksgiving come after it.",
       "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
     },
     {
@@ -1177,20 +1176,58 @@
       "detail": "claude/prayer-cards-office-design-status.md"
     },
     {
-      "id": "prayer-cards-office-data",
-      "theme": "members",
+      "id": "prayer-cards-office-data", "theme": "members",
       "title": "Prayer cards through the office: rules, robot and data (step 1, no screens)",
       "plain": "Builds the behind-the-scenes part: the office's rules, the robot that picks each church's weekly card, and how the app fetches it. No screens yet.",
-      "model": "Opus 5.5",
-      "effort": "high",
+      "model": "Opus 5.5", "effort": "high",
       "prompt": "claude/prayer-cards-office-design.md (section 16)",
       "parent": "prayer-cards-sharing",
       "branch": "prayer-cards-office-data",
       "needs": ["prayer-cards-design-push", "prayer-cards-owner-questions"],
       "architect_read": "required",
+      "status": "do-not-merge",
+      "note": "Built 22 Dec (PR 628, version 0.160.10). Nothing is live: the switch is off and no screens exist. The Architect's read (22 Dec) says it needs changes, so do not merge and do not add architect-approved yet. One real fault: a stranger with a Google account could take over a church's place in the office and read a hidden church's card. Six fixes go to Opus (prayer-cards-office-fixes), then a short second read. The Architect already fixed three things on the branch (the order cards are shown in, an interrupted robot run, and a log leak). All checks are green except the Thread gate. After merging you must re-publish the office's rules by hand (docs/OFFICE-SETUP.md step 6).",
+      "detail": "claude/prayer-cards-office-read-fable.md",
+      "pr": 628
+    },
+    {
+      "id": "prayer-cards-office-read", "theme": "members",
+      "title": "Prayer cards through the office: the Architect's read of PR 628",
+      "plain": "The Architect checked the behind-the-scenes prayer card work. Nothing is live, so nothing was at risk. It found one real fault and several smaller ones.",
+      "model": "Fable 5.2", "effort": "high",
+      "parent": "prayer-cards-sharing",
+      "branch": "prayer-cards-office-data",
+      "pr": 628,
+      "needs": ["prayer-cards-office-data"],
+      "status": "done",
+      "note": "Done 22 Dec. Verdict: needs changes, do not merge yet. The Architect fixed three things on the branch and wrote the prompt for Opus for the other six.",
+      "detail": "claude/prayer-cards-office-read-fable.md"
+    },
+    {
+      "id": "prayer-cards-office-fixes", "theme": "members",
+      "title": "Prayer cards through the office: the six fixes from the Architect's read",
+      "plain": "Six fixes before PR 628 can be merged. The main one stops a stranger from taking over a church's place in the office. The others make 'taking away never waits' and signing out really true.",
+      "model": "Opus 5.6 (or 5.5)", "effort": "high",
+      "prompt": "claude/prayer-cards-office-fixes-opus-prompt.md",
+      "parent": "prayer-cards-office-data",
+      "branch": "prayer-cards-office-data",
+      "pr": 628,
+      "needs": ["prayer-cards-office-read"],
+      "architect_read": "required",
+      "status": "ready",
+      "note": "The prompt is written (22 Dec). It works on PR 628's own branch (no new pull request), does not merge, and writes a status document and the prompt for a short second read."
+    },
+    {
+      "id": "prayer-cards-office-read-2", "theme": "members",
+      "title": "Prayer cards through the office: the Architect's short second read",
+      "plain": "A short second check by the Architect of only what the six fixes changed (the office's rules and the sign-in). After a good second read you decide about the label.",
+      "model": "Fable 5.2", "effort": "high",
+      "parent": "prayer-cards-office-data",
+      "branch": "prayer-cards-office-data",
+      "pr": 628,
+      "needs": ["prayer-cards-office-fixes"],
       "status": "waiting",
-      "note": "The ready prompt is section 16 of the design. It starts after the design is in the repository and you have answered the decisions. It opens a pull request and does not merge; the Architect reads it first. After merging you must re-publish the office's rules by hand (docs/OFFICE-SETUP.md step 6). Later steps in the design: the Architect's read, the screens, the words, then history, the six-monthly reminder and thanksgiving.",
-      "detail": "claude/prayer-cards-office-design-status.md"
+      "note": "The fixes session writes its ready-to-paste prompt in claude/prayer-cards-office-read-2-fable-prompt.md. The answer would go in claude/prayer-cards-office-read-2-fable.md."
     },
     {
       "id": "prayer-cards-history-thanks",
@@ -1217,19 +1254,17 @@
       "detail": "claude/prayer-cards-office-design-status.md"
     },
     {
-      "id": "leave-discrepancy-checker",
-      "theme": "care",
+      "id": "leave-discrepancy-checker", "theme": "care",
       "title": "Leave check: tell the Rector and Administrators when Leave Manager and Church & Trellis disagree",
       "plain": "A robot checks each day for leave booked in Leave Manager (the old Google Sheet) but not in Church & Trellis, or the other way round. It tells the Rector and the Administrators. It only reads; it changes nothing. It is built, but it waits for the Architect's read.",
-      "model": "Opus 5.5",
-      "effort": "high",
+      "model": "Opus 5.5", "effort": "high",
       "branch": "leave-discrepancy-check",
       "pr": 624,
       "needs": [],
       "architect_read": "required",
       "rules_queue": 10,
-      "status": "do-not-merge",
-      "note": "Built 21 Dec (PR 624, version 0.160.9). The Architect has read it (21 Dec): fix first. The Thread gate is red on purpose, waiting for the fixes, a short second read, and then your label architect-approved. The rules lab accepted the first version (true size 244,131 bytes); the fixes change the rules again, so the size will move. Browser D and test are red; the status doc says one manual check ('me-volunteer: the screen does not show Coming up') also fails on main and is not part of this work. Do not merge.",
+      "status": "done",
+      "note": "Merged 22 Dec (PR 624, version 0.160.9). The Architect's second read said it was ready to merge, and the checks were green (rules lab: true size 245,019 bytes). What is left is yours: leave-check-setup (Google and GitHub), and please check the new rules were published. A small follow-up, leave-check-waiting-notice, makes the robot say when it is waiting.",
       "detail": "claude/leave-discrepancy-status.md"
     },
     {
@@ -1247,45 +1282,67 @@
       "detail": "claude/leave-discrepancy-check-read-fable.md"
     },
     {
-      "id": "leave-discrepancy-check-fixes",
-      "theme": "care",
+      "id": "leave-discrepancy-check-fixes", "theme": "care",
       "title": "Leave check: the fixes from the Architect's read (PR 624)",
       "plain": "Six fixes before the Leave Manager check can be merged. The biggest: the robot must not be able to read leave requests at all, only a small list of ids, dates and status.",
-      "model": "Opus 5.5",
-      "effort": "high",
+      "model": "Opus 5.5", "effort": "high",
       "parent": "leave-discrepancy-checker",
       "branch": "leave-discrepancy-check",
       "pr": 624,
       "needs": [],
       "architect_read": "required",
       "rules_queue": 10,
-      "status": "ready",
-      "note": "The full ready-to-paste prompt is at the end of claude/leave-discrepancy-check-read-fable.md ('Prompt for the fix'). It works on the same branch and pull request (no new PR), does not merge, and writes claude/leave-discrepancy-check-fixes-status.md and the prompt for the second read.",
+      "status": "done",
+      "note": "Done 21 Dec. All six fixes went into PR 624 (the robot can no longer read leave requests at all; it asks Google for nine columns only). Rules lab: 245,019 bytes. The Architect's second read passed it.",
       "detail": "claude/leave-discrepancy-check-read-fable.md"
     },
     {
-      "id": "leave-discrepancy-read-2",
-      "theme": "care",
+      "id": "leave-discrepancy-read-2", "theme": "care",
       "title": "Architect's second read of the Leave Manager check (changed parts only)",
       "plain": "A short second check by the Architect, on only the parts the fixes changed (the security rules and the robot's access).",
-      "model": "Fable 5.2",
-      "effort": "high",
+      "model": "Fable 5.2", "effort": "high",
       "parent": "leave-discrepancy-checker",
       "pr": 624,
       "needs": ["leave-discrepancy-check-fixes"],
-      "status": "waiting",
-      "note": "The fix session writes its ready-to-paste prompt in claude/leave-discrepancy-check-read-2-fable-prompt.md. The answer would go in claude/leave-discrepancy-check-read-2-fable.md. After a good second read you add the label architect-approved."
+      "status": "done",
+      "note": "Done 21 Dec. Verdict: ready to merge. One small follow-up asked for (the robot should email when it is waiting), see leave-check-waiting-notice. PR 624 merged 22 Dec.",
+      "detail": "claude/leave-discrepancy-check-read-2-fable.md"
     },
     {
-      "id": "leave-check-setup",
-      "theme": "care",
+      "id": "leave-discrepancy-check-bring-main-in", "theme": "care",
+      "title": "Leave check: bring the latest main into PR 624",
+      "plain": "A small tidy-up. Other work had been merged since the Leave check was built, so GitHub could not merge it. This brought the new work in and changed nothing else.",
+      "model": "Sonnet 5.5", "effort": "medium",
+      "parent": "leave-discrepancy-checker",
+      "branch": "leave-discrepancy-check",
+      "pr": 624,
+      "needs": ["leave-discrepancy-read-2"],
+      "status": "done",
+      "note": "Done 21 Dec. One small clash in the changelog, kept both sides. The security rules were unchanged and every check turned green. PR 624 was merged on 22 Dec.",
+      "detail": "claude/leave-discrepancy-check-bring-main-in-status.md"
+    },
+    {
+      "id": "leave-check-waiting-notice", "theme": "care",
+      "title": "Leave check: say so when the robot is waiting",
+      "plain": "If nobody opens the app for more than 3 days, the Leave check stops comparing and tells no one. This makes the robot email the Administrators and the Rector (days only, no names), and adds two small safeguards. It changes no security rules.",
+      "model": "Opus 5.5", "effort": "high",
+      "prompt": "claude/leave-discrepancy-check-read-2-fable.md (Prompt 2)",
+      "parent": "leave-discrepancy-checker",
+      "branch": "leave-check-waiting-notice",
+      "needs": ["leave-discrepancy-checker"],
+      "architect_read": "not needed",
+      "status": "ready",
+      "note": "PR 624 is merged, so it can start. The prompt asks for a new branch and a new pull request, and it does not merge. Do it before you rely on the check."
+    },
+    {
+      "id": "leave-check-setup", "theme": "care",
       "title": "Leave check: set up Google and GitHub so the robot can run",
       "plain": "The robot needs a few things from you before it can work. It needs permission to read the Leave Manager sheet, and two secret codes saved on GitHub. Nothing is changed in the sheet.",
       "parent": "leave-discrepancy-checker",
       "needs": ["leave-discrepancy-checker"],
       "status": "needs-me",
-      "needs_me": "Steps 1 to 3 can be done now. 1) Make a new Google service account for this check alone (not the slides robot's), in a Google Cloud project, and switch on the Google Sheets API there. 2) Share the Leave Manager sheet with that service account as a Viewer only, and with nobody else (its address is client_email in the .json key). 3) Add two secrets on church-hub: LEAVE_SHEET_ROBOT_KEY (the whole .json key) and LEAVE_SHEET_ID (the part of the sheet's link between /d/ and /edit). After PR 624 is fixed and merged and the rules are published: an Administrator opens Church & Trellis once (this saves the list the robot reads); check the Administrators and the Rector have an email in People; then run Actions > Leave Manager check > Run workflow. Staff emails in the sheet's Staff tab must match People.",
-      "note": "The robot cannot run until these are done. The Architect's read asked that the Google key belong to this check alone; docs/LEAVE-CHECK.md in PR 624 will say so after the fixes.",
+      "needs_me": "PR 624 is merged, so you can do all of this now. 1) Make a new Google service account for this check alone (not the slides robot's), in a Google Cloud project, and switch on the Google Sheets API there. 2) Share the Leave Manager sheet with that service account as a Viewer only, and with nobody else (its address is client_email in the .json key). 3) Add two secrets on church-hub: LEAVE_SHEET_ROBOT_KEY (the whole .json key) and LEAVE_SHEET_ID (the part of the sheet's link between /d/ and /edit). 4) Check the new security rules were published. 5) An Administrator opens Church & Trellis once (this saves the list the robot reads). 6) Check the Administrators and the Rector have an email in People. 7) Run Actions > Leave Manager check > Run workflow. Staff emails in the sheet's Staff tab must match People.",
+      "note": "The robot cannot run until these are done. PR 624 merged 22 Dec (04:50). docs/LEAVE-CHECK.md has the clicks.",
       "detail": "claude/leave-discrepancy-status.md"
     },
     {
@@ -1547,15 +1604,29 @@
       "detail": "claude/rostering-simplify-design-fable.md"
     },
     {
-      "id": "manual-shot-coming-up-failing",
-      "theme": "polish",
+      "id": "manual-shot-coming-up-failing", "theme": "polish",
       "title": "Test fix: Browser D fails on one manual picture check",
       "plain": "One automatic check fails on every code change right now, so nothing that changes code can be merged. It is a test, not the app.",
       "parent": "storage-keys-by-church",
       "needs": [],
-      "status": "check",
-      "check": "Browser D fails on main's code at 'me-volunteer: the screen does not show Coming up' (the manual picture robot). It blocks PR 621 and PR 624 and any other code change. Should a small test-fix job be written, like the earlier 'Remind them' time fix (PR 610)? It may depend on today's date.",
-      "note": "Seen on PR 621 (21 Dec, 18:48 UTC) and noted on PR 624. The last time tests ran on main (20 Dec) they passed."
+      "status": "done",
+      "note": "Fixed by PR 627 (merged 21 Dec, 21:31): the manual picture robot now works on one fixed day, so Browser D passes on any weekday. It is green on PRs 621, 624 and 628.",
+      "pr": 627,
+      "branch": "manual-robot-fixed-day"
+    },
+    {
+      "id": "manual-robot-fixed-day", "theme": "polish",
+      "title": "Manual robot: work on one fixed day",
+      "plain": "The picture robot for the manual now always works as if it is a Sunday, so its check stops failing on other days. No change to the app.",
+      "model": "Sonnet 5.5", "effort": "medium",
+      "parent": "manual-shot-coming-up-failing",
+      "branch": "manual-robot-fixed-day",
+      "pr": 627,
+      "needs": [],
+      "architect_read": "not needed",
+      "status": "done",
+      "note": "Merged 21 Dec (PR 627). Browser D now passes.",
+      "detail": "claude/manual-robot-fixed-day-status.md"
     },
     {
       "id": "pastors-roster-tick",
