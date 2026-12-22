@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-22T06:53:00+02:00",
+  "updated": "2026-12-22T08:50:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628) change only the office's rules, not the churches'.",
+  "rules_queue_note": "firestore.rules: merge one at a time. The Leave Manager check (PR 624) is merged (22 Dec): the rules lab printed 245,019 true bytes for it, so main is now about 245,019 (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000) - please check the rules were published. Rostering (per-service frequency, designed in PR 625) comes as two rule changes: B1b about +3,127 bytes and B1c about +687. B1b alone would take main to about 248,150, past the stop sign, so it must be checked on the rules lab first and may need a slimming step before it. Teams T3c (adds about 300) has not started and must start from the latest main. Prayer cards through the office (PR 628, merged 22 Dec) changed only the office's rules, not the churches' - main's firestore.rules size is unchanged; the office's rules must be published again by hand.",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -1144,7 +1144,7 @@
       "plain": "Each church has one prayer card, shown to other churches on Home. Today that only works in the demo. This job makes the sharing work between real churches, through the office. History and thanksgiving come after it.",
       "needs": ["prayer-cards-office-data"],
       "status": "waiting",
-      "note": "Your decisions are saved (21 Dec) and the design is in the repository (PR 626). Step 1, the behind-the-scenes part, is built (PR 628) and is waiting for the Architect's fixes. Screens, words, history and thanksgiving come after it.",
+      "note": "Your decisions are saved (21 Dec) and the design is in the repository (PR 626). Step 1, the behind-the-scenes part, is built, checked twice by the Architect and merged (PR 628, 22 Dec). Nothing is live: the switch is off. Next come the screens, then history and thanksgiving.",
       "detail": "claude/prayer-card-history-and-thanksgiving-21-dec-2026.md"
     },
     {
@@ -1185,9 +1185,9 @@
       "branch": "prayer-cards-office-data",
       "needs": ["prayer-cards-design-push", "prayer-cards-owner-questions"],
       "architect_read": "required",
-      "status": "do-not-merge",
-      "note": "Built 22 Dec (PR 628, version 0.160.10). Nothing is live: the switch is off and no screens exist. The Architect's read (22 Dec) says it needs changes, so do not merge and do not add architect-approved yet. One real fault: a stranger with a Google account could take over a church's place in the office and read a hidden church's card. Six fixes go to Opus (prayer-cards-office-fixes), then a short second read. The Architect already fixed three things on the branch (the order cards are shown in, an interrupted robot run, and a log leak). All checks are green except the Thread gate. After merging you must re-publish the office's rules by hand (docs/OFFICE-SETUP.md step 6).",
-      "detail": "claude/prayer-cards-office-read-fable.md",
+      "status": "done",
+      "note": "Merged 22 Dec (PR 628, about 05:54 UTC). The Architect read it twice and the second read said safe to merge. Nothing is live: the switch is off and there are no screens yet. Only the office's own security rules changed, not the churches'. You must now publish the office's rules again by hand (docs/OFFICE-SETUP.md step 6).",
+      "detail": "claude/prayer-cards-office-read-2-fable.md",
       "pr": 628
     },
     {
@@ -1214,8 +1214,9 @@
       "pr": 628,
       "needs": ["prayer-cards-office-read"],
       "architect_read": "required",
-      "status": "ready",
-      "note": "The prompt is written (22 Dec). It works on PR 628's own branch (no new pull request), does not merge, and writes a status document and the prompt for a short second read."
+      "status": "done",
+      "note": "Done 22 Dec. All six fixes are in PR 628 and have tests. GitHub's checks were green.",
+      "detail": "claude/prayer-cards-office-fixes-status.md"
     },
     {
       "id": "prayer-cards-office-read-2", "theme": "members",
@@ -1226,8 +1227,31 @@
       "branch": "prayer-cards-office-data",
       "pr": 628,
       "needs": ["prayer-cards-office-fixes"],
-      "status": "waiting",
-      "note": "The fixes session writes its ready-to-paste prompt in claude/prayer-cards-office-read-2-fable-prompt.md. The answer would go in claude/prayer-cards-office-read-2-fable.md."
+      "status": "done",
+      "note": "Done 22 Dec. Verdict: safe to merge. All six fixes are right, and the serious fault (a stranger taking over a church's place) is closed and proved on GitHub's test computer. PR 628 was then merged.",
+      "detail": "claude/prayer-cards-office-read-2-fable.md"
+    },
+    {
+      "id": "prayer-cards-office-screens", "theme": "members",
+      "title": "Prayer cards through the office: the screens",
+      "plain": "Builds the screens for sharing prayer cards between churches through the office. The behind-the-scenes part is finished and merged. Nothing is live until you say so.",
+      "model": "Sonnet 5.5", "effort": "medium",
+      "prompt": "docs/architecture/handover/prayer-cards-office-screens-sonnet.md (in the repository)",
+      "parent": "prayer-cards-sharing",
+      "needs": ["prayer-cards-office-data"],
+      "status": "ready",
+      "note": "The Architect named this as the next step (22 Dec). The instructions are in the repository and now include the words for a failed take-out and for 'not sent'. Not started yet.",
+      "detail": "claude/prayer-cards-office-read-2-fable.md"
+    },
+    {
+      "id": "office-rules-republish", "theme": "security",
+      "title": "Office rules: publish them again by hand (after PR 628)",
+      "plain": "PR 628 changed the office's own security rules. You publish them again by hand so the new rules are live.",
+      "parent": "prayer-cards-sharing",
+      "needs": ["prayer-cards-office-data"],
+      "status": "needs-me",
+      "needs_me": "Publish the office's rules again: follow docs/OFFICE-SETUP.md step 6. This is only the office's rules, not the churches'. Until the prayer circle is switched on nothing else depends on it, but do it before the first card is sent.",
+      "detail": "claude/prayer-cards-office-read-2-fable.md"
     },
     {
       "id": "prayer-cards-history-thanks",
