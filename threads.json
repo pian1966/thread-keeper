@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-23T09:00:00+02:00",
+  "updated": "2026-12-23T10:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (09:00): Step B1c (PR 639) is merged and published; the true size on main is 242,279 bytes (4,721 under the 247,000 stop sign; the lab's guard 250,000; Firebase's limit 256,000). Open now: PR 643, the shared-sign-in step (S1), waiting for the Architect's read; the Rules lab printed 241,687 true bytes for it, so it frees 592 bytes and 5,313 would be left. Next in line after 643: Serving together privacy (serving-together-privacy-data, about +1,330, allow 1,500, by the estimate); then Teams T3c, which adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
+  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (10:55): the shared-sign-in step (PR 643) is merged and published; the true size on main is 242,000 bytes (5,000 under the 247,000 stop sign; the lab's guard 250,000; Firebase's limit 256,000). No rules pull request is open now (PR 645, the version change, still lists firestore.rules because it holds 643's changes). Next in line: the Library checks note in fewer steps (library-checks-note-steps, about +190 bytes, not urgent), Serving together privacy (serving-together-privacy-data, about +1,330, allow 1,500, by the estimate), then Teams T3c, which adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -1415,8 +1415,9 @@
       "branch": "leave-check-waiting-notice",
       "needs": ["leave-discrepancy-checker"],
       "architect_read": "not needed",
-      "status": "ready",
-      "note": "PR 624 is merged, so it can start. The prompt asks for a new branch and a new pull request, and it does not merge. Do it before you rely on the check."
+      "status": "done",
+      "note": "Done 23 Dec: PR 644 is merged (version 0.162.3). It changes no security rules. The Leave check now emails the Administrators and the Rector when it has waited more than 3 days (days only, no names). The isiZulu, isiXhosa and Sesotho lines still need a fluent speaker.",
+      "pr": 644
     },
     {
       "id": "leave-check-setup", "theme": "care",
@@ -1887,9 +1888,10 @@
       "branch": "publish-at-release",
       "needs": ["no-version-clashes-design"],
       "architect_read": "required",
-      "status": "ready",
-      "note": "Your seven answers are in (yes to all). Ready to paste (Prompt 1); the run sheet puts it last in Round 1, after PR 643 and the leave waiting notice, when nothing else is open. It opens the pull request and does not merge. Before the merge you must change one GitHub Pages setting (the design lists the clicks).",
-      "detail": "claude/no-version-clashes-design.md"
+      "status": "do-not-merge",
+      "note": "PR 645 (version 0.163.0) is open and red on purpose: it needs the Architect's read (publish-at-release-read) first. PR 643, which it depends on, is now merged. Your clicks, in order: after the read says safe, add the label architect-approved; change GitHub Settings, Pages, Source to GitHub Actions; merge; wait for 'Publish the app' to go green; check About shows 0.163.0. The PR still lists firestore.rules among its files, because it was started before 643 merged, so main must be brought into it before the merge.",
+      "detail": "claude/no-version-clashes-design.md",
+      "pr": 645
     },
     {
       "id": "publish-at-release-read",
@@ -1902,9 +1904,10 @@
       "parent": "publish-at-release",
       "branch": "publish-at-release",
       "needs": ["publish-at-release"],
-      "status": "waiting",
-      "note": "Starts when step 2a's pull request is open. Prompt: Prompt 2.",
-      "detail": "claude/no-version-clashes-design.md"
+      "status": "ready",
+      "note": "PR 645 is open, so the Architect's read can start. Prompt: Prompt 2.",
+      "detail": "claude/no-version-clashes-design.md",
+      "pr": 645
     },
     {
       "id": "new-lines",
@@ -1982,7 +1985,7 @@
       "id": "shared-sign-in-steps",
       "theme": "security",
       "title": "Shared sign-ins, step S1: write 'is this one of us?' more simply",
-      "plain": "Rewrites two shared checks in the security rules so a librarian on a shared sign-in can hide a review. Nobody's rights change. The Architect reads it before it is merged.",
+      "plain": "Rewrites two shared checks in the security rules so a librarian on a shared sign-in can hide a review. Nobody's rights change. It is finished and live.",
       "model": "Opus 5.6",
       "effort": "high",
       "parent": "library-hide-steps",
@@ -1990,8 +1993,8 @@
       "needs": ["roster-opens-itself"],
       "clashes_with": ["roster-opens-itself", "teams-rules-tidy", "serving-together-privacy-data"],
       "architect_read": "required",
-      "status": "do-not-merge",
-      "note": "PR 643 (version 0.162.2) is open and red on purpose: it needs the Architect's read (step S2) before it is merged. The Rules lab passed: true size 241,687 bytes, 134 fewer than main, so 5,313 are left under 247,000. Eight requests that the database refused at its step limit are now allowed; nobody's rights change. Some browser checks were still running at 08:50 (Browser C failed once on a timing check). Next: the Architect's read. Prompt: Step S1 in claude/library-hide-steps-design-fable.md.",
+      "status": "done",
+      "note": "Done 23 Dec: PR 643 is merged (version 0.162.4) and the rules are published. True size 242,000 bytes, 279 fewer than before, so 5,000 are left under 247,000. The Architect's second read said safe. One small thing is left: the Library checks note still takes 910 of 1,000 steps. That follow-up is the job library-checks-note-steps.",
       "detail": "claude/library-hide-steps-design-fable.md",
       "pr": 643
     },
@@ -2005,9 +2008,42 @@
       "parent": "shared-sign-in-steps",
       "branch": "shared-sign-in-steps",
       "needs": ["shared-sign-in-steps"],
+      "status": "done",
+      "note": "Done 23 Dec. The first read asked for one small fix; the second read said safe. You added the label and PR 643 is merged.",
+      "detail": "claude/library-hide-steps-design-fable.md",
+      "pr": 643
+    },
+    {
+      "id": "library-checks-note-steps",
+      "theme": "security",
+      "title": "Library S3: the Library checks note in fewer steps",
+      "plain": "The librarians' note is saved with 910 of 1,000 allowed steps. This makes the rule cheaper. Nobody's rights change. The Architect reads it before it is merged.",
+      "model": "Opus 5.6",
+      "effort": "high",
+      "prompt": "claude/library-checks-note-steps-opus-prompt.md",
+      "parent": "shared-sign-in-steps",
+      "branch": "library-checks-note-steps",
+      "needs": ["shared-sign-in-steps"],
+      "clashes_with": ["serving-together-privacy-data", "teams-rules-tidy"],
+      "architect_read": "required",
       "status": "ready",
-      "note": "PR 643 is open, so the Architect's read can start. If safe, you add the label architect-approved and merge; the merge publishes the rules. Prompt: Step S2.",
-      "detail": "claude/library-hide-steps-design-fable.md"
+      "note": "Not urgent. PR 643 is merged, so it can start. It changes firestore.rules, so no other open pull request may change them at the same time (its prompt stops if one does). The run sheet suggests Round 3, beside a screens step; you decide when. It opens the pull request and does not merge. Expected: about 190 bytes more rules, so about 4,800 left under 247,000.",
+      "detail": "claude/library-checks-note-steps-opus-prompt.md"
+    },
+    {
+      "id": "library-checks-note-steps-read",
+      "theme": "security",
+      "title": "Library S3b: Architect's read of the Library checks note change",
+      "plain": "The Architect checks that the cheaper rule gives exactly the same answers, then says whether it is safe to merge.",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "prompt": "claude/library-checks-note-steps-read-fable-prompt.md",
+      "parent": "library-checks-note-steps",
+      "branch": "library-checks-note-steps",
+      "needs": ["library-checks-note-steps"],
+      "status": "waiting",
+      "note": "Starts when step S3's pull request is open and every check has finished.",
+      "detail": "claude/library-checks-note-steps-read-fable-prompt.md"
     },
     {
       "id": "serving-together-privacy-design",
@@ -2066,7 +2102,7 @@
       "clashes_with": ["shared-sign-in-steps", "teams-rules-tidy", "prayer-cards-history-data"],
       "architect_read": "required",
       "status": "ready",
-      "note": "Needs PR 639 merged (done) and its rules published (done). The run sheet puts it in Round 2: it must not run while PR 643 (another rules change) is open. Adds about 1,330 bytes of rules (allow 1,500). Opens the pull request but does not merge. Prompt: Step S2 in claude/serving-together-privacy-build-prompts.md.",
+      "note": "Needs PR 639 merged (done) and its rules published (done). PR 643, the other rules change, is now merged and published, so no rules pull request is open. The run sheet puts it in Round 2, after version-clash step 2a. It must not run at the same time as another rules change (for example library-checks-note-steps). Adds about 1,330 bytes of rules (allow 1,500).",
       "detail": "claude/serving-together-privacy-build-prompts.md"
     },
     {
