@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-23T16:55:00+02:00",
+  "updated": "2026-12-23T18:53:53+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (16:55): no rules pull request is open. PR 649 (Serving together step S2) is merged and its rules are published, true size 243,442 bytes (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000), so about 3,558 bytes are left. Next in line (run sheets): the Library checks note in fewer steps (about +190 bytes, Round 3), Pastoral care 6b only if it changes the rules, rules room 4 (frees about 2,000 to 2,750), phone notifications 1 (up to 2,900), swapping Sundays (about 600 to 700), and last Yes/No without signing in (1,000, only if built). Teams T3c (teams-rules-tidy, about +300) is not on either run sheet yet. The office's own rules still need to be published again by hand (office-rules-republish).",
+  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (18:50): one rules pull request is open: PR 655 (the reminder robot reads less), one line that lets the robot read its own record; true size 243,511 bytes (stop sign 247,000; the lab's guard 250,000; Firebase's limit 256,000), so about 3,489 bytes would be left. It needs the Architect's read and Andy's label, and nothing else may change the rules until it is merged. The rules of PR 649 are published (243,442). Next in line (run sheets): the Library checks note in fewer steps (about +190 bytes, Round 3), Pastoral care 6b only if it changes the rules, rules room 4 (frees about 2,000 to 2,750), phone notifications 1 (up to 2,900), swapping Sundays (about 600 to 700), and last Yes/No without signing in (1,000, only if built). Teams T3c (teams-rules-tidy, about +300) is not on either run sheet yet. The office's own rules still need to be published again by hand (office-rules-republish).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -636,8 +636,8 @@
       "branch": "visits-screens-data-leftovers",
       "needs": [],
       "clashes_with": ["visits-robot-opus"],
-      "status": "ready",
-      "note": "The prompt has no card; it says run it one at a time with the care reminders job. That job (PR 594) is now merged, so this can start. No branch or PR yet."
+      "status": "running",
+      "note": "The branch visits-screens-data-leftovers has new commits (23 Dec 16:51 UTC) and no pull request yet, so it is being built. The run sheet says it must not change the rules while PR 655 is open."
     },
     {
       "id": "after-notes",
@@ -2168,8 +2168,8 @@
       "needs": ["shared-sign-in-steps"],
       "clashes_with": ["serving-together-privacy-data", "teams-rules-tidy"],
       "architect_read": "required",
-      "status": "ready",
-      "note": "Not urgent. PR 643 is merged, so it can start. It changes firestore.rules, so no other open pull request may change them at the same time (its prompt stops if one does). The run sheet suggests Round 3, beside a screens step; you decide when. It opens the pull request and does not merge. Expected: about 190 bytes more rules, so about 4,800 left under 247,000.",
+      "status": "waiting",
+      "note": "Waits for PR 655 (the reminder robot, one rules line) to be merged: only one rules change may be open at a time. After that it can start (Round 3). It changes firestore.rules, so no other open pull request may change them at the same time. Expected: about 190 bytes more rules.",
       "detail": "claude/library-checks-note-steps-opus-prompt.md"
     },
     {
@@ -2275,9 +2275,10 @@
       "needs": ["serving-together-privacy-data", "rosters-three-tabs", "per-service-frequency-screens", "private-request-shared-sign-in"],
       "clashes_with": ["people-and-positions"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Steps T (650), 6 (651) and S2 (649) are merged. Now waits only for S2b (private-request-shared-sign-in). Should go before rostering step P starts. It switches on the three notes. Prompt: Step S4.",
-      "detail": "claude/serving-together-privacy-build-prompts.md"
+      "status": "done",
+      "note": "Merged 23 Dec (PR 658). The three notes are now on. The words in isiZulu, isiXhosa and Sesotho need a fluent speaker (see serving-together-fluent-review). Limit: the private-request window lists only people the volunteer's phone knows, so an adult who has not agreed to the church directory cannot be chosen, and the window does not say so.",
+      "detail": "claude/serving-together-privacy-screens-status.md",
+      "pr": 658
     },
     {
       "id": "prayer-cards-office-ready",
@@ -2307,9 +2308,10 @@
       "needs": ["roster-opens-itself"],
       "clashes_with": ["serving-together-privacy-data"],
       "architect_read": "not needed",
-      "status": "ready",
-      "note": "PR 639 is merged. The run sheet puts it in Round 3. Do not start it beside the Serving together data step (both change js/store.js). Prompt: Step 2.",
-      "detail": "claude/prayer-cards-remaining-prompts.md"
+      "status": "done",
+      "note": "Merged 23 Dec (PR 656). Every prayer card a church makes is now kept, even while the circle is off. No screen. The next step (past cards screen) should also give the demo church a card in use.",
+      "detail": "claude/prayer-cards-history-data-status.md",
+      "pr": 656
     },
     {
       "id": "prayer-cards-history-screens",
@@ -2322,9 +2324,10 @@
       "branch": "prayer-cards-history-screens",
       "needs": ["prayer-cards-history-data"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Prompt: Step 3.",
-      "detail": "claude/prayer-cards-remaining-prompts.md"
+      "status": "ready-to-merge",
+      "note": "PR 659 is open and the Thread gate is green ('Clear to merge'). The browser checks were still running at 18:50, so wait until every check is green. Architect read: not needed. Prompt: Step 3.",
+      "detail": "claude/prayer-cards-remaining-prompts.md",
+      "pr": 659
     },
     {
       "id": "prayer-cards-review-data",
@@ -2427,9 +2430,10 @@
       "needs": [],
       "clashes_with": ["visits-leftovers"],
       "architect_read": "not needed",
-      "status": "ready",
-      "note": "Prompt written 23 Dec, found while building PR 648. Screens only; no rules, Store or access change. Must not run beside another step that edits js/visits/ (for example visits-leftovers). The run sheet suggests Round 3, before Pastoral care 6b. Pasting the prompt says yes to showing the lock to pastors only; if the coordinator should see it, ask Claude to change the prompt first. Andy answered 23 Dec: the red lock is shown to pastors only. Run sheet puts it in Round 3, beside S2b.",
-      "detail": "claude/pastoral-saves-fix-sonnet-prompt.md"
+      "status": "done",
+      "note": "Merged 23 Dec (PR 653). Screens only; no rules change. One small thing left open: in js/store.js, after a refused deletion request, a person who handles privacy requests and is also the care coordinator but not a pastor could learn that a safeguarding hold exists. Not changed here (store.js was off limits).",
+      "detail": "claude/pastoral-saves-fix-status.md",
+      "pr": 653
     },
     {
       "id": "private-request-shared-sign-in",
@@ -2443,9 +2447,10 @@
       "branch": "private-request-shared-sign-in",
       "needs": ["serving-together-privacy-data"],
       "architect_read": "not needed",
-      "status": "ready",
-      "note": "Added 23 Dec after the read of PR 649. PR 649 is merged, so it can start. Run sheet: Round 3, first step, alone. Edits js/store.js, no rules change.",
-      "detail": "claude/private-request-shared-sign-in-opus-prompt.md"
+      "status": "done",
+      "note": "Merged 23 Dec (PR 654). No rules change. Until an Administrator has opened the updated app once, every private request is refused as 'try again later' (see serving-together-open-app-once).",
+      "detail": "claude/private-request-shared-sign-in-status.md",
+      "pr": 654
     },
     {
       "id": "serving-together-open-app-once",
@@ -2455,8 +2460,8 @@
       "parent": "serving-together-privacy-design",
       "needs": [],
       "status": "needs-me",
-      "needs_me": "Ask someone in the church office to open the app once (so Keep apart groups move), and open it once yourself as an Administrator (so earlier versions go). Other office people should reopen the app too.",
-      "note": "From the Architect's read of PR 649, now merged (23 Dec).",
+      "needs_me": "Now that the screens (PR 658) are merged: ask someone in the church office to open the app once (so Keep apart groups move), and open it once yourself as an Administrator (so earlier versions go, and so private requests stop being refused as 'try again later'). Other office people should reopen the app too.",
+      "note": "From the Architect's read of PR 649 (merged 23 Dec) and the status of PR 654. The screens (PR 658) are merged, so this is now due.",
       "detail": "claude/serving-together-privacy-read-fable.md"
     },
     {
@@ -2485,7 +2490,7 @@
       "effort": "medium",
       "prompt": "claude/run-sheet-2.md",
       "status": "running",
-      "note": "Planned 23 Dec (plan: claude/rounds-7-on-plan-fable.md; prompts: claude/rounds-7-on-build-prompts.md; order: claude/run-sheet-2.md). Only the Android step has started (PR 652). Steps marked 'beside' may run now, one at a time.",
+      "note": "Round 7 on 23 Dec 18:50: step 1 (Android app, PR 652) and its read are merged. Step 3 (robot reads less) is built as PR 655 and is being read, so it waits for Andy's label. Step 4 (clear the old app's leftover copy) is built and read as PR 657 and waits for Andy's label. Round 8 (rules room 4) cannot start until 655 and Library 3 are merged. Plan: claude/rounds-7-on-plan-fable.md; prompts: claude/rounds-7-on-build-prompts.md; order: claude/run-sheet-2.md.",
       "detail": "claude/run-sheet-2.md",
       "needs": []
     },
@@ -2501,8 +2506,8 @@
       "branch": "push-android-twa",
       "needs": [],
       "architect_read": "required",
-      "status": "do-not-merge",
-      "note": "PR 652 is open and red: its title starts 'DO NOT MERGE' and the Thread gate says 'Architect read needed'. It is still marked work in progress; the description is finished once the build prints the signing fingerprint. Run sheet 2, Round 7 step 1. Does not change the rules.",
+      "status": "done",
+      "note": "Merged 23 Dec (PR 652) after the Architect's read said it was safe. Merging only builds the app: people get it when Andy presses Run workflow (see the job android-publish-app). It does not change the security rules.",
       "detail": "claude/rounds-7-on-build-prompts.md",
       "pr": 652
     },
@@ -2518,9 +2523,10 @@
       "branch": "push-android-twa",
       "needs": [],
       "architect_read": "the read",
-      "status": "waiting",
-      "note": "Starts when PR 652 is no longer work in progress. Then it tells Andy the two clicks (the label, then Merge).",
-      "detail": "claude/rounds-7-on-build-prompts.md"
+      "status": "done",
+      "note": "Done 23 Dec: safe to merge. The Architect put back about 275 lines of docs/ARCHITECTURE.md that had been cut by mistake. Told Andy about three things: the old app's leftover copy on phones (now the job android-clear-old-copy), one sign-in per phone shared with Chrome, and a small leftover on Me ('Get the app for Android').",
+      "detail": "claude/push-android-twa-read-fable.md",
+      "pr": 652
     },
     {
       "id": "robot-fewer-reads",
@@ -2534,10 +2540,11 @@
       "branch": "robot-fewer-reads",
       "needs": [],
       "clashes_with": ["push-robot"],
-      "architect_read": "not needed",
-      "status": "ready",
-      "note": "Run sheet 2, Round 7 step 3. Can run beside any other step. Needs no open PR that changes robot/roster-reminders.js (none open on 23 Dec).",
-      "detail": "claude/rounds-7-on-build-prompts.md"
+      "architect_read": "required",
+      "status": "do-not-merge",
+      "note": "PR 655 is open and red: the Thread gate says 'Architect read needed'. It now changes one line of firestore.rules (the robot may read its own record), so it needs the read and Andy's label, and it holds the rules queue. True rule size 243,511. All other checks are green, but GitHub shows the branch as clashing with main (it needs main brought in again). After merging: check 'Publish database rules' is green, look at the next Roster reminders run, and after two days look at Firebase, Usage (see robot-fewer-reads-check). Known cost: someone added late to a published roster gets a due reminder at the next reminder time, not within the hour.",
+      "detail": "claude/robot-fewer-reads-status.md",
+      "pr": 655
     },
     {
       "id": "rules-room-4",
@@ -2746,7 +2753,7 @@
       "needs": ["serving-together-privacy-screens"],
       "architect_read": "not needed",
       "status": "waiting",
-      "note": "Run sheet 2, Round 12 step 2. Not at the same time as another change to js/mod-me.js.",
+      "note": "Run sheet 2, Round 12 step 2. Rostering S4 (PR 658) is merged, which is all the prompt's own card asks for, but the run sheet holds it back until phone notifications 1 and 7 are merged. Not at the same time as another change to js/mod-me.js.",
       "detail": "claude/rounds-7-on-build-prompts.md"
     },
     {
@@ -2923,6 +2930,87 @@
       "status": "waiting",
       "note": "Round 16. Only if the step before is built.",
       "detail": "claude/rounds-7-on-build-prompts.md"
+    },
+    {
+      "id": "android-clear-old-copy",
+      "theme": "members",
+      "title": "Android app: clear the old app's leftover copy",
+      "plain": "The first time the rebuilt Android app opens after an update, it deletes what the old app left on the phone: the old sign-in, the offline copy of church records and any change still waiting. Nothing on screen. Anything not on a named list is left alone.",
+      "model": "Sonnet 5.6",
+      "effort": "medium",
+      "prompt": "claude/android-clear-old-copy-prompts.md",
+      "parent": "push-android-twa",
+      "branch": "android-clear-old-copy",
+      "needs": ["push-android-twa"],
+      "architect_read": "required",
+      "status": "do-not-merge",
+      "note": "PR 657 is open and red: its title starts 'DO NOT MERGE' and the Thread gate says 'Architect read needed'. The run sheet says the read found it safe (commit 1f53efda), so it waits for Andy's label architect-approved, then Merge once every check is green. GitHub shows it as behind main since PR 658 merged, so main needs bringing in again first. Not tried on a real phone. No rules change.",
+      "detail": "claude/android-clear-old-copy-status.md",
+      "pr": 657
+    },
+    {
+      "id": "android-clear-old-copy-read",
+      "theme": "members",
+      "title": "Android clear-up: the Architect's read",
+      "plain": "The Architect checks the clean-up only deletes what the old app wrote, cannot crash the app, and keeps what the new app needs.",
+      "model": "Fable 5.2",
+      "effort": "medium",
+      "prompt": "claude/android-clear-old-copy-prompts.md",
+      "parent": "android-clear-old-copy",
+      "branch": "android-clear-old-copy",
+      "needs": ["android-clear-old-copy"],
+      "architect_read": "the read",
+      "status": "done",
+      "note": "Done 23 Dec: safe at commit 1f53efda, according to claude/run-sheet-2.md. The read's own document (claude/android-clear-old-copy-read-fable.md) was not in the project yet when this was checked.",
+      "pr": 657
+    },
+    {
+      "id": "android-publish-app",
+      "theme": "members",
+      "title": "Android: publish the new app (Andy's own clicks)",
+      "plain": "The rebuilt Android app is only built when the pull requests merge. People get it when Andy presses Run workflow, after trying it on his own phone.",
+      "needs": ["android-clear-old-copy"],
+      "status": "needs-me",
+      "needs_me": "After PR 657 is merged: follow 'What you do' in docs/ANDROID.md. Check the link file's address on the live website, try the new app on your own phone, and only then press Run workflow (leave the branch on main). Tell any family who share a phone that the app and Chrome now share one sign-in. A small leftover: Me still offers 'Get the Church & Trellis app for Android'.",
+      "note": "From the Architect's read of PR 652 and run sheet 2 (round 7). Do not press Run workflow before PR 657 is merged, so the old copy is cleared the first time the new app opens.",
+      "detail": "claude/push-android-twa-read-fable.md"
+    },
+    {
+      "id": "robot-fewer-reads-read",
+      "theme": "security",
+      "title": "The reminder robot reads less: the Architect's read",
+      "plain": "The Architect checks the one changed rules line and that the robot still sends exactly what it sent before.",
+      "model": "Fable 5.2",
+      "effort": "high",
+      "prompt": "claude/rounds-7-on-build-prompts.md",
+      "parent": "robot-fewer-reads",
+      "branch": "robot-fewer-reads",
+      "needs": ["robot-fewer-reads"],
+      "architect_read": "the read",
+      "status": "running",
+      "note": "The run sheet (23 Dec) says PR 655 is being read by Fable 5.2 at high effort. The read's document was not in the project yet at 18:50. When it says safe, Andy adds the label architect-approved and merges once green.",
+      "pr": 655
+    },
+    {
+      "id": "robot-fewer-reads-check",
+      "theme": "security",
+      "title": "Look at Firebase, Usage, two days after the robot change",
+      "plain": "Andy looks at Firebase, Usage two days after the robot change is live, and says what he sees.",
+      "needs": ["robot-fewer-reads"],
+      "status": "waiting",
+      "needs_me": "Two days after PR 655 is live: open Firebase, Usage and say what the daily database reads look like. Also check that 'Publish database rules' ended green.",
+      "note": "From robot-fewer-reads-status. Becomes Andy's job two days after the merge."
+    },
+    {
+      "id": "serving-together-fluent-review",
+      "theme": "teams",
+      "title": "Serving together words: a fluent speaker reads the new isiZulu, isiXhosa and Sesotho",
+      "plain": "The new words for serving together, the private request and the notes, in isiZulu, isiXhosa and Sesotho, need a fluent speaker's read. They are marked in the code.",
+      "needs": ["serving-together-privacy-screens"],
+      "status": "needs-me",
+      "needs_me": "Ask a fluent speaker of isiZulu, isiXhosa and Sesotho to read the new serving-together lines (marked 'needs a fluent speaker' in js/i18n/rosters.js and js/lang/st.js, and the two news files).",
+      "note": "From the statuses of PRs 654 and 658 (23 Dec).",
+      "detail": "claude/serving-together-privacy-screens-status.md"
     }
   ]
 }
