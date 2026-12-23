@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-23T10:55:00+02:00",
+  "updated": "2026-12-23T12:55:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (10:55): the shared-sign-in step (PR 643) is merged and published; the true size on main is 242,000 bytes (5,000 under the 247,000 stop sign; the lab's guard 250,000; Firebase's limit 256,000). No rules pull request is open now (PR 645, the version change, still lists firestore.rules because it holds 643's changes). Next in line: the Library checks note in fewer steps (library-checks-note-steps, about +190 bytes, not urgent), Serving together privacy (serving-together-privacy-data, about +1,330, allow 1,500, by the estimate), then Teams T3c, which adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
+  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (10:55): the shared-sign-in step (PR 643) is merged and published; the true size on main is 242,000 bytes (5,000 under the 247,000 stop sign; the lab's guard 250,000; Firebase's limit 256,000). No rules pull request is open now (PR 645, the version change, is merged and live; PR 647, the weekly release, does not change the rules). Next in line: the Library checks note in fewer steps (library-checks-note-steps, about +190 bytes, not urgent), Serving together privacy (serving-together-privacy-data, about +1,330, allow 1,500, by the estimate), then Teams T3c, which adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -1888,8 +1888,8 @@
       "branch": "publish-at-release",
       "needs": ["no-version-clashes-design"],
       "architect_read": "required",
-      "status": "do-not-merge",
-      "note": "PR 645 (version 0.163.0) is open and red on purpose: it needs the Architect's read (publish-at-release-read) first. PR 643, which it depends on, is now merged. Your clicks, in order: after the read says safe, add the label architect-approved; change GitHub Settings, Pages, Source to GitHub Actions; merge; wait for 'Publish the app' to go green; check About shows 0.163.0. The PR still lists firestore.rules among its files, because it was started before 643 merged, so main must be brought into it before the merge.",
+      "status": "done",
+      "note": "PR 645 merged 23 Dec (09:42 UTC) after the Architect's read said merge. Version 0.163.0 is live and 'Publish the app' is green. The version and fingerprints are now made when the site is published.",
       "detail": "claude/no-version-clashes-design.md",
       "pr": 645
     },
@@ -1904,8 +1904,8 @@
       "parent": "publish-at-release",
       "branch": "publish-at-release",
       "needs": ["publish-at-release"],
-      "status": "ready",
-      "note": "PR 645 is open, so the Architect's read can start. Prompt: Prompt 2.",
+      "status": "done",
+      "note": "Read finished 23 Dec: verdict merge, nothing to fix first. Five small findings (low): the 10-minute old-file note in sw.js, the build: pattern, a sentence in PUBLISHING.md, and a setup-tool line. The first three were dealt with in step 2b (PR 646); the setup-tool line is not clearly done yet (low priority).",
       "detail": "claude/no-version-clashes-design.md",
       "pr": 645
     },
@@ -1921,9 +1921,10 @@
       "branch": "new-lines",
       "needs": ["publish-at-release"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Starts after step 2a is merged. Prompt 3. It also makes old What's new lines leave the app, so phones download about 200 KB less.",
-      "detail": "claude/no-version-clashes-design.md"
+      "status": "done",
+      "note": "PR 646 merged 23 Dec (10:30 UTC); 0.163.1 is live. Changelog and What's new lines now go in small files of their own (docs/changes and news). English phones download about 140 KB less. Also fixed the three small findings from the read of 645.",
+      "detail": "claude/no-version-clashes-design.md",
+      "pr": 646
     },
     {
       "id": "weekly-release",
@@ -1937,9 +1938,10 @@
       "branch": "weekly-release",
       "needs": ["new-lines"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Starts after step 2b is merged. Prompt 4. After it, a weekly prompt (saved in docs/RELEASING.md) is pasted once a week.",
-      "detail": "claude/no-version-clashes-design.md"
+      "status": "ready-to-merge",
+      "note": "PR 647 is open (not a draft), Architect read not needed, the Thread gate is green and the browser checks A to H and 'checks' have passed; the 'rules' check was still running at 12:50. No rules, Store or access change. Round 2 of the run sheet is running it and merges it itself once every check is green, so there is nothing for you to click. It adds tools/release.js, docs/RELEASING.md (the weekly prompt to paste) and the first release (0.164).",
+      "detail": "claude/no-version-clashes-design.md",
+      "pr": 647
     },
     {
       "id": "rule-steps-open-paths",
@@ -2254,6 +2256,20 @@
       "needs_me": "In Settings, Church Services, 'Also told when someone can't serve', an Administrator may pick a Pastor. That Pastor then reads the reason people give for not serving. May an Administrator do that, knowing it? If no, it is a small Opus step: the list refuses Pastors, and the rule too.",
       "note": "Found in the Architect's read of PR 639. Nothing is held up.",
       "detail": "claude/roster-opens-itself-read-fable.md"
+    },
+    {
+      "id": "pastoral-choose-people",
+      "theme": "care",
+      "title": "Pastoral care: choose people where it says 'Nobody chosen', and clearer words",
+      "plain": "In Settings, Pastoral care, 'Nobody chosen' will get a Choose button that opens a window to pick the coordinator, deputy, visitors and secretary. Right now nobody can pick the coordinator anywhere in the app. 'Close their care' becomes 'Take off the care list'. Asked for by Andy on 23 Dec.",
+      "model": "Sonnet 5.6",
+      "effort": "high",
+      "prompt": "claude/pastoral-choose-people-sonnet-prompt.md",
+      "branch": "pastoral-choose-people",
+      "needs": ["weekly-release"],
+      "architect_read": "not needed",
+      "status": "waiting",
+      "note": "Prompt written 23 Dec. The run sheet puts it in Round 2 after the weekly release (PR 647), on its own. It is screens and words only; no rules change, and it must not run beside another step that edits js/mod-settings.js. The prompt has no card, so these lines come from its text. The prompt asks the builder to list other screens with the same fault for you."
     }
   ]
 }
