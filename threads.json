@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-23T06:58:00+02:00",
+  "updated": "2026-12-23T09:00:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (morning): Step R1 (PR 636) and rostering step B1b (PR 638) are merged and published; the true size on main is 240,552 bytes (6,448 under the 247,000 stop sign; the lab's guard 250,000; Firebase's limit 256,000). Step B1c (PR 639) is open and waits for the Architect's read: the Rules lab printed 242,279 true bytes for it, so 4,721 would be left. Next in line after B1c: the shared-sign-in step (shared-sign-in-steps), which should FREE about 700 to 950 bytes and lets a librarian on a shared sign-in hide a review; then Serving together privacy (serving-together-privacy-data, about +1,330, allow 1,500, by the estimate); Teams T3c adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
+  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (09:00): Step B1c (PR 639) is merged and published; the true size on main is 242,279 bytes (4,721 under the 247,000 stop sign; the lab's guard 250,000; Firebase's limit 256,000). Open now: PR 643, the shared-sign-in step (S1), waiting for the Architect's read; the Rules lab printed 241,687 true bytes for it, so it frees 592 bytes and 5,313 would be left. Next in line after 643: Serving together privacy (serving-together-privacy-data, about +1,330, allow 1,500, by the estimate); then Teams T3c, which adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -598,7 +598,7 @@
       "needs": [],
       "clashes_with": ["teams-build"],
       "status": "ready",
-      "note": "Step 1 (read), the step 2 design (PR 625) and the simplify design are done. Steps 3 and 3b are merged. The build is now 18 small steps, all with ready-to-paste prompts in claude/rostering-simplify-build-prompts.md. It starts with the Architect's read of PR 621 (done) and 'Band leader' (words only), which can run on the same day. Then the engine, the data and rules, and the roster opening itself, each rules change read by the Architect before it is merged. Then the screens, one at a time. Update 23 Dec: step R1 (PR 636) and B1b (PR 638) are merged; B1c is PR 639, waiting for the Architect's read. A new thread, Serving together and Keep apart (jobs serving-together-privacy-*), sits beside it: Keep apart for the church office only, a private request not to serve with someone, and a note plus Leave this group for people named."
+      "note": "Step 1 (read), the step 2 design (PR 625) and the simplify design are done. Steps 3 and 3b are merged. The build is now 18 small steps, all with ready-to-paste prompts in claude/rostering-simplify-build-prompts.md. It starts with the Architect's read of PR 621 (done) and 'Band leader' (words only), which can run on the same day. Then the engine, the data and rules, and the roster opening itself, each rules change read by the Architect before it is merged. Then the screens, one at a time. Update 23 Dec: step R1 (PR 636), B1b (PR 638), B1c (PR 639) and Serving together S1 (PR 642) are merged. Next in the run sheet: step T and step 6 (Round 2). A new thread, Serving together and Keep apart (jobs serving-together-privacy-*), sits beside it: Keep apart for the church office only, a private request not to serve with someone, and a note plus Leave this group for people named."
     },
     {
       "id": "biometric", "theme": "security",
@@ -1018,8 +1018,8 @@
       "parent": "rostering-easier",
       "needs": ["per-service-frequency-engine", "per-service-frequency-data", "roster-opens-itself"],
       "architect_read": "required",
-      "status": "waiting",
-      "note": "Now split into three small pull requests, each its own job: B1a the engine (no rules), B1b the data and rules (open, do not merge; the Architect reads it first), B1c the roster opening itself, roster lengths and the Pastors' default tick (also read first). The prompts are written. This job is done when all three are merged.",
+      "status": "done",
+      "note": "Done: B1a (engine), B1b (PR 638) and B1c (PR 639) are all merged.",
       "detail": "claude/per-service-frequency-design-status.md"
     },
     {
@@ -1031,8 +1031,8 @@
       "effort": "high",
       "parent": "rostering-step4-data",
       "needs": ["per-service-frequency-read", "roster-opens-itself-read"],
-      "status": "waiting",
-      "note": "Now two reads: B2 (after B1b) and B3 (after B1c). Their prompts are in claude/rostering-simplify-build-prompts.md. This job is done when both are done.",
+      "status": "done",
+      "note": "Done: both Architect reads (B2 and B3) are finished and both pull requests are merged.",
       "detail": "claude/rostering-answers-and-plan-21-dec-2026.md"
     },
     {
@@ -1509,8 +1509,8 @@
       "needs": ["per-service-frequency-data"],
       "clashes_with": ["leave-discrepancy-checker", "teams-rules-tidy"],
       "architect_read": "required",
-      "status": "do-not-merge",
-      "note": "PR 639 is open (title starts with a red DO NOT MERGE) and waits for the Architect's read (step B3). The Rules lab passed: true size 242,279 bytes, so 4,721 are left under the 247,000 stop sign (this step used 1,727 of 1,750). Rule steps SA 701, SB 473, SC 725 and new path SD 754, all under 900. It also closes the 'a service can become more often without a yes' point from the B2 read. Some browser checks were still running at 06:50. Prompt: claude/roster-opens-itself-opus-prompt.md.",
+      "status": "done",
+      "note": "Merged 23 Dec (PR 639, version 0.162.0, 05:56 UTC) after the Architect's read said safe. The church's rules are published: true size 242,279 bytes, 4,721 left under 247,000. The roster now opens itself, a department leader can open early, rosters can be six months or a year, and Pastors and drafts start on for a new church. Church office phones should open the app once.",
       "detail": "claude/rostering-simplify-design-fable.md"
     },
     {
@@ -1525,8 +1525,8 @@
       "pr": 639,
       "branch": "roster-opens-itself",
       "needs": ["roster-opens-itself"],
-      "status": "ready",
-      "note": "PR 639 is open, so the Architect's read can start now (some checks were still finishing at 06:50). If safe, you add the label architect-approved and merge; the merge publishes the rules. Prompt: Step B3. Several later jobs wait for this merge: the Serving together steps, the shared-sign-in rules step and the prayer card history.",
+      "status": "done",
+      "note": "Read done by Fable 5.2: safe to merge. It ran 111 requests of its own and 600,000 made-up changes; all passed. PR 639 is merged. One small question for you came out of it: roster-pastor-reasons-question.",
       "detail": "claude/rostering-simplify-design-fable.md"
     },
     {
@@ -1540,8 +1540,8 @@
       "parent": "rostering-easier",
       "branch": "rosters-three-tabs",
       "needs": ["roster-opens-itself"],
-      "status": "waiting",
-      "note": "Can run beside the volunteers' screens (Step 6). Prompt: Step T.",
+      "status": "ready",
+      "note": "PR 639 is merged. The run sheet puts it in Round 2, after the version-clash step 2a is merged. Can run beside Step 6. Prompt: Step T.",
       "detail": "claude/rostering-simplify-design-fable.md"
     },
     {
@@ -1555,8 +1555,8 @@
       "parent": "rostering-easier",
       "branch": "per-service-frequency-screens",
       "needs": ["roster-opens-itself"],
-      "status": "waiting",
-      "note": "Can run beside Step T. Prompt: Step 6.",
+      "status": "ready",
+      "note": "PR 639 is merged. The run sheet puts it in Round 2, after the version-clash step 2a is merged. Can run beside Step T. Prompt: Step 6.",
       "detail": "claude/rostering-simplify-design-fable.md"
     },
     {
@@ -1871,9 +1871,8 @@
       "plain": "The design stops pull requests clashing over version numbers. Claude recommends yes to all seven questions.",
       "parent": "no-version-clashes-design",
       "needs": [],
-      "status": "needs-me",
-      "needs_me": "Read 'Your decisions' in claude/no-version-clashes-design.md. 1) Publish the site through a GitHub Actions step instead of 'Deploy from a branch'? 2) The middle version number is the weekly release; the third number is counted by the publisher? 3) May the web-page copies of the repo's documents (such as /docs/RELEASE.html) disappear? 4) What's new from small files, with lines older than two weeks leaving the app? 5) Brochures, slides, the setup tool's list and Did you know? tips once a week? 6) Roadmap changes once a week too? 7) Release day Monday? Claude recommends yes to each. The four build prompts assume yes to all seven.",
-      "note": "Changeover day needs your clicks in Settings, Pages (listed in the design). Choose a time when few pull requests are open.",
+      "status": "done",
+      "note": "Answered by the run sheet: yes to all seven (the prompt you pasted takes them as yes). Before the step 2a merge you still have to change one GitHub Pages setting (Settings, Pages, Source: GitHub Actions).",
       "detail": "claude/no-version-clashes-design.md"
     },
     {
@@ -1889,7 +1888,7 @@
       "needs": ["no-version-clashes-design"],
       "architect_read": "required",
       "status": "ready",
-      "note": "Ready to paste (Prompt 1) once you answer the seven questions. It opens the pull request and does not merge. Before the merge you must change one GitHub Pages setting (the design lists the clicks).",
+      "note": "Your seven answers are in (yes to all). Ready to paste (Prompt 1); the run sheet puts it last in Round 1, after PR 643 and the leave waiting notice, when nothing else is open. It opens the pull request and does not merge. Before the merge you must change one GitHub Pages setting (the design lists the clicks).",
       "detail": "claude/no-version-clashes-design.md"
     },
     {
@@ -1975,9 +1974,9 @@
       "plain": "One yes-or-no question from the Architect's design. The Architect recommends yes.",
       "parent": "library-hide-steps",
       "needs": [],
-      "status": "needs-me",
-      "needs_me": "Section 7 of claude/library-hide-steps-design-fable.md: may Opus build step S1 (shared-sign-in-steps) now that PR 638 is merged? The Architect recommends yes: it makes the rules simpler, frees room and mends refusals that exist today. It must not run beside another rules change, so it waits for PR 639.",
-      "detail": "claude/library-hide-steps-design-fable.md"
+      "status": "done",
+      "detail": "claude/library-hide-steps-design-fable.md",
+      "note": "Answered yes: you pasted the run-sheet prompt, which says the Library fix may be built. The build is PR 643."
     },
     {
       "id": "shared-sign-in-steps",
@@ -1988,12 +1987,13 @@
       "effort": "high",
       "parent": "library-hide-steps",
       "branch": "shared-sign-in-steps",
-      "needs": ["roster-opens-itself", "shared-sign-in-owner-question"],
+      "needs": ["roster-opens-itself"],
       "clashes_with": ["roster-opens-itself", "teams-rules-tidy", "serving-together-privacy-data"],
       "architect_read": "required",
-      "status": "waiting",
-      "note": "Needs your yes (shared-sign-in-owner-question) and must not run beside another rules change: PR 639 (B1c) is open, so it waits for that merge. Opens the pull request but does not merge. Prompt: Step S1 in claude/library-hide-steps-design-fable.md.",
-      "detail": "claude/library-hide-steps-design-fable.md"
+      "status": "do-not-merge",
+      "note": "PR 643 (version 0.162.2) is open and red on purpose: it needs the Architect's read (step S2) before it is merged. The Rules lab passed: true size 241,687 bytes, 134 fewer than main, so 5,313 are left under 247,000. Eight requests that the database refused at its step limit are now allowed; nobody's rights change. Some browser checks were still running at 08:50 (Browser C failed once on a timing check). Next: the Architect's read. Prompt: Step S1 in claude/library-hide-steps-design-fable.md.",
+      "detail": "claude/library-hide-steps-design-fable.md",
+      "pr": 643
     },
     {
       "id": "shared-sign-in-steps-read",
@@ -2005,8 +2005,8 @@
       "parent": "shared-sign-in-steps",
       "branch": "shared-sign-in-steps",
       "needs": ["shared-sign-in-steps"],
-      "status": "waiting",
-      "note": "Starts when step S1's pull request is open. If safe, you add the label architect-approved and merge. Prompt: Step S2.",
+      "status": "ready",
+      "note": "PR 643 is open, so the Architect's read can start. If safe, you add the label architect-approved and merge; the merge publishes the rules. Prompt: Step S2.",
       "detail": "claude/library-hide-steps-design-fable.md"
     },
     {
@@ -2032,9 +2032,9 @@
       "plain": "The prompts assume the Architect's recommended answer to each. Tell the Architect before step S2 starts if you answer differently.",
       "parent": "serving-together-privacy-design",
       "needs": [],
-      "status": "needs-me",
-      "needs_me": "1) May a department leader's Fill the gaps put two kept-apart people at the same service, with the church office swapping one before publishing? (recommended: yes) 2) Should Roster coordinators read private requests as well as Administrators? (yes) 3) Should the Rector see Keep apart groups and private requests without the roster tick? (no). Nothing is held up: the prompts use these answers.",
-      "detail": "claude/serving-together-privacy-design-status.md"
+      "status": "done",
+      "detail": "claude/serving-together-privacy-design-status.md",
+      "note": "Answered by the run sheet: yes, yes, no (the prompt you pasted takes these answers). Step S1 was built on them."
     },
     {
       "id": "keep-apart-hide",
@@ -2048,9 +2048,10 @@
       "needs": ["roster-opens-itself"],
       "clashes_with": ["rosters-three-tabs", "roster-opens-itself"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Waits for PR 639 (B1c) to be merged: both edit js/mod-rosters.js. It should go before rostering step T (rosters-three-tabs) starts. About an hour. Prompt: Step S1 in claude/serving-together-privacy-build-prompts.md.",
-      "detail": "claude/serving-together-privacy-build-prompts.md"
+      "status": "done",
+      "note": "Merged 23 Dec (PR 642, version 0.162.1). Keep apart is now shown only to the church office. Until step S2, the group still reaches the two people's phones. Words for the three other languages need a fluent speaker.",
+      "detail": "claude/serving-together-privacy-build-prompts.md",
+      "pr": 642
     },
     {
       "id": "serving-together-privacy-data",
@@ -2064,8 +2065,8 @@
       "needs": ["roster-opens-itself", "serving-together-owner-questions"],
       "clashes_with": ["shared-sign-in-steps", "teams-rules-tidy", "prayer-cards-history-data"],
       "architect_read": "required",
-      "status": "waiting",
-      "note": "Needs PR 639 (B1c) merged and its rules published. Adds about 1,330 bytes of rules (allow 1,500). No other step may change firestore.rules, js/store.js or js/roster.js while it is open. Opens the pull request but does not merge. Prompt: Step S2 in claude/serving-together-privacy-build-prompts.md.",
+      "status": "ready",
+      "note": "Needs PR 639 merged (done) and its rules published (done). The run sheet puts it in Round 2: it must not run while PR 643 (another rules change) is open. Adds about 1,330 bytes of rules (allow 1,500). Opens the pull request but does not merge. Prompt: Step S2 in claude/serving-together-privacy-build-prompts.md.",
       "detail": "claude/serving-together-privacy-build-prompts.md"
     },
     {
@@ -2110,8 +2111,8 @@
       "branch": "prayer-cards-office-ready",
       "needs": [],
       "architect_read": "not needed",
-      "status": "ready-to-merge",
-      "note": "PR 641 (version 0.161.1) is open and the Thread gate is green; some browser checks were still running at 06:50, so wait for all of them before you merge. No rules, Store, office or robot changes.",
+      "status": "done",
+      "note": "Merged 23 Dec (PR 641, version 0.161.1). Typing on the prayer card page is no longer wiped. The office documents are made true. The circle stays switched off.",
       "detail": "claude/prayer-cards-status.md"
     },
     {
@@ -2126,8 +2127,8 @@
       "needs": ["roster-opens-itself"],
       "clashes_with": ["serving-together-privacy-data"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Waits for PR 639 to be merged (both change js/store.js). Prompt: Step 2.",
+      "status": "ready",
+      "note": "PR 639 is merged. The run sheet puts it in Round 3. Do not start it beside the Serving together data step (both change js/store.js). Prompt: Step 2.",
       "detail": "claude/prayer-cards-remaining-prompts.md"
     },
     {
@@ -2203,8 +2204,20 @@
       "needs": ["prayer-cards-office-ready", "office-rules-republish"],
       "architect_read": "not needed",
       "status": "waiting",
-      "note": "Paste its prompt only when: step 1 is merged, the office's rules are published again, two-step sign-in is on for the office's Google account, and a second church is ready to send its card. With one church in the circle there is nobody to show. Prompt: Step 7.",
+      "note": "Step 1 (PR 641) is merged. Still to do before pasting its prompt: the office's rules published again, two-step sign-in on for the office's Google account, and a second church ready to send its card. With one church in the circle there is nobody to show. Prompt: Step 7.",
       "detail": "claude/prayer-cards-remaining-prompts.md"
+    },
+    {
+      "id": "roster-pastor-reasons-question",
+      "theme": "teams",
+      "title": "Rostering: may an Administrator pick a Pastor who then reads the reasons?",
+      "plain": "A small yes-or-no question the Architect found while reading PR 639. It was already like this before 639.",
+      "parent": "rostering-easier",
+      "needs": [],
+      "status": "needs-me",
+      "needs_me": "In Settings, Church Services, 'Also told when someone can't serve', an Administrator may pick a Pastor. That Pastor then reads the reason people give for not serving. May an Administrator do that, knowing it? If no, it is a small Opus step: the list refuses Pastors, and the rule too.",
+      "note": "Found in the Architect's read of PR 639. Nothing is held up.",
+      "detail": "claude/roster-opens-itself-read-fable.md"
     }
   ]
 }
