@@ -2,9 +2,9 @@
   "project": "Church & Trellis",
   "repo": "pian1966/church-hub",
   "owner": "pian1966",
-  "updated": "2026-12-23T12:55:00+02:00",
+  "updated": "2026-12-23T14:56:00+02:00",
   "updated_by": "Thread Keeper updater",
-  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (10:55): the shared-sign-in step (PR 643) is merged and published; the true size on main is 242,000 bytes (5,000 under the 247,000 stop sign; the lab's guard 250,000; Firebase's limit 256,000). No rules pull request is open now (PR 645, the version change, is merged and live; PR 647, the weekly release, does not change the rules). Next in line: the Library checks note in fewer steps (library-checks-note-steps, about +190 bytes, not urgent), Serving together privacy (serving-together-privacy-data, about +1,330, allow 1,500, by the estimate), then Teams T3c, which adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
+  "rules_queue_note": "firestore.rules: merge one at a time. Update 23 Dec (14:55): one rules pull request is open, PR 649 (Serving together step S2, red until the Architect's read). The Rules lab accepted it at a true size of 243,442 bytes (main is 242,000; the stop sign is 247,000; the lab's guard 250,000; Firebase's limit 256,000). PRs 645 to 648 do not change the rules. Next in line after 649: the Library checks note in fewer steps (library-checks-note-steps, about +190 bytes, not urgent), then Teams T3c, which adds about 300 and must start from the latest main. The office's own rules still need to be published again by hand (office-rules-republish).",
   "themes": {
     "care": {"label": "Care and visits", "icon": "🤝"},
     "members": {"label": "Members and groups", "icon": "👥"},
@@ -1541,8 +1541,8 @@
       "parent": "rostering-easier",
       "branch": "rosters-three-tabs",
       "needs": ["roster-opens-itself"],
-      "status": "ready",
-      "note": "PR 639 is merged. The run sheet puts it in Round 2, after the version-clash step 2a is merged. Can run beside Step 6. Prompt: Step T.",
+      "status": "running",
+      "note": "The run sheet says it has been running since 23 Dec. No branch or pull request is on GitHub yet, so nothing is confirmed there. Can run beside Step 6. Prompt: Step T.",
       "detail": "claude/rostering-simplify-design-fable.md"
     },
     {
@@ -1938,8 +1938,8 @@
       "branch": "weekly-release",
       "needs": ["new-lines"],
       "architect_read": "not needed",
-      "status": "ready-to-merge",
-      "note": "PR 647 is open (not a draft), Architect read not needed, the Thread gate is green and the browser checks A to H and 'checks' have passed; the 'rules' check was still running at 12:50. No rules, Store or access change. Round 2 of the run sheet is running it and merges it itself once every check is green, so there is nothing for you to click. It adds tools/release.js, docs/RELEASING.md (the weekly prompt to paste) and the first release (0.164).",
+      "status": "done",
+      "note": "PR 647 merged 23 Dec (10:56 UTC). The first weekly release, 0.164.0, is live. It adds tools/release.js and docs/RELEASING.md (the weekly prompt to paste). Nothing for you to click; the next release is the weekly prompt in docs/RELEASING.md.",
       "detail": "claude/no-version-clashes-design.md",
       "pr": 647
     },
@@ -2103,9 +2103,10 @@
       "needs": ["roster-opens-itself", "serving-together-owner-questions"],
       "clashes_with": ["shared-sign-in-steps", "teams-rules-tidy", "prayer-cards-history-data"],
       "architect_read": "required",
-      "status": "ready",
-      "note": "Needs PR 639 merged (done) and its rules published (done). PR 643, the other rules change, is now merged and published, so no rules pull request is open. The run sheet puts it in Round 2, after version-clash step 2a. It must not run at the same time as another rules change (for example library-checks-note-steps). Adds about 1,330 bytes of rules (allow 1,500).",
-      "detail": "claude/serving-together-privacy-build-prompts.md"
+      "status": "do-not-merge",
+      "note": "PR 649 was opened 23 Dec (12:38 UTC) as work in progress. Its title starts 'DO NOT MERGE' and the Thread gate is red ('Architect read needed'). All other checks are green, and the Rules lab accepted the rules at a true size of 243,442 bytes (about 1,442 more than main's 242,000; the stop sign is 247,000). Do not merge until the Architect's read (step S3) says safe. It must not run at the same time as another rules change (for example library-checks-note-steps).",
+      "detail": "claude/serving-together-privacy-build-prompts.md",
+      "pr": 649
     },
     {
       "id": "serving-together-privacy-read",
@@ -2117,8 +2118,8 @@
       "parent": "serving-together-privacy-design",
       "branch": "serving-together-privacy-data",
       "needs": ["serving-together-privacy-data"],
-      "status": "waiting",
-      "note": "Starts when step S2's pull request is open. If safe, you add the label architect-approved and merge. After the merge someone in the church office must open the app once so that existing Keep apart groups move. Prompt: Step S3.",
+      "status": "ready",
+      "note": "Step S2's pull request (649) is open, so the read can start now. If safe, you add the label architect-approved and merge. After the merge someone in the church office must open the app once so that existing Keep apart groups move. Prompt: Step S3.",
       "detail": "claude/serving-together-privacy-build-prompts.md"
     },
     {
@@ -2268,8 +2269,26 @@
       "branch": "pastoral-choose-people",
       "needs": ["weekly-release"],
       "architect_read": "not needed",
-      "status": "waiting",
-      "note": "Prompt written 23 Dec. The run sheet puts it in Round 2 after the weekly release (PR 647), on its own. It is screens and words only; no rules change, and it must not run beside another step that edits js/mod-settings.js. The prompt has no card, so these lines come from its text. The prompt asks the builder to list other screens with the same fault for you."
+      "status": "done",
+      "note": "PR 648 merged 23 Dec (12:06 UTC). Screens and words only; no rules change. Its builder listed five other screens that say something is missing and only tell you where to go (the prayer team window, Church health, two Leave pages, Rosters Departments); nobody has asked for them to be fixed yet. It also found a save fault already on main: see pastoral-saves-fix.",
+      "detail": "claude/pastoral-choose-people-status.md",
+      "pr": 648
+    },
+    {
+      "id": "pastoral-saves-fix",
+      "theme": "care",
+      "title": "Pastoral care: saves that stop half-way, and who sees the safeguarding lock",
+      "plain": "Some Pastoral care settings save, then stop with an error. A visitor added on the Team tab does not get a Team record, and no Undo bar shows. This step mends that. It also shows the red 'Kept for safeguarding' lock only to pastors.",
+      "model": "Sonnet 5.6",
+      "effort": "medium",
+      "prompt": "claude/pastoral-saves-fix-sonnet-prompt.md",
+      "branch": "pastoral-saves-fix",
+      "needs": [],
+      "clashes_with": ["visits-leftovers"],
+      "architect_read": "not needed",
+      "status": "ready",
+      "note": "Prompt written 23 Dec, found while building PR 648. Screens only; no rules, Store or access change. Must not run beside another step that edits js/visits/ (for example visits-leftovers). The run sheet suggests Round 3, before Pastoral care 6b. Pasting the prompt says yes to showing the lock to pastors only; if the coordinator should see it, ask Claude to change the prompt first.",
+      "detail": "claude/pastoral-saves-fix-sonnet-prompt.md"
     }
   ]
 }
